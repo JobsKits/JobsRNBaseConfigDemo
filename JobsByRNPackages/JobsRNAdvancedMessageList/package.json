@@ -1,0 +1,12 @@
+{
+  "name": "@jobs-rn/advanced-message-list",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "@jobs-rn/shell": "1.0.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  }
+}

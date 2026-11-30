@@ -1,0 +1,18 @@
+{
+  "name": "@jobs-rn/social",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "peerDependencies": {
+    "@jobs-rn/advanced-message-list": "1.0.0",
+    "@jobs-rn/shell": "1.0.0",
+    "@react-navigation/native": "^7.0.0",
+    "expo-audio": "~58.0.12",
+    "expo-image-picker": "~58.0.10",
+    "expo-video": "~58.0.14",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1"
+  }
+}

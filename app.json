@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Jobs RN Demo",
+    "slug": "jobs-rn-base-config-demo",
+    "version": "1.0.0",
+    "icon": "./Assets/icon.png",
+    "scheme": "jobsrnbasedemo",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.jobs.JobsRNBaseConfigDemo",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "连接同一局域网内的 WebSocket 演示服务。"
+      }
+    },
+    "android": {
+      "package": "com.jobs.jobsrnbaseconfigdemo"
+    },
+    "plugins": [
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "从相册选择 Demo 图片。",
+          "cameraPermission": "在 Demo 中使用摄像头拍照。",
+          "microphonePermission": "使用麦克风录制 Demo 音频与视频。"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "使用麦克风录制 Demo 音频与视频。"
+        }
+      ]
+    ]
+  }
+}
