@@ -1,6 +1,6 @@
 # RN App 骨架资产盘点
 
-核对日期为 2026-11-27 至 2026-11-29。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
+核对日期为 2026-11-27 至 2026-11-30。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
 
 ## 一、App 骨架
 
@@ -8,13 +8,14 @@
 | --- | --- | --- | --- | --- |
 | 安装与启动 | 终端 `npm ci` 或右键「配置开发环境」按锁文件安装，再运行 `scripts.postinstall`。iOS、Android 分别由 Expo 生成原生工程并启动 RN 注册入口 | App 管理七个私有 workspace，npm 锁文件固定依赖。项目级 `allow-remote=root` 在 npm 12 允许直接声明的 SheetJS CDN 压缩包。应用入口从相对路径解析 | [.npmrc](../.npmrc)、[package.json](../package.json)、[postinstall.mjs](../Tools/Postinstall/postinstall.mjs)、[index.ts](../index.ts) | macOS 已安装右键脚本在 npm 12.2.3 下切换备用缓存后完成安装，核验七个本地包并进入平台选择。双端原生工程已生成 |
 | App 开屏 | 启动时覆盖已准备好的首页。五秒自动结束，可手动跳过。设置提供本地图片、GIF、远程图片、本地视频与远程视频 | 默认启用、本地图片。选项下次启动生效，离场取消计时 | [App.tsx](../App/App.tsx)、[Settings.tsx](../App/Settings.tsx) | RN 开屏点击跳转系统浏览器。摇一摇跳转和 Swift 预下载缓存待补。GIF 在 Android 的显示待验 |
-| 首页目录 | 18 组，首组展开。点按单组，菜单内批量展开收缩。长按进入整组排序，蓝圈按当前位置编号。功能行可置顶及取消 | 排序、置顶写入 AsyncStorage，组展开保存在内存。「其他」保持末尾 | [Home.tsx](../App/Home.tsx)、[catalog.ts](../JobsByRNPackages/JobsRNCatalog/src/catalog.ts) | RN 排序通过长按后拖动手柄或上移、下移。目录和路径测试通过 |
+| 首页目录 | 18 组，首组展开。组头点按时同步播放内容折叠、箭头旋转与布局过渡，展开后按 Swift 的方式定位组头；菜单保留批量展开／收缩。长按组头排序，功能行可置顶。 | 展开集合为内存状态，排序与置顶写入 AsyncStorage。减弱动态效果时直接更新。「其他」保持末尾。 | [Home.tsx](../App/Home.tsx)、[CatalogSection.tsx](../App/CatalogSection.tsx)、[CatalogIcon.tsx](../App/CatalogIcon.tsx) | iOS 目录按 Swift 登记使用 SF Symbols、自有图标字体及图片，Android 沿用 Ionicons 等备用图标。 |
 | 搜索 | 右上菜单进入，按名称、组名、Swift 控制器名和关键词搜索。逐处高亮，零结果时显示空态。结果行沿用首页与子目录的标题和可见副标题 | 初始空查询显示历史，最多 20 条，回车从原生输入事件读取完整关键词。右侧垃圾桶删除当条并保留读屏名称，清空需点弹窗左侧「清空」，右侧「取消」保留历史。退出搜索保留首页位置 | [Search.tsx](../App/Search.tsx) | 独立原生栈路由，支持子入口，显示扁平结果。双端 Metro 打包与 iOS Release 模拟器工作区构建通过。iPhone 17e／iOS 27.2 实测回车记录完整关键词、图标单删、清空确认左右位置、取消保留以及确认清空 |
-| 侧栏和最近使用 | 首页左上、左缘右滑打开，支持跟随及固定两种方式。最近使用可重进实际 Demo。用户与设备信息支持点按复制 | 默认半宽且内容随动。最近使用去重并保留 30 项。日期来自首次初始化偏好存储 | [Home.tsx](../App/Home.tsx)、[Search.tsx](../App/Search.tsx)、[LocalTools.tsx](../App/LocalTools.tsx) | Swift 侧栏的崩溃日志和关于未接入。RN 设置侧栏项可进入真实设置页 |
-| 导航与主题 | UIKit 顺序的原生栈导航，普通 Demo 右侧主题菜单，独立设置页右上留空。主题行每次直接循环 | 跟随系统→白天→黑夜→跟随系统，选择持久化。退出演示时按设置收缩分组、回顶并刷新 | [App.tsx](../App/App.tsx)、[Demo.tsx](../App/Demo.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | RN 使用语义色和系统外观订阅，Demo 导航的客户端翻译覆盖范围见下 |
-| 语言与文字 | 设置及首页功能菜单中选择语言。支持简繁中文、藏文、英语、日语、法语、西班牙语、德语、俄语、韩语、Tagalog、跟随系统。设置有五种行内文字策略 | 跟随系统按设备语言顺序解析，地区变体保留简繁。主题和语言切换保存当前路由与选择 | [QuickPreferences.tsx](../App/QuickPreferences.tsx)、[ui.tsx](../JobsByRNPackages/JobsRNShell/src/ui.tsx) | 外壳及目录复用 Swift 可匹配词条。部分 Demo 内文案和语言回退仍待逐屏补齐 |
-| 时间与悬浮操作 | 悬浮钟短按进入世界时钟，长按拖动并吸到最近边。右下旋转计时可单击暂停，左下按钮切换列表首尾 | 悬浮钟和旋转计时在首页可见且处于前台时更新。世界时钟独立持久化 12／24 小时制，时区按当前 UTC 偏移分组 | [FloatingTools.tsx](../App/FloatingTools.tsx)、[LocalTools.tsx](../App/LocalTools.tsx) | 位置为当前首页实例内存状态。长按环形进度、调试悬浮入口和触觉反馈暂未平移 |
-| App 入口与偏好 | 设置切换 Demo 列表与三 Tab，调整开屏、时间按钮、回顶刷新、销毁提示与侧栏模式 | 默认 Demo 列表、开屏和悬浮钟开启、回顶部刷新和返场收缩开启。统一保存在 `jobs.rn.preferences.v1` | [Settings.tsx](../App/Settings.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | 三 Tab 模式复用消息 Demo。Swift 独立 Window、Flutter 引擎和崩溃日志未接入 RN |
+| 侧栏和最近使用 | 首页左上、左缘右滑打开。居中 App 图标与安装日期，依次为用户信息、崩溃日志、最近使用、设置、关于。设置与右上菜单共用 `Settings`，关于显示提示。 | 默认半宽且内容随动，设置可切到固定方式。最近使用去重保留 30 项，安装日期来自已有偏好存储。 | [HomeMenus.tsx](../App/HomeMenus.tsx)、[Home.tsx](../App/Home.tsx)、[CrashLogs.tsx](../App/CrashLogs.tsx) | 崩溃日志页面提供测试样本、详情与复制，RN 原生崩溃归档仍待接入。 |
+| 用户与设备信息 | 抽屉首项进入，显示用户信息与本机公开设备信息两组，可各自展开／收起。联网采集、刷新结果、打开采集网页、清除采集对应独立操作。 | 无会话值使用占位，设备基础值可离线读取。采集由用户操作触发，当页维护采集会话，离页清理。 | [Device.tsx](../App/Device.tsx)、[DeviceCollection.ts](../App/DeviceCollection.ts) | iOS 描述文件及实际 UDID 依赖实体设备。登录凭据使用占位。 |
+| 导航与主题 | 首页功能菜单含搜索 Demo、全部展开／全部收缩、设置。独立设置页与 Demo 共用紧凑导航栏，设置右上留空，主题行点按即循环。 | 跟随系统→白天→黑夜→跟随系统，选择持久化。返回首页按设置处理收缩和回顶刷新。 | [HomeMenus.tsx](../App/HomeMenus.tsx)、[DetailHeader.tsx](../App/DetailHeader.tsx)、[Demo.tsx](../App/Demo.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | 首页功能菜单按 Swift 采用独立圆角阴影卡片，主题入口位于设置。 |
+| 语言与文字 | 设置页折叠卡片选择语言和 Demo 单元格文字策略。支持简繁中文、藏文、英语、日语、法语、西班牙语、德语、俄语、韩语、Tagalog、跟随系统。 | 跟随系统按设备语言顺序解析，保留简繁变体。修改立即保存并应用，展开状态随页面销毁。 | [Settings.tsx](../App/Settings.tsx)、[ui.tsx](../JobsByRNPackages/JobsRNShell/src/ui.tsx) | 设置卡片和开关按 Swift 布局呈现。 |
+| 时间与悬浮操作 | 悬浮钟短按进入世界时钟，长按拖动并吸到最近边。右下计时短按启停。左下短按播放声音并切换列表首尾，长按 0.8 秒点燃 1.2 秒导火索环并放大，松手／取消收回。 | 悬浮钟和右下计时只在首页前台更新。浮控位置与导火索动画为页面内状态，世界时钟的 12／24 小时制独立持久化。 | [FloatingTools.tsx](../App/FloatingTools.tsx)、[LocalTools.tsx](../App/LocalTools.tsx) | iOS 动画使用原生驱动，长按完成后抑制短按。 |
+| App 入口与偏好 | 设置切换 Demo 列表与三 Tab，调整开屏、时间按钮、回顶刷新、销毁提示与侧栏模式。开屏内容、应用语言及单元格文字策略在页内展开。 | 初装默认 Demo 列表、开屏和悬浮钟开启、回顶部刷新和返场收缩开启、销毁提示开启。已有显式值保留。统一保存在 `jobs.rn.preferences.v1`。 | [Settings.tsx](../App/Settings.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | iOS 返回首页收缩使用系统开关。三 Tab 模式复用消息 Demo，Swift 多 Window 和桥接能力逐项见路由表。 |
 | 发帖及资料 | 从「业务页面」进入发帖和编辑个人资料。相册、草稿和年月日确认可操作 | 草稿、资料和头像在本设备保存 | [Forms.tsx](../App/Forms.tsx) | 权限和重启回读待实际逐项验收 |
 | 双风格认证 | 从「业务页面」进入「JobsAppDoor」。支持登录、注册、找回密码、聚焦时清除字段、密码显隐、模式反馈和用户名建议高亮 | 默认风格 1、登录、取消记住。切换模式清空密码，提交期间锁定输入。示例登录记录和凭据随 Demo 页面销毁而释放。复用时由宿主处理提交和保存策略 | [AuthDoor.tsx](../JobsByRNPackages/JobsRNComponents/src/AuthDoor.tsx)、[Forms.tsx](../App/Forms.tsx) | 已核对源代码、双端 bundle 及路由 |
 | 消息 | 用原入口「消息」选择「一般站内信消息」或「进阶系统消息页面」。一般站内信推入原列表，保留紧凑顶部、刷新、详情和编辑。进阶通过原生模态打开，可切换列表和双列网格 | 普通列表默认 20 条，进阶 24 条，都是本地样例。进阶编辑使用图标，默认长按置顶或删除、左滑删除。确认左侧红底白字删除，右侧取消；模态关闭后重置。侧滑、复选框、两种 Cell 渲染均可配置 | [消息入口](../JobsByRNPackages/JobsRNSocial/src/MessageListDemo.tsx) · [进阶组件](../JobsByRNPackages/JobsRNAdvancedMessageList/README.md) | 本地包挂载、类型检查、目录用例、双端 Metro，以及 iOS Release 原生工作区构建通过。iPhone 17e 模拟器验收普通入口前进返回、进阶模态关闭、置顶／取消置顶、左滑删除入口、批量删除确认和网格切换 |
@@ -23,7 +24,7 @@
 
 ## 二、平台替代与待移植
 
-- Core Data、FMDB、Realm、WCDB、ObjectBox 首页入口各自直达独立 SQLite 数据库。RN 用 SQLite 实现读写和恢复，未链接各条目所命名的 Swift／Objective-C 数据库引擎。覆盖 WCDB 路径复制、写入、查询、清空。[服务注册](../JobsByRNPackages/JobsRNServices/src/index.ts)
+- Core Data、FMDB、Realm、WCDB、ObjectBox 首页入口各自直达独立 SQLite 数据库。RN 用 SQLite 实现读写和恢复，未链接各条目所命名的 Swift／Objective-C 数据库引擎。数据库五页按 Swift 源码分别核对页面结构与操作，ObjectBox 和 WCDB 迁移各自原库，保留已有数据及 ID。[服务注册](../JobsByRNPackages/JobsRNServices/src/index.ts)
 - RN 网络使用原生 Fetch 和 WebSocket。公共回显、模拟数据、串行、并发、上传、下载均有操作入口。CONNECT 隧道及 TRACE 的底层请求能力仍待适配。WebSocket 延续 Swift 固定局域网地址。[网络页面](../JobsByRNPackages/JobsRNServices/src/network.tsx)
 - 手势解锁和倒计时由 RN 状态与本地存储承载。冻结表格、富文本、滚轮、刷新、Tab／侧栏及手势为对应 RN 交互。Swift 原生绘制、动画参数、局部动效与样本数据仍有差异。[组件注册](../JobsByRNPackages/JobsRNComponents/src/index.ts)
 - 已登记的 168 个路由中，117 个接入可操作页面，6 个接入子目录，2 个为部分实现，43 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口、Flutter／Unity 和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
@@ -34,6 +35,7 @@
 
 | 范围 | 结果 |
 | --- | --- |
+| Swift UIKit 界面对齐（2026-11-30） | RN Release 与 Swift Debug 均通过 Xcode 27.2 构建并安装到 iPhone 18 Pro／iOS 27.2。RN 模拟器实测两处设置入口、抽屉及用户信息分组／采集同意确认，录像核对导火索推进与 Section 连续位移。ObjectBox 完成新增、选择、修改、重启回读及删除。WCDB 实测文件路径及查询，Core Data／FMDB／Realm 实测操作布局与查询或重载。143 个一级入口静态核对 Swift 图标映射。TypeScript、三项目录测试及 Android Metro 导出通过，Android 实屏、iOS 实体设备描述文件采集及其他 Demo 逐页验收待完成。 |
 | 干净安装和安装钩子 | 独立副本以 `npm ci --offline` 完成安装，自动运行钩子，验证 6 个本地私有包及启动入口。隔离测试确认缺少图标时钩子失败并给出路径 |
 | npm 12 右键依赖回归（2026-11-29） | Node.js 26.13.1、npm 12.2.3。调用已安装的 macOS 右键脚本 `rn configure`，复现默认缓存的 `EACCES` 后由脚本自动切到用户备用缓存，成功安装 504 个依赖。校验七个私有 workspace、Expo CLI 58.1.22、SheetJS 0.20.3 工作簿读写、TypeScript 和三项目录测试。进入 iOS／Android 选择后主动取消，原生配置未在本轮重跑。 |
 | Windows 脚本依赖回归（2026-11-29） | macOS 上以 PowerShell 运行 Windows 右键脚本的 npm 调用和缓存回退，使用 npm 12.2.3 及隔离夹具。项目 `.npmrc` 生效时安装退出码为 0，锁文件逐字节一致。移除夹具配置复现 `EALLOWREMOTE`。Windows 资源管理器实机待验。 |

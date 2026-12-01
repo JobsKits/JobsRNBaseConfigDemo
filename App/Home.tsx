@@ -1,28 +1,30 @@
 import { SocialDemo } from '@jobs-rn/social';
 import { translateCatalogText, type CatalogEntry } from '@jobs-rn/catalog';
-import { displayDate, GroupTitle, Header, HeaderButton, Icon, ListRow, Panel, useEnvironment } from '@jobs-rn/shell';
+import { GroupTitle, Header, HeaderButton, Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Alert, Animated, BackHandler, Image, PanResponder, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, Animated, BackHandler, PanResponder, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { entries, groups, orderedGroups, routeIcon, splitTitle } from './catalog';
+import { entries, groups, orderedGroups, splitTitle } from './catalog';
+import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
+import { animateCatalogLayout, CatalogSection, useReduceCatalogMotion } from './CatalogSection';
 import type { StackRoutes } from './navigation';
 import { FloatingTools } from './FloatingTools';
-import { QuickPreferences } from './QuickPreferences';
+import { HomeDrawer, HomeMenu, HomeMenuButton, type DrawerRoute } from './HomeMenus';
 
 export const appIcon = require('../Assets/icon.png');
 
 type HomeProps = NativeStackScreenProps<StackRoutes, 'Home'>;
 
 export function Home({ navigation }: HomeProps) {
-  const { colors, locale, prefs, update, t } = useEnvironment();
+  const { colors, locale, notify, prefs, update, t } = useEnvironment();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(groups[0] ? [groups[0].id] : []));
   const [menu, setMenu] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [reorder, setReorder] = useState(false);
   const [catalogStart, setCatalogStart] = useState(62);
-  const scrollOffset = useRef(0);
+  const reduceMotion = useReduceCatalogMotion();
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<'demo' | 'messages' | 'me'>('demo');
   const [openedMessages, setOpenedMessages] = useState(false);
@@ -49,7 +51,7 @@ export function Home({ navigation }: HomeProps) {
   });
 
   useEffect(() => {
-    const motion = Animated.timing(drawerProgress, { toValue: drawer ? 1 : 0, duration: 240, useNativeDriver: true });
+    const motion = Animated.timing(drawerProgress, { toValue: drawer ? 1 : 0, duration: 280, useNativeDriver: true });
     motion.start();
     return () => motion.stop();
   }, [drawer, drawerProgress]);
@@ -83,7 +85,7 @@ export function Home({ navigation }: HomeProps) {
     departing.current = true;
     navigation.push('Demo', { id: item.id });
   };
-  const openDrawerRoute = (route: 'Recent' | 'Device' | 'Settings') => {
+  const openDrawerRoute = (route: DrawerRoute) => {
     setDrawer(false);
     navigation.navigate(route);
   };
@@ -106,12 +108,17 @@ export function Home({ navigation }: HomeProps) {
     ]);
   };
   const toggleGroup = (id: string) => {
+    if (!reduceMotion) animateCatalogLayout();
     setExpanded((old) => {
       const next = new Set(old);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+  };
+  const toggleAllGroups = () => {
+    if (!reduceMotion) animateCatalogLayout();
+    setExpanded((old) => old.size ? new Set() : new Set(shownGroups.map(({ id }) => id)));
   };
   const moveGroup = (id: string, distance: number) => {
     const ids = shownGroups.map((entry) => entry.id);
@@ -132,7 +139,8 @@ export function Home({ navigation }: HomeProps) {
       )}
       <ListRow
         title={translate(item.title)}
-        icon={routeIcon(item)}
+        leading={<CatalogIcon item={item} />}
+        titleLeading={catalogTitleIcon(item, isFocused && !reorder, reduceMotion)}
         onPress={() => openDemo(item)}
         onLongPress={() => togglePin(item)}
         compact
@@ -147,19 +155,18 @@ export function Home({ navigation }: HomeProps) {
         transform: [{ translateX: drawerProgress.interpolate({ inputRange: [0, 1], outputRange: [0, drawerWidth] }) }],
       }]} accessibilityElementsHidden={drawer}>
         <Header
+          compact
           title={t(tab === 'messages' ? '消息' : tab === 'me' ? '我的' : '功能实验室')}
           subtitle={tab === 'demo' ? 'JobsRNBaseConfigDemo' : undefined}
           image={tab === 'demo' ? appIcon : undefined}
-          leading={<HeaderButton icon="list-outline" label={t('侧滑菜单')} selected={drawer} onPress={() => { setMenu(false); setDrawer(true); }} />}
-          trailing={<HeaderButton icon="ellipsis-horizontal-circle-outline" label={t('功能菜单')} selected={menu} onPress={() => setMenu(!menu)} />}
+          leading={<HomeMenuButton drawer label={t('侧滑菜单')} selected={drawer} onPress={() => { setMenu(false); setDrawer(true); }} />}
+          trailing={<HomeMenuButton label={t('功能菜单')} selected={menu} onPress={() => setMenu(!menu)} />}
         />
         <View style={styles.page} onLayout={({ nativeEvent }) => setCatalogStart(nativeEvent.layout.y)}>
           {tab === 'demo' && (
             <ScrollView
               ref={scroll}
               testID="jobs-rn-home-catalog"
-              onScroll={({ nativeEvent }) => { scrollOffset.current = nativeEvent.contentOffset.y; }}
-              scrollEventThrottle={64}
               contentContainerStyle={[styles.catalog, { paddingBottom: Math.max(insets.bottom, 16) }]}
               refreshControl={
                 <RefreshControl refreshing={refreshing} tintColor={colors.accent} onRefresh={() => {
@@ -176,7 +183,7 @@ export function Home({ navigation }: HomeProps) {
               )}
               {pinned.length > 0 && (
                 <View style={[styles.group, { backgroundColor: colors.surface }]}>
-                  <GroupTitle title={`${t('置顶')} (${pinned.length})`} status={`${pinned.length} Demo · ${t('已置顶')}`} number={1} expanded onPress={() => {}} />
+                  <GroupTitle title={t('置顶')} count={pinned.length} status={`${pinned.length} Demo · ${t('已置顶')}`} number={1} expanded />
                   {pinned.map(renderItem)}
                 </View>
               )}
@@ -185,19 +192,22 @@ export function Home({ navigation }: HomeProps) {
                 const groupExpanded = expanded.has(group.id) && !reorder;
                 return (
                   <View key={group.id} style={[styles.group, { backgroundColor: colors.surface }]}>
-                    <GroupTitle
-                      title={`${translate(group.title)} (${children.length})`}
+                    <CatalogSection
+                      title={translate(group.title)}
+                      count={children.length}
                       status={`${children.length} Demo · ${t(groupExpanded ? '已展开' : '点击展开')}`}
                       number={i + offset + 1}
                       expanded={groupExpanded}
+                      reduceMotion={reduceMotion || reorder}
                       testID={'group-' + group.id}
                       onPress={() => reorder ? undefined : toggleGroup(group.id)}
                       onLongPress={() => setReorder(true)}
-                    />
+                    >
+                      {children.map(renderItem)}
+                    </CatalogSection>
                     {reorder && group.title !== '其他' && (
                       <GroupPosition onMove={(distance) => moveGroup(group.id, distance)} />
                     )}
-                    {groupExpanded && <View style={styles.groupRows}>{children.map(renderItem)}</View>}
                   </View>
                 );
               })}
@@ -229,52 +239,56 @@ export function Home({ navigation }: HomeProps) {
               ))}
             </View>
           )}
-          {menu && <Pressable accessibilityLabel={t('关闭')} style={[StyleSheet.absoluteFill, { zIndex: 20 }]} onPress={() => setMenu(false)} />}
-          <Panel open={menu} anchor={{ right: 15, top: 0, width: Math.min(width - 30, 230) }} height={222}>
-            <QuickPreferences onSelection={() => setMenu(false)} />
-            <ListRow title={t('搜索 Demo')} icon="search-outline" action={<View />} onPress={() => { setMenu(false); navigation.navigate('Search'); }} />
-            <ListRow title={t(expanded.size ? '全部收缩' : '全部展开')} icon={expanded.size ? 'chevron-up' : 'chevron-down'} action={<View />} onPress={() => {
-              setExpanded(expanded.size ? new Set() : new Set(shownGroups.map((item) => item.id)));
-              setMenu(false);
-            }} />
-            <ListRow title={t('设置')} icon="settings-outline" action={<View />} separate={false} onPress={() => { setMenu(false); navigation.navigate('Settings'); }} />
-          </Panel>
+          {menu && (
+            <>
+              <Pressable accessibilityLabel={t('关闭')} style={[StyleSheet.absoluteFill, styles.menuDismiss]} onPress={() => setMenu(false)} />
+              <HomeMenu
+                expanded={expanded.size > 0}
+                maxWidth={width - insets.left - insets.right - 32}
+                onSearch={() => { setMenu(false); navigation.navigate('Search'); }}
+                onToggleGroups={() => { toggleAllGroups(); setMenu(false); }}
+                onSettings={() => { setMenu(false); navigation.navigate('Settings'); }}
+              />
+            </>
+          )}
         </View>
         <FloatingTools
-          active={tab === 'demo' && isFocused && !reorder && !drawer && !menu}
+          active={tab === 'demo' && isFocused && !reorder}
+          interactive={!drawer && !menu}
           showClock={prefs.showClock}
           top={catalogStart}
           bottom={insets.bottom + (prefs.tabEntry ? 55 : 8)}
           onClock={() => navigation.navigate('WorldClock')}
-          onBounce={() => {
-            if (scrollOffset.current <= 24) scroll.current?.scrollToEnd({ animated: true });
+          onBounce={(selected) => {
+            if (selected) scroll.current?.scrollToEnd({ animated: true });
             else scroll.current?.scrollTo({ y: 0, animated: true });
           }}
         />
       </Animated.View>
-      {drawer && (
-        <Pressable accessibilityLabel={t('关闭侧滑菜单')} onPress={() => setDrawer(false)} style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay, zIndex: 39 }]} />
-      )}
       <Animated.View
         pointerEvents={drawer ? 'auto' : 'none'}
         accessibilityElementsHidden={!drawer}
         importantForAccessibility={drawer ? 'auto' : 'no-hide-descendants'}
+        style={[StyleSheet.absoluteFill, styles.drawerDimming, { opacity: drawerProgress }]}
+      >
+        <Pressable accessibilityLabel={t('关闭侧滑菜单')} onPress={() => setDrawer(false)} style={StyleSheet.absoluteFill} />
+      </Animated.View>
+      <Animated.View
+        pointerEvents={drawer ? 'auto' : 'none'}
+        accessibilityElementsHidden={!drawer}
+        importantForAccessibility={drawer ? 'auto' : 'no-hide-descendants'}
+        accessibilityViewIsModal={drawer}
         style={[styles.drawer, {
-          width: drawerWidth, backgroundColor: colors.background, paddingTop: insets.top + 8,
+          width: drawerWidth, backgroundColor: colors.background, paddingTop: insets.top + 44,
           paddingBottom: insets.bottom,
           transform: [{ translateX: drawerProgress.interpolate({ inputRange: [0, 1], outputRange: [-drawerWidth, 0] }) }],
         }]}
       >
-        <ScrollView contentContainerStyle={styles.drawerContent}>
-          <View style={styles.drawerIdentity}>
-            <Image source={appIcon} style={styles.drawerIcon} />
-            <Text style={[styles.drawerTitle, { color: colors.text }]}>Jobs RN Demo</Text>
-            <Text style={{ color: colors.muted }}>{displayDate(new Date(prefs.installDate))}</Text>
-          </View>
-          <ListRow title={t('最近浏览')} icon="time-outline" onPress={() => openDrawerRoute('Recent')} />
-          <ListRow title={t('用户与设备信息')} icon="person-circle-outline" onPress={() => openDrawerRoute('Device')} />
-          <ListRow title={t('设置')} icon="settings-outline" onPress={() => openDrawerRoute('Settings')} />
-        </ScrollView>
+        <HomeDrawer
+          image={appIcon}
+          onRoute={openDrawerRoute}
+          onAbout={() => { setDrawer(false); notify(t('关于')); }}
+        />
       </Animated.View>
     </View>
   );
@@ -302,13 +316,10 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   catalog: { paddingHorizontal: 26, paddingTop: 7, gap: 16 },
   group: { borderRadius: 14, overflow: 'hidden' },
-  groupRows: { paddingTop: 9, paddingBottom: 10 },
-  subsection: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 2, fontSize: 13, fontWeight: '600' },
+  subsection: { paddingHorizontal: 16, paddingVertical: 6, fontSize: 13 },
+  menuDismiss: { zIndex: 20 },
+  drawerDimming: { backgroundColor: '#00000059', zIndex: 39 },
   drawer: { position: 'absolute', zIndex: 40, left: 0, top: 0, bottom: 0, elevation: 12 },
-  drawerContent: { padding: 15 },
-  drawerIdentity: { alignItems: 'flex-start', gap: 8, padding: 16 },
-  drawerIcon: { width: 55, height: 55, borderRadius: 12 },
-  drawerTitle: { fontSize: 20, fontWeight: '600' },
   tabs: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth },
   tab: { flex: 1, alignItems: 'center', gap: 2, minHeight: 49, paddingTop: 5 },
   done: { minHeight: 44, alignItems: 'flex-end', justifyContent: 'center' },

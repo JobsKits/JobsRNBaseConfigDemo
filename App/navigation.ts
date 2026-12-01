@@ -5,5 +5,7 @@ export type StackRoutes = {
   Demo: { id: string; ordinaryMessages?: boolean };
   Recent: undefined;
   Device: undefined;
+  CrashLogs: undefined;
+  CrashLogDetail: { id: string };
   WorldClock: undefined;
 };

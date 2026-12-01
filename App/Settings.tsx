@@ -1,61 +1,167 @@
-import { Icon, languages, ListRow, rowTextModes, splashModes, themeModes, useEnvironment } from '@jobs-rn/shell';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LanguageOptions } from './QuickPreferences';
+import { Icon, languages, rowTextModes, splashModes, themeModes, useEnvironment } from '@jobs-rn/shell';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useState, type ReactNode } from 'react';
+import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { DetailHeader } from './DetailHeader';
+import type { StackRoutes } from './navigation';
 
-export function Settings() {
-  const { colors, prefs, storageError, t, update } = useEnvironment();
-  const [expanded, setExpanded] = useState(new Set<string>());
-  const toggle = (id: string) => setExpanded((old) => {
-    const next = new Set(old);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    return next;
-  });
-  const language = languages.find(([id]) => id === prefs.language)?.[2] ?? '跟随系统';
+type SettingsSection = 'splash' | 'language' | 'row-text';
+
+export function Settings({ navigation }: NativeStackScreenProps<StackRoutes, 'Settings'>) {
+  const { colors, dark, locale, prefs, storageError, t, update } = useEnvironment();
+  const insets = useSafeAreaInsets();
+  const [expanded, setExpanded] = useState<Set<SettingsSection>>(() => new Set());
+  const language = languages.find(([id]) => id === locale)?.[2] ?? '跟随系统';
   const mode = themeModes.findIndex(([id]) => id === prefs.theme);
   const themeTitle = themeModes[mode]?.[2] ?? '跟随系统';
+  const background = dark ? '#000000' : '#F2F2F7';
+  const card = dark ? '#1C1C1E' : colors.background;
+
+  const toggle = (id: SettingsSection) => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setExpanded((old) => {
+      const next = new Set(old);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const disclosure = <Icon name="chevron-forward" size={17} color={dark ? '#636366' : '#C7C7CC'} />;
+  const sectionHeader = (id: SettingsSection, title: string) => (
+    <SettingsRow
+      title={title}
+      accessory={<Text style={[styles.expansionLabel, { color: colors.accent }]}>{t(expanded.has(id) ? '收起' : '展开')}</Text>}
+      expanded={expanded.has(id)}
+      separate={expanded.has(id)}
+      onPress={() => toggle(id)}
+    />
+  );
+
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
-      {storageError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('设置保存失败')}</Text>}
-      <View style={[styles.section, { backgroundColor: colors.surface }]}>
-        <ListRow title={t(prefs.showSplash ? '下次开屏：开' : '下次开屏：关')} icon="flash-outline" onPress={() => update({ showSplash: !prefs.showSplash })} action={<View />} />
-        <ListRow title={t(prefs.returnToTop ? '返回：回顶部并刷新' : '返回：保持原样')} icon="arrow-up-outline" onPress={() => update({ returnToTop: !prefs.returnToTop })} action={<View />} />
-        <ListRow title={t(prefs.showClock ? '悬浮时间：开' : '悬浮时间：关')} icon="time-outline" onPress={() => update({ showClock: !prefs.showClock })} action={<View />} />
-        <ListRow title={t('主题切换：' + themeTitle)} icon="contrast-outline" onPress={() => {
-          const next = themeModes[(mode + 1) % themeModes.length];
-          if (next) update({ theme: next[0] });
-        }} action={<View />} testID="jobs-rn-theme-cycle" />
-        <ListRow title={t(prefs.drawerMode === 'following' ? '侧滑菜单：内容跟随' : '侧滑菜单：内容固定')} icon="list-outline" onPress={() => update({ drawerMode: prefs.drawerMode === 'following' ? 'overlay' : 'following' })} action={<View />} />
-        <ListRow title={t(prefs.tabEntry ? '启动入口：TabBar' : '启动入口：Demo 列表')} icon="apps-outline" onPress={() => update({ tabEntry: !prefs.tabEntry })} action={<View />} />
-        <ListRow title={t(prefs.deinitTips ? '销毁提示：开' : '销毁提示：关')} icon="bug-outline" onPress={() => update({ deinitTips: !prefs.deinitTips })} action={<View />} />
-        <ListRow title={t('返回首页时收缩分组')} icon="albums-outline" onPress={() => update({ collapseOnReturn: !prefs.collapseOnReturn })} action={<Icon name={prefs.collapseOnReturn ? 'checkbox-outline' : 'square-outline'} color={colors.accent} />} separate={false} />
-      </View>
-      <View style={[styles.section, { backgroundColor: colors.surface }]}>
-        <ListRow title={t('开屏内容：%@').replace('%@', t(splashModes.find(([id]) => id === prefs.splashMode)?.[1] ?? '本地图片'))} icon="image-outline" onPress={() => toggle('splash')} separate={expanded.has('splash')} />
-        {expanded.has('splash') && splashModes.map(([item, label]) => (
-          <ListRow key={item} title={t(label)} icon={prefs.splashMode === item ? 'checkmark-circle-outline' : 'ellipse-outline'} action={<View />} onPress={() => update({ splashMode: item })} />
-        ))}
-      </View>
-      <View style={[styles.section, { backgroundColor: colors.surface }]}>
-        <ListRow title={t('应用语言：%@').replace('%@', language === '跟随系统' ? t(language) : language)} icon="globe-outline" onPress={() => toggle('language')} separate={expanded.has('language')} />
-        {expanded.has('language') && <LanguageOptions onSelect={() => {}} />}
-      </View>
-      <View style={[styles.section, { backgroundColor: colors.surface }]}>
-        <ListRow title={t('Demo 单元格文字显示策略')} subtitle={t(prefs.rowTextMode)} icon="text-outline" onPress={() => toggle('row-text')} separate={expanded.has('row-text')} />
-        {expanded.has('row-text') && rowTextModes.map((item) => (
-          <Pressable key={item} accessibilityRole="radio" accessibilityState={{ selected: item === prefs.rowTextMode }} onPress={() => update({ rowTextMode: item })} style={styles.option}>
-            <Icon name={item === prefs.rowTextMode ? 'radio-button-on' : 'radio-button-off'} color={colors.accent} size={19} />
-            <Text style={{ color: colors.text, fontSize: 16 }}>{t(item)}</Text>
-          </Pressable>
-        ))}
-      </View>
-    </ScrollView>
+    <View style={[styles.page, { backgroundColor: background }]}>
+      <DetailHeader title={t('设置')} onBack={navigation.goBack} separator />
+      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: Math.max(24, insets.bottom) }]}>
+        {storageError && <Text accessibilityRole="alert" style={{ color: colors.danger }}>{t('设置保存失败')}</Text>}
+        <View style={[styles.section, { backgroundColor: card }]}>
+          <SettingsRow title={t(prefs.showSplash ? '下次开屏：开' : '下次开屏：关')} accessory={disclosure} onPress={() => update({ showSplash: !prefs.showSplash })} separate />
+          <SettingsRow title={t(prefs.returnToTop ? '返回：回顶部并刷新' : '返回：保持原样')} accessory={disclosure} onPress={() => update({ returnToTop: !prefs.returnToTop })} separate />
+          <SettingsRow title={t(prefs.showClock ? '悬浮时间：开' : '悬浮时间：关')} accessory={disclosure} onPress={() => update({ showClock: !prefs.showClock })} separate />
+          <SettingsRow title={t('主题切换：' + themeTitle)} testID="jobs-rn-theme-cycle" onPress={() => {
+            const next = themeModes[(mode + 1) % themeModes.length];
+            if (next) update({ theme: next[0] });
+          }} separate />
+          <SettingsRow title={t(prefs.drawerMode === 'following' ? '侧滑菜单：内容跟随' : '侧滑菜单：内容固定')} accessory={disclosure} onPress={() => update({ drawerMode: prefs.drawerMode === 'following' ? 'overlay' : 'following' })} separate />
+          <SettingsRow title={t(prefs.tabEntry ? '启动入口：TabBar' : '启动入口：Demo 列表')} accessory={disclosure} onPress={() => update({ tabEntry: !prefs.tabEntry })} separate />
+          <SettingsRow title={t(prefs.deinitTips ? '销毁提示：开' : '销毁提示：关')} accessory={disclosure} onPress={() => update({ deinitTips: !prefs.deinitTips })} separate />
+          <SettingsRow
+            title={t('返回首页时收缩分组')}
+            accessory={
+              <Switch
+                accessibilityLabel={t('返回首页时收缩分组')}
+                value={prefs.collapseOnReturn}
+                onValueChange={(collapseOnReturn) => update({ collapseOnReturn })}
+              />
+            }
+          />
+        </View>
+        <View style={[styles.section, { backgroundColor: card }]}>
+          {sectionHeader('splash', t('开屏内容：%@').replace('%@', t(splashModes.find(([id]) => id === prefs.splashMode)?.[1] ?? '本地图片')))}
+          {expanded.has('splash') && splashModes.map(([item, label], index) => (
+            <SettingsOption key={item} title={t(label)} selected={item === prefs.splashMode} separate={index < splashModes.length - 1} onPress={() => update({ splashMode: item })} />
+          ))}
+        </View>
+        <View style={[styles.section, { backgroundColor: card }]}>
+          {sectionHeader('language', t('应用语言：%@').replace('%@', language))}
+          {expanded.has('language') && languages.map(([id, flag, label], index) => (
+            <SettingsOption
+              key={id}
+              title={id === 'system' ? t(label) : label}
+              flag={flag}
+              selected={id === prefs.language}
+              separate={index < languages.length - 1}
+              onPress={() => update({ language: id })}
+            />
+          ))}
+        </View>
+        <View style={[styles.section, { backgroundColor: card }]}>
+          {sectionHeader('row-text', t('列表主/副标题：%@').replace('%@', t(prefs.rowTextMode)))}
+          {expanded.has('row-text') && rowTextModes.map((item, index) => (
+            <SettingsOption key={item} title={t(item)} selected={item === prefs.rowTextMode} separate={index < rowTextModes.length - 1} onPress={() => update({ rowTextMode: item })} />
+          ))}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
+function SettingsRow({ title, accessory, separate, expanded, testID, onPress }: {
+  title: string;
+  accessory?: ReactNode;
+  separate?: boolean;
+  expanded?: boolean;
+  testID?: string;
+  onPress?: () => void;
+}) {
+  const { colors } = useEnvironment();
+  const content = <>
+    <Text style={[styles.rowTitle, { color: colors.text }]}>{title}</Text>
+    {accessory}
+    {separate && <SettingsSeparator />}
+  </>;
+  if (!onPress) return <View style={styles.row}>{content}</View>;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={expanded === undefined ? undefined : { expanded }}
+      testID={testID}
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surface }]}
+      onPress={onPress}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+function SettingsOption({ title, flag, selected, separate, onPress }: {
+  title: string;
+  flag?: string;
+  selected: boolean;
+  separate: boolean;
+  onPress: () => void;
+}) {
+  const { colors } = useEnvironment();
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityLabel={title}
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, styles.option, pressed && { backgroundColor: colors.surface }]}
+    >
+      {flag && <Text style={styles.flag}>{flag}</Text>}
+      <Text style={[styles.rowTitle, { color: colors.text }]}>{title}</Text>
+      {selected && <Icon name="checkmark" size={20} color={colors.accent} />}
+      {separate && <SettingsSeparator />}
+    </Pressable>
+  );
+}
+
+function SettingsSeparator() {
+  const { dark } = useEnvironment();
+  return <View style={[styles.separator, { backgroundColor: dark ? '#EBEBF526' : '#3C3C431F' }]} />;
+}
+
 const styles = StyleSheet.create({
-  scroll: { paddingTop: 17.5, paddingHorizontal: 16, paddingBottom: 24, gap: 17.5 },
-  section: { borderRadius: 14, overflow: 'hidden' },
-  option: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 14 },
+  page: { flex: 1 },
+  scroll: { paddingTop: 17.5, paddingHorizontal: 16, gap: 17.5 },
+  section: { borderRadius: 26, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingHorizontal: 20, paddingVertical: 10, gap: 12 },
+  rowTitle: { fontSize: 16, flex: 1 },
+  expansionLabel: { fontSize: 13, textAlign: 'right' },
+  option: { paddingLeft: 40 },
+  flag: { fontSize: 18 },
+  separator: { position: 'absolute', left: 16, right: 0, bottom: 0, height: StyleSheet.hairlineWidth },
 });

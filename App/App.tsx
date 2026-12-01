@@ -6,9 +6,11 @@ import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { VideoView, useVideoPlayer } from 'expo-video';
+import { CrashLogDetail, CrashLogs } from './CrashLogs';
 import { Demo } from './Demo';
 import { Home } from './Home';
-import { Device, WorldClock } from './LocalTools';
+import { Device } from './Device';
+import { WorldClock } from './LocalTools';
 import type { StackRoutes } from './navigation';
 import { Search, Recent } from './Search';
 import { Settings } from './Settings';
@@ -37,10 +39,12 @@ function Navigation() {
         }}>
           <Stack.Screen name="Home" component={Home} options={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
           <Stack.Screen name="Search" component={Search} options={{ title: t('搜索 Demo') }} />
-          <Stack.Screen name="Settings" component={Settings} options={{ title: t('设置') }} />
+          <Stack.Screen name="Settings" component={Settings} options={{ headerShown: false, contentStyle: { backgroundColor: colors.surface, paddingLeft: insets.left, paddingRight: insets.right } }} />
           <Stack.Screen name="Demo" component={Demo} options={{ headerShown: false }} />
-          <Stack.Screen name="Recent" component={Recent} options={{ title: t('最近浏览') }} />
-          <Stack.Screen name="Device" component={Device} options={{ title: t('用户与设备信息') }} />
+          <Stack.Screen name="Recent" component={Recent} options={{ title: t('最近使用') }} />
+          <Stack.Screen name="CrashLogs" component={CrashLogs} options={{ headerShown: false }} />
+          <Stack.Screen name="CrashLogDetail" component={CrashLogDetail} options={{ headerShown: false }} />
+          <Stack.Screen name="Device" component={Device} options={{ headerShown: false, contentStyle: { backgroundColor: colors.surface, paddingLeft: insets.left, paddingRight: insets.right } }} />
           <Stack.Screen name="WorldClock" component={WorldClock} options={{ title: t('世界时钟') }} />
         </Stack.Navigator>
       </NavigationContainer>

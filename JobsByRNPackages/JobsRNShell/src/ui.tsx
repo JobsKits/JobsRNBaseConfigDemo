@@ -35,23 +35,24 @@ export function HeaderButton({ icon, label, onPress, selected }: {
   );
 }
 
-export function Header({ title, subtitle, image, leading, trailing }: {
+export function Header({ title, subtitle, image, leading, trailing, compact = false }: {
   title: string;
   subtitle?: string;
   image?: ImageSourcePropType;
   leading?: ReactNode;
   trailing?: ReactNode;
+  compact?: boolean;
 }) {
   const { colors } = useEnvironment();
   return (
-    <View style={[styles.header, { backgroundColor: colors.background }]}>
+    <View style={[styles.header, compact && styles.compactHeader, { backgroundColor: colors.background }]}>
       <View style={styles.headerSide}>{leading}</View>
       <View style={styles.headerCenter}>
         <View style={styles.headerTitleRow}>
           {image && <Image source={image} style={styles.headerImage} />}
-          <Text accessibilityRole="header" style={[styles.headerTitle, { color: colors.text }]}>{title}</Text>
+          <Text accessibilityRole="header" style={[styles.headerTitle, compact && styles.compactHeaderTitle, { color: colors.text }]}>{title}</Text>
         </View>
-        {subtitle && <Text style={[styles.headerSubtitle, { color: colors.muted }]}>{subtitle}</Text>}
+        {subtitle && <Text style={[styles.headerSubtitle, compact && styles.compactHeaderSubtitle, { color: colors.muted }]}>{subtitle}</Text>}
       </View>
       <View style={styles.headerSide}>{trailing}</View>
     </View>
@@ -80,10 +81,12 @@ export function Highlight({ text, search }: { text: string; search?: string }) {
   return <>{pieces}</>;
 }
 
-export function ListRow({ title, subtitle, icon = 'apps-outline', action, onPress, onLongPress, search, separate = true, compact = false, testID }: {
+export function ListRow({ title, subtitle, icon = 'apps-outline', leading, titleLeading, action, onPress, onLongPress, search, separate = true, compact = false, testID }: {
   title: string;
   subtitle?: string;
   icon?: IconName;
+  leading?: ReactNode;
+  titleLeading?: ReactNode;
   action?: ReactNode;
   onPress?: () => void;
   onLongPress?: () => void;
@@ -96,6 +99,13 @@ export function ListRow({ title, subtitle, icon = 'apps-outline', action, onPres
   const marquess = compact && !search && (prefs.rowTextMode === '连续跑马灯' || prefs.rowTextMode === '左右来回滚动');
   const truncates = compact && prefs.rowTextMode !== '一般模式';
   const scales = compact && prefs.rowTextMode === '缩小字体模式';
+  const titleView = marquess ? (
+    <MarqueeTitle title={title} pingPong={prefs.rowTextMode === '左右来回滚动'} />
+  ) : (
+    <Text numberOfLines={truncates ? 1 : undefined} adjustsFontSizeToFit={scales} minimumFontScale={0.75} style={[styles.rowTitle, { color: colors.text }]}>
+      <Highlight text={title} search={search} />
+    </Text>
+  );
   return (
     <View style={styles.rowContainer}>
       <Pressable
@@ -106,15 +116,14 @@ export function ListRow({ title, subtitle, icon = 'apps-outline', action, onPres
         onLongPress={onLongPress}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.border }]}
       >
-        <View style={styles.rowIcon}><Icon name={icon} color={colors.accent} /></View>
+        <View style={styles.rowIcon}>{leading ?? <Icon name={icon} color={colors.accent} />}</View>
         <View style={styles.rowBody}>
-          {marquess ? (
-            <MarqueeTitle title={title} pingPong={prefs.rowTextMode === '左右来回滚动'} />
-          ) : (
-            <Text numberOfLines={truncates ? 1 : undefined} adjustsFontSizeToFit={scales} minimumFontScale={0.75} style={[styles.rowTitle, { color: colors.text }]}>
-              <Highlight text={title} search={search} />
-            </Text>
-          )}
+          {titleLeading ? (
+            <View style={styles.rowTitleWithIcon}>
+              {titleLeading}
+              <View style={styles.rowTitleContent}>{titleView}</View>
+            </View>
+          ) : titleView}
           {subtitle && (
             <Text style={[styles.rowSubtitle, { color: colors.muted }]}>
               <Highlight text={subtitle} search={search} />
@@ -160,21 +169,23 @@ function MarqueeTitle({ title, pingPong }: { title: string; pingPong: boolean })
   );
 }
 
-export function GroupTitle({ title, status, number, expanded, onPress, onLongPress, testID }: {
+export function GroupTitle({ title, count, status, number, expanded, chevron, onPress, onLongPress, testID }: {
   title: string;
+  count: number;
   status: string;
   number: number;
   expanded: boolean;
-  onPress: () => void;
+  chevron?: ReactNode;
+  onPress?: () => void;
   onLongPress?: () => void;
   testID?: string;
 }) {
   const { colors } = useEnvironment();
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded }}
-      accessibilityLabel={`${number}, ${title}, ${status}`}
+      accessibilityRole={onPress ? 'button' : 'header'}
+      accessibilityState={onPress ? { expanded } : undefined}
+      accessibilityLabel={`${number}, ${title} (${count}), ${status}`}
       onPress={onPress}
       onLongPress={onLongPress}
       testID={testID}
@@ -184,10 +195,13 @@ export function GroupTitle({ title, status, number, expanded, onPress, onLongPre
         <Text allowFontScaling={false} style={[styles.badgeText, { color: colors.accent }]}>{number}</Text>
       </View>
       <View style={styles.groupBody}>
-        <Text style={[styles.groupTitle, { color: colors.text }]}>{title}</Text>
+        <View style={styles.groupLabel}>
+          <Text style={[styles.groupTitle, styles.groupName, { color: colors.text }]}>{title}</Text>
+          <Text numberOfLines={1} style={[styles.groupTitle, { color: colors.text }]}>({count})</Text>
+        </View>
         <Text style={[styles.groupStatus, { color: colors.muted }]}>{status}</Text>
       </View>
-      <Icon name={expanded ? 'chevron-down' : 'chevron-forward'} color={colors.muted} size={17} />
+      {chevron}
     </Pressable>
   );
 }
@@ -235,6 +249,9 @@ export function Panel({ open, anchor, height, children }: {
 
 const styles = StyleSheet.create({
   header: { minHeight: 62, paddingVertical: 6, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', columnGap: 6 },
+  compactHeader: { minHeight: 54, paddingVertical: 2 },
+  compactHeaderTitle: { fontWeight: '500' },
+  compactHeaderSubtitle: { fontSize: 10 },
   headerSide: { flexBasis: 60, alignItems: 'center', justifyContent: 'center' },
   headerButton: { width: 54, minHeight: 44, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
   headerCenter: { flex: 1, minWidth: 0, alignItems: 'center' },
@@ -246,13 +263,17 @@ const styles = StyleSheet.create({
   badge: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
   badgeText: { fontSize: 13, fontWeight: '600', fontVariant: ['tabular-nums'] },
   groupBody: { flex: 1, gap: 4 },
-  groupTitle: { fontSize: 17, fontWeight: '600' },
+  groupLabel: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  groupTitle: { fontSize: 17, fontWeight: '500' },
+  groupName: { flexShrink: 1 },
   groupStatus: { fontSize: 13 },
   rowContainer: { position: 'relative' },
   row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 8 },
   rowBody: { flex: 1, minWidth: 0, gap: 3 },
   rowIcon: { width: 30, alignItems: 'center' },
   rowTitle: { fontSize: 17 },
+  rowTitleWithIcon: { flexDirection: 'row', gap: 6, alignItems: 'center' },
+  rowTitleContent: { flex: 1, minWidth: 0 },
   marquee: { overflow: 'hidden' },
   marqueeContent: { position: 'absolute', top: 0, left: 0, width: 2400, flexDirection: 'row', gap: 24 },
   rowSubtitle: { fontSize: 12 },

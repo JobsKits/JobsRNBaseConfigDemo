@@ -1,15 +1,20 @@
 import { translateCatalogText, type CatalogEntry } from '@jobs-rn/catalog';
 import { Empty, Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
+import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { FlatList, Keyboard, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { entries, orderedGroups, routeIcon, splitTitle } from './catalog';
+import { entries, orderedGroups, splitTitle } from './catalog';
+import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
+import { useReduceCatalogMotion } from './CatalogSection';
 import type { StackRoutes } from './navigation';
 
 type Match = { item: CatalogEntry; nested: boolean };
 
 export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Search'>) {
   const { colors, locale, prefs, t, update } = useEnvironment();
+  const active = useIsFocused();
+  const reduceMotion = useReduceCatalogMotion();
   const [query, setQuery] = useState('');
   const [confirmClear, setConfirmClear] = useState(false);
   const normalized = query.trim().normalize('NFKC').toLocaleLowerCase();
@@ -82,7 +87,8 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
               subtitle={nested && item.subtitle !== item.swiftType ? item.subtitle : undefined}
               compact={!nested}
               search={query.trim()}
-              icon={routeIcon(item)}
+              leading={<CatalogIcon item={item} />}
+              titleLeading={catalogTitleIcon(item, active, reduceMotion)}
               onPress={() => open(item.id)}
               testID={'result-' + item.id}
             />
@@ -157,7 +163,7 @@ export function Recent({ navigation }: NativeStackScreenProps<StackRoutes, 'Rece
         <ListRow
           title={splitTitle(translateCatalogText(item.title, locale))}
           subtitle={item.subtitle}
-          icon={routeIcon(item)}
+          leading={<CatalogIcon item={item} />}
           onPress={() => navigation.push('Demo', { id: item.id })}
         />
       )}

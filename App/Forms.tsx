@@ -11,7 +11,7 @@ import { Alert, Image, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSh
 
 const formIDs = new Set(['JobsPostDraftDemoVC', 'LGOEditProfileDemoVC', 'JobsAppDoorDemoVC']);
 const draftKey = 'jobs.rn.post-draft.v1';
-const profileKey = 'jobs.rn.profile.v1';
+export const profileStorageKey = 'jobs.rn.profile.v1';
 type Media = { uri: string; type: 'image' | 'video' };
 type Draft = { text: string; media: Media[] };
 const emptyDraft: Draft = { text: '', media: [] };
@@ -142,13 +142,13 @@ function Profile() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let active = true;
-    AsyncStorage.getItem(profileKey).then((value) => {
+    AsyncStorage.getItem(profileStorageKey).then((value) => {
       if (active && value) setProfile({ ...defaultProfile, ...JSON.parse(value) });
     }).catch(() => {}).finally(() => { if (active) setLoaded(true); });
     return () => { active = false; };
   }, []);
   useEffect(() => {
-    if (loaded) AsyncStorage.setItem(profileKey, JSON.stringify(profile)).catch(() => notify(t('保存失败')));
+    if (loaded) AsyncStorage.setItem(profileStorageKey, JSON.stringify(profile)).catch(() => notify(t('保存失败')));
   }, [profile, loaded]);
   const maxMonth = year === now.getFullYear() ? now.getMonth() + 1 : 12;
   const safeMonth = Math.min(month, maxMonth);

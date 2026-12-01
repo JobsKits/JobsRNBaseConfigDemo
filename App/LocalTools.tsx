@@ -1,44 +1,8 @@
-import { displayDate, Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
-import * as Application from 'expo-application';
-import * as Clipboard from 'expo-clipboard';
-import * as DeviceInfo from 'expo-device';
+import { ListRow, useEnvironment } from '@jobs-rn/shell';
 import { useIsFocused } from '@react-navigation/native';
 import timeZones from '../Assets/time-zones.json';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-
-export function Device() {
-  const { colors, prefs, t } = useEnvironment();
-  const [copied, setCopied] = useState(false);
-  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(reset.current), []);
-  const rows = [
-    ['应用名称', Application.applicationName],
-    ['应用版本', Application.nativeApplicationVersion],
-    ['应用标识', Application.applicationId],
-    ['本次采集设备', DeviceInfo.modelName],
-    ['系统版本', DeviceInfo.osName + ' ' + DeviceInfo.osVersion],
-    ['安装时间', displayDate(new Date(prefs.installDate))],
-    ['运行环境', DeviceInfo.isDevice ? t('真机') : Platform.OS === 'ios' ? 'iOS Simulator' : 'Android Emulator'],
-  ] as const;
-  return (
-    <ScrollView contentContainerStyle={styles.container}>
-      {rows.map(([key, value]) => (
-        <ListRow key={key} title={t(key)} subtitle={value ?? '—'} icon="information-circle-outline"
-          action={<Icon name="copy-outline" size={17} color={colors.accent} />}
-          onPress={value ? () => {
-            Clipboard.setStringAsync(value).then(() => {
-              setCopied(true);
-              clearTimeout(reset.current);
-              reset.current = setTimeout(() => setCopied(false), 1500);
-            }).catch(() => setCopied(false));
-          } : undefined}
-        />
-      ))}
-      {copied && <Text accessibilityRole="alert" style={[styles.toast, { backgroundColor: colors.surface, color: colors.text }]}>{t('复制成功')}</Text>}
-    </ScrollView>
-  );
-}
+import { useEffect, useMemo, useState } from 'react';
+import { AppState, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 const preferredZones = [
   'Europe/Paris', 'America/New_York', 'Europe/London', 'Asia/Shanghai',
@@ -134,7 +98,6 @@ export function WorldClock() {
 
 const styles = StyleSheet.create({
   container: { paddingHorizontal: 16, paddingVertical: 12 },
-  toast: { alignSelf: 'center', marginTop: 14, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
   clockHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 10 },
   citySearch: { flex: 1, minHeight: 44, paddingHorizontal: 10, borderRadius: 9, fontSize: 16 },
   format: { paddingHorizontal: 12, minHeight: 44, justifyContent: 'center', borderRadius: 9 },

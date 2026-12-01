@@ -1,22 +1,24 @@
 import { createElement, type ComponentType } from 'react';
 import { AudioDemo } from './audio';
-import { DatabaseDemo } from './database';
+import { DatabaseUsersDemo } from './DatabaseUsersDemo';
 import { HTTPDemo, WebSocketDemo } from './network';
+import { ObjectBoxDemo } from './ObjectBoxDemo';
 import { PhotoAlbumDemo, SaltedImageDemo } from './photos';
 import { AppJumpDemo, MotionDemo, OpenURLDemo } from './system';
 import { ClipboardDemo, CompressionDemo } from './stringTools';
 import { DecodeDemo, IdentityDemo, RandomDemo, SnowflakeDemo } from './utilities';
+import { WCDBDemo } from './WCDBDemo';
 import type { ServiceProps, ServiceRoute } from './ui';
 
 export type { DemoColors, ServiceProps, ServiceRoute } from './ui';
 export { compressString, decompressString, decodeImage, encodeImage, imageCodecs } from './codecs';
 
 const screens: Record<string, ComponentType<ServiceProps>> = {
-  JobsCoreDataDemoVC: DatabaseDemo,
-  FMDBDemoVC: DatabaseDemo,
-  JobsRealmDemoVC: DatabaseDemo,
-  WCDBDemoVC: DatabaseDemo,
-  ObjectBoxDemoVC: DatabaseDemo,
+  JobsCoreDataDemoVC: DatabaseUsersDemo,
+  FMDBDemoVC: DatabaseUsersDemo,
+  JobsRealmDemoVC: DatabaseUsersDemo,
+  WCDBDemoVC: WCDBDemo,
+  ObjectBoxDemoVC: ObjectBoxDemo,
   JobsAppJumpDemoVC: AppJumpDemo,
   JobsAudioRecorderDemoVC: AudioDemo,
   JobsVoicePlaybackDemoVC: AudioDemo,

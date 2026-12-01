@@ -8,7 +8,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，按原始顺序登记 18 组、143 条一级 Demo 和 25 条已登记的二级路由。核对日期为 2026-11-27 至 2026-11-29。
+以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，按原始顺序登记 18 组、143 条一级 Demo 和 25 条已登记的二级路由。核对日期为 2026-11-27 至 2026-11-30。
 
 目录来源见 [Swift 首页登记](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[RN 目录包](<../JobsByRNPackages/JobsRNCatalog/src/catalog.ts>)和[RN 页面分发](<../App/Demo.tsx>)。
 
@@ -42,11 +42,11 @@
 
 | Demo | 路由 ID | 状态 | RN 源码 | Swift 源码 | 接入说明 |
 | --- | --- | --- | --- | --- | --- |
-| Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 服务已接入 | [database.tsx](<../JobsByRNPackages/JobsRNServices/src/database.tsx>) | [JobsCoreDataDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) | 使用独立 SQLite 库文件，执行新增、读取、编辑与删除流程。 |
-| FMDB示例 | `FMDBDemoVC` | 服务已接入 | [database.tsx](<../JobsByRNPackages/JobsRNServices/src/database.tsx>) | [Demo@FMDB.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift>) | 使用独立 SQLite 库文件与 RN 的共享访问层。 |
-| Realm示例 | `JobsRealmDemoVC` | 服务已接入 | [database.tsx](<../JobsByRNPackages/JobsRNServices/src/database.tsx>) | [JobsRealmDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmDemoVC.swift>) | 使用独立 SQLite 库文件与 RN 的共享访问层。 |
-| WCDB 示例 | `WCDBDemoVC` | 服务已接入 | [database.tsx](<../JobsByRNPackages/JobsRNServices/src/database.tsx>) | [Demo@WCDB.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/Demo@WCDB.swift>) | 使用独立 SQLite 库文件。WCDB 与 SQLCipher 能力待原生接入。 |
-| ObjectBox | `ObjectBoxDemoVC` | 服务已接入 | [database.tsx](<../JobsByRNPackages/JobsRNServices/src/database.tsx>) | [ObjectBoxDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/ObjectBoxDemoVC.swift>) | 使用独立 SQLite 库文件。对象引擎待原生接入。 |
+| Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 服务已接入 | [DatabaseUsersDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/DatabaseUsersDemo.tsx>) | [JobsCoreDataDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) | 按 Swift 使用顶部用途及存储信息、底部三操作与列表空态。独立 SQLite 文件保留历史记录。 |
+| FMDB示例 | `FMDBDemoVC` | 服务已接入 | [DatabaseUsersDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/DatabaseUsersDemo.tsx>) | [Demo@FMDB.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift>) | 按 Swift 使用顶部双渐变按钮、记录数与居中可点击空态。增改、左滑删除和下拉刷新继续使用独立 SQLite 文件。 |
+| Realm示例 | `JobsRealmDemoVC` | 服务已接入 | [DatabaseUsersDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/DatabaseUsersDemo.tsx>) | [JobsRealmDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmDemoVC.swift>) | 与 Swift 的 FMDB／Realm 共用布局对应，顶部双渐变按钮、记录数与居中空态。独立 SQLite 文件保留历史记录。 |
+| WCDB 示例 | `WCDBDemoVC` | 服务已接入 | [WCDBDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/WCDBDemo.tsx>) | [Demo@WCDB.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/Demo@WCDB.swift>) | 页面按 Swift 使用路径复制、三操作及可滚动控制台，查询最新 20 条。独立 SQLite 文件迁移旧时间记录并保留 ID，WCDB 与 SQLCipher 能力待原生接入。 |
+| ObjectBox | `ObjectBoxDemoVC` | 服务已接入 | [ObjectBoxDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/ObjectBoxDemo.tsx>) | [ObjectBoxDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/ObjectBoxDemoVC.swift>) | 按 Swift UIKit 使用双输入、选中态及新增／修改／删除／查询／清空输入，查询空态可点按。独立 SQLite 库保留已有记录及 ID，原生 ObjectBox 引擎待接入。 |
 
 ### 2.3、<span id="system-hardware">系统能力与硬件通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

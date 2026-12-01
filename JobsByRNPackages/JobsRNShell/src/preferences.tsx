@@ -55,6 +55,7 @@ type Preferences = {
   drawerMode: 'following' | 'overlay';
   tabEntry: boolean;
   rowTextMode: RowTextMode;
+  clearedCrashLogSamples: boolean;
 };
 
 const defaultPreferences: Preferences = {
@@ -71,10 +72,11 @@ const defaultPreferences: Preferences = {
   showSplash: true,
   splashMode: 'image',
   worldClock24Hour: true,
-  deinitTips: false,
+  deinitTips: true,
   drawerMode: 'following',
   tabEntry: false,
   rowTextMode: '连续跑马灯',
+  clearedCrashLogSamples: false,
 };
 
 const lightColors = {
