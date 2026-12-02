@@ -50,7 +50,8 @@ npm run android
 - 搜索历史、主题、语言、分组顺序、置顶及最近使用保存在设备上。设置页点按主题行直接循环三态，世界时钟独立保存 12／24 小时制。
 - 搜索「消息」可进入「一般站内信消息」或弹出「进阶系统消息页面」。进阶组件接入列表、网格、编辑多选、左滑删除及长按置顶。[进阶组件](./JobsByRNPackages/JobsRNAdvancedMessageList/README.md)
 - 搜索「下拉头像为轮播图」，可点头像从相册或相机导入照片，下拉浏览图片和带音轨的视频。「JobsAppDoor」可打开双风格认证，测试登录、注册、找回密码和用户名建议。[头像轮播接入](./JobsByRNPackages/JobsRNSocial/README.md) · [双风格认证](./JobsByRNPackages/JobsRNComponents/README.md)
-- 同一台 Mac 的 WebSocket 对照沿用 Swift 的 `ws://192.168.1.15:8765`。Android 局域网明文联调用 Debug 构建。联调服务见父仓 [WebSocket 局域网联调](../README.md#websocket-lan-chat)。
+- 搜索 `WebSocket`，进入「WebSocket 双向通信」。地址默认 `ws://192.168.1.15:8765`，断开后可填运行终端服务的电脑地址。iOS 首次连接时允许本地网络。Android 的 `ws://` 联调使用 Debug 构建。连接后可发消息，再从电脑终端回一条。[WebSocket 局域网联调](../README.md#websocket-lan-chat)
+- 自动巡检从首页搜索进入实际页面，临时启动本机 WebSocket 服务，验证握手、收发和断开。[巡检参数和结果路径](./Tests/Inspection/README.md)
 - 目录目前对应 18 组、143 个一级 Demo 及 25 个二级路由，以 [目录测试](./Tests/catalog.test.mjs) 和 [逐路由对照](./项目相关报告/RN%20路由对照表.md) 为准。资产盘点标出 Swift 原生框架的替代实现、待移植路由和运行验证范围。
 
 ```bash
@@ -66,7 +67,7 @@ npm run bundle:android
 
 ## 四、GitHub Actions 编译回归
 
-父仓的 [React Native Demo build](../.github/workflows/rn-demo-build.yml) 在 RN 工程或该 workflow 变更后推送到 `main`、提交面向 `main` 的 PR 时执行，也可手动触发。每个 job 按 `package-lock.json` 安装并执行 `postinstall`。
+本仓的 [React Native Demo build](./.github/workflows/rn-demo-build.yml) 在推送到 `main`、提交面向 `main` 的 PR 时执行，也可手动触发。每个 job 按 `package-lock.json` 安装并执行 `postinstall`。
 
 | 检查 | 执行内容 |
 | --- | --- |

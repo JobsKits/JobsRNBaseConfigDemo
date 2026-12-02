@@ -3,16 +3,18 @@ import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import { Actions, Console, Field, Note, ServiceAction, ServiceScreen, errorText, type ServiceProps } from './ui';
 
-const fixedEndpoint = 'ws://192.168.1.15:8765';
+const lanEndpoint = 'ws://192.168.1.15:8765';
 type SocketState = '空闲' | '连接中…' | '已连接' | '断开中…' | '已断开' | '连接失败';
 
 export function WebSocketDemo({ colors }: ServiceProps) {
   const reference = useRef<WebSocket | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [address, setAddress] = useState(lanEndpoint);
   const [draft, setDraft] = useState('Hello WebSocket');
   const [state, setState] = useState<SocketState>('空闲');
   const [lines, setLines] = useState<string[]>([]);
   const active = state === '连接中…' || state === '已连接';
+  const busy = active || state === '断开中…';
   const message = draft.trim();
 
   function append(line: string) {
@@ -27,11 +29,17 @@ export function WebSocketDemo({ colors }: ServiceProps) {
 
   function connect() {
     if (reference.current) return;
-    append(`开始连接：${fixedEndpoint}`);
+    const endpoint = address.trim();
+    if (!/^wss?:\/\/[^/?#\s@]+(?:[/?][^#\s]*)?$/i.test(endpoint)) {
+      change('连接失败');
+      append('请输入有效的 ws:// 或 wss:// 地址。');
+      return;
+    }
+    append(`开始连接：${endpoint}`);
     change('连接中…');
 
     try {
-      const client = new WebSocket(fixedEndpoint);
+      const client = new WebSocket(endpoint);
       reference.current = client;
       timeout.current = setTimeout(() => {
         if (reference.current !== client) return;
@@ -110,20 +118,22 @@ export function WebSocketDemo({ colors }: ServiceProps) {
 
   return (
     <ServiceScreen colors={colors}>
-      <Field colors={colors} label="WebSocket 地址" value={fixedEndpoint} editable={false} />
+      <Field colors={colors} label="WebSocket 地址" value={address} editable={!busy}
+        testID="websocket-address" onChangeText={setAddress} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
       <Field
         colors={colors}
         label="发送内容"
         placeholder="输入要发送的消息"
         value={draft}
+        testID="websocket-message"
         onChangeText={setDraft}
         returnKeyType="send"
         onSubmitEditing={send}
       />
       <Actions>
-        <ServiceAction colors={colors} title="连接" onPress={connect} disabled={active || state === '断开中…'} />
-        <ServiceAction colors={colors} title="断开" onPress={disconnect} disabled={!active} variant="danger" />
-        <ServiceAction colors={colors} title="发送" onPress={send} disabled={state !== '已连接' || !message} variant="success" />
+        <ServiceAction colors={colors} title="连接" testID="websocket-connect" onPress={connect} disabled={busy} />
+        <ServiceAction colors={colors} title="断开" testID="websocket-disconnect" onPress={disconnect} disabled={!active} variant="danger" />
+        <ServiceAction colors={colors} title="发送" testID="websocket-send" onPress={send} disabled={state !== '已连接' || !message} variant="success" />
       </Actions>
       <Note colors={colors}>状态：{state}</Note>
       <Console colors={colors} value={lines.join('\n')} />

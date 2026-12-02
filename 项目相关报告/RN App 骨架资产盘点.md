@@ -25,7 +25,7 @@
 ## 二、平台替代与待移植
 
 - Core Data、FMDB、Realm、WCDB、ObjectBox 首页入口各自直达独立 SQLite 数据库。RN 用 SQLite 实现读写和恢复，未链接各条目所命名的 Swift／Objective-C 数据库引擎。数据库五页按 Swift 源码分别核对页面结构与操作，ObjectBox 和 WCDB 迁移各自原库，保留已有数据及 ID。[服务注册](../JobsByRNPackages/JobsRNServices/src/index.ts)
-- RN 网络使用原生 Fetch 和 WebSocket。公共回显、模拟数据、串行、并发、上传、下载均有操作入口。CONNECT 隧道及 TRACE 的底层请求能力仍待适配。WebSocket 延续 Swift 固定局域网地址。[网络页面](../JobsByRNPackages/JobsRNServices/src/network.tsx)
+- RN 网络使用原生 Fetch 和 WebSocket。公共回显、模拟数据、串行、并发、上传、下载均有操作入口。CONNECT 隧道及 TRACE 的底层请求能力仍待适配。WebSocket 由首页搜索进入，默认地址 `ws://192.168.1.15:8765`，断开后可改，默认消息为 `Hello WebSocket`。地址、正文、连接和日志留在页面，离开时释放连接。iOS 使用本地网络权限，Android 使用 Debug 明文连接。类型检查、三个目录测试、双端 Metro 构建和巡检脚本静态检查通过。巡检服务用本地客户端验证真实收发和无收包失败路径，Maestro 设备实跑待验。[网络页面](../JobsByRNPackages/JobsRNServices/src/network.tsx) · [巡检](../Tests/Inspection/README.md)
 - 手势解锁和倒计时由 RN 状态与本地存储承载。冻结表格、富文本、滚轮、刷新、Tab／侧栏及手势为对应 RN 交互。Swift 原生绘制、动画参数、局部动效与样本数据仍有差异。[组件注册](../JobsByRNPackages/JobsRNComponents/src/index.ts)
 - 已登记的 168 个路由中，117 个接入可操作页面，6 个接入子目录，2 个为部分实现，43 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口、Flutter／Unity 和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
 
@@ -51,7 +51,7 @@
 
 ## 四、<span id="ci-build-regression">CI 编译回归</span>
 
-2026-11-28，从只含候选源码的独立目录执行回归。Node.js 26.13.1、npm 11.20.0。父仓 [React Native Demo build](../../.github/workflows/rn-demo-build.yml) 已配置，GitHub 托管运行待验证。
+2026-11-28，从只含候选源码的独立目录执行回归。Node.js 26.13.1、npm 11.20.0。2026-12-01，本仓的独立 [React Native Demo build](../.github/workflows/rn-demo-build.yml) 已通过 actionlint。GitHub 托管运行待验证。
 
 | 范围 | 实际结果 |
 | --- | --- |

@@ -55,12 +55,13 @@ export function Caption({ children, colors }: PropsWithChildren<WithColors>) {
 }
 
 export function ServiceAction({
-  colors, title, onPress, disabled = false, variant = 'primary', selected, onLongPress,
+  colors, title, onPress, disabled = false, variant = 'primary', selected, onLongPress, testID,
 }: WithColors & {
   title: string;
   onPress: () => void;
   disabled?: boolean;
   selected?: boolean;
+  testID?: string;
   variant?: 'primary' | 'secondary' | 'danger' | 'success';
   onLongPress?: () => void;
 }) {
@@ -75,6 +76,7 @@ export function ServiceAction({
   return (
     <Pressable
       accessibilityRole="button"
+      testID={testID}
       accessibilityState={{ disabled, selected }}
       disabled={disabled}
       onLongPress={onLongPress}

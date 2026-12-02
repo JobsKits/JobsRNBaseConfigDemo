@@ -28,7 +28,7 @@ export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ expanded: selected }}
-      testID={label}
+      testID={drawer ? 'jobs-rn-drawer-button' : 'jobs-rn-menu-button'}
       onPress={onPress}
       hitSlop={4}
       style={({ pressed }) => [
