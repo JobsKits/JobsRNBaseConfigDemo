@@ -22,7 +22,7 @@ export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
   selected: boolean;
   onPress: () => void;
 }) {
-  const { colors, dark } = useEnvironment();
+  const { colors } = useEnvironment();
   return (
     <Pressable
       accessibilityRole="button"
@@ -34,12 +34,12 @@ export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
       style={({ pressed }) => [
         styles.headerButton,
         drawer && styles.drawerButton,
-        { borderColor: dark ? '#54545899' : '#3C3C4329', backgroundColor: pressed ? colors.surface : colors.background },
+        { borderColor: colors.menuTriggerBorder, backgroundColor: pressed ? colors.surface : colors.background },
       ]}
     >
       <View style={[
         styles.buttonInner,
-        drawer && { backgroundColor: dark ? '#3A3A3C' : '#CCCCCC' },
+        drawer && { backgroundColor: colors.drawerHandle },
       ]}>
         <SystemSymbol
           name={drawer ? 'list.bullet' : selected ? 'ellipsis.circle.fill' : 'ellipsis.circle'}
@@ -71,7 +71,7 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
       accessibilityViewIsModal
       style={[
         styles.menu,
-        { maxWidth, backgroundColor: dark ? '#232C28' : '#E8EFEB', borderColor: dark ? '#54545899' : '#3C3C4324', shadowOpacity: dark ? 0.42 : 0.18 },
+        { maxWidth, backgroundColor: colors.menuSurface, borderColor: colors.menuBorder, shadowOpacity: dark ? 0.42 : 0.18 },
       ]}
     >
       {actions.map(({ id, title, symbol, fallback, onPress }) => (
@@ -81,7 +81,7 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
           accessibilityLabel={t(title)}
           testID={'jobs-rn-menu-' + id}
           onPress={onPress}
-          style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: dark ? '#FFFFFF18' : '#0000000C' }]}
+          style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: colors.menuPressed }]}
         >
           <SystemSymbol name={symbol} fallback={fallback} size={20} color={colors.text} />
           <Text style={[styles.menuTitle, { color: colors.text }]}>{t(title)}</Text>
@@ -96,7 +96,7 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
   onRoute: (route: DrawerRoute) => void;
   onAbout: () => void;
 }) {
-  const { colors, dark, prefs, t } = useEnvironment();
+  const { colors, prefs, t } = useEnvironment();
   return (
     <ScrollView showsVerticalScrollIndicator={false} testID="jobs-rn-home-drawer">
       <View style={styles.drawerIdentity}>
@@ -105,7 +105,7 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
           numberOfLines={1}
           adjustsFontSizeToFit
           minimumFontScale={0.75}
-          style={[styles.drawerDate, { color: dark ? '#8E8E93' : '#8A8A8E' }]}
+          style={[styles.drawerDate, { color: colors.drawerDate }]}
         >
           {displayDate(new Date(prefs.installDate))}
         </Text>
@@ -119,9 +119,9 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
           onPress={route ? () => onRoute(route) : onAbout}
           style={({ pressed }) => [styles.drawerRow, pressed && { backgroundColor: colors.surface }]}
         >
-          <SystemSymbol name={symbol} fallback={fallback} size={24} color={dark ? '#0A84FF' : '#009BFF'} />
+          <SystemSymbol name={symbol} fallback={fallback} size={24} color={colors.drawerIcon} />
           <Text style={[styles.drawerRowTitle, { color: colors.text }]}>{t(title)}</Text>
-          <SystemSymbol name="chevron.right" fallback="chevron-forward" size={13} color={dark ? '#636366' : '#C7C7CC'} />
+          <SystemSymbol name="chevron.right" fallback="chevron-forward" size={13} color={colors.disclosure} />
         </Pressable>
       ))}
     </ScrollView>

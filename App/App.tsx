@@ -45,7 +45,7 @@ function Navigation() {
           <Stack.Screen name="CrashLogs" component={CrashLogs} options={{ headerShown: false }} />
           <Stack.Screen name="CrashLogDetail" component={CrashLogDetail} options={{ headerShown: false }} />
           <Stack.Screen name="Device" component={Device} options={{ headerShown: false, contentStyle: { backgroundColor: colors.surface, paddingLeft: insets.left, paddingRight: insets.right } }} />
-          <Stack.Screen name="WorldClock" component={WorldClock} options={{ title: t('世界时钟') }} />
+          <Stack.Screen name="WorldClock" component={WorldClock} options={{ title: t('世界时钟'), headerTitleAlign: 'center' }} />
         </Stack.Navigator>
       </NavigationContainer>
       {showSplash && <Splash onFinish={finishSplash} />}

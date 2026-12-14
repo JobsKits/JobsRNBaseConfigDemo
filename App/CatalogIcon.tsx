@@ -43,7 +43,6 @@ const compactImages: Readonly<Record<string, number>> = {
 };
 const fontName = 'iconfontyyy';
 const glyphFont = { [fontName]: require('../Assets/CatalogIcons/JobsIconfontSample.ttf') };
-const catalogTint = (dark: boolean) => dark ? '#98989F' : '#8E8E93';
 
 function CatalogGlyph({ value, color, fallback }: { value: string; color: string; fallback: IconName }) {
   const [loaded] = useFonts(glyphFont);
@@ -52,13 +51,13 @@ function CatalogGlyph({ value, color, fallback }: { value: string; color: string
 }
 
 export function CatalogIcon({ item }: { item: CatalogEntry }) {
-  const { colors, dark } = useEnvironment();
+  const { colors } = useEnvironment();
   const id = item.swiftType ?? item.id;
   const fallback = routeIcon(item);
-  const tint = catalogTint(dark);
+  const tint = colors.catalogIcon;
   const glyph = glyphs[id];
   const asset = compactImages[id];
-  if (glyph) return <CatalogGlyph value={glyph} color={dark ? '#0A84FF' : '#0096FF'} fallback={fallback} />;
+  if (glyph) return <CatalogGlyph value={glyph} color={colors.catalogGlyph} fallback={fallback} />;
   if (asset) return <Image source={asset} style={{ width: 18, height: 18, tintColor: tint }} resizeMode="contain" />;
   if (id === 'JobsDebugPanelDemoVC') {
     return <Image source={require('../Assets/CatalogIcons/debug-panel.png')} style={{ width: 24, height: 24 }} resizeMode="contain" />;
@@ -85,10 +84,10 @@ function useIconActive(active: boolean) {
 }
 
 function ClockTitleIcon({ active }: { active: boolean }) {
-  const { dark } = useEnvironment();
+  const { colors } = useEnvironment();
   const running = useIconActive(active);
   const rotation = useRef(new Animated.Value(0)).current;
-  const color = catalogTint(dark);
+  const color = colors.catalogIcon;
   useEffect(() => {
     if (!running) return;
     const motion = Animated.loop(Animated.timing(rotation, {
@@ -116,7 +115,7 @@ function ClockTitleIcon({ active }: { active: boolean }) {
 const segmentHeights = [8, 13, 18];
 
 function ChargingTitleIcon({ active, reduceMotion }: { active: boolean; reduceMotion: boolean }) {
-  const { dark } = useEnvironment();
+  const { colors } = useEnvironment();
   const running = useIconActive(active);
   const [phase, setPhase] = useState(0);
   useEffect(() => {
@@ -129,7 +128,7 @@ function ChargingTitleIcon({ active, reduceMotion }: { active: boolean; reduceMo
       {segmentHeights.map((height, index) => {
         const charged = reduceMotion || index <= phase;
         return <View key={height} style={[styles.segment, {
-          height, backgroundColor: charged ? (dark ? '#30D158' : '#34C759') : catalogTint(dark), opacity: charged ? 1 : 0.35,
+          height, backgroundColor: charged ? colors.chargedSegment : colors.catalogIcon, opacity: charged ? 1 : 0.35,
         }]} />;
       })}
     </View>

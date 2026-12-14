@@ -18,7 +18,7 @@
     "bundle:ios": "expo export --platform ios --output-dir build/metro-ios",
     "bundle:android": "expo export --platform android --output-dir build/metro-android",
     "check:catalog": "node --test Tests/catalog.test.mjs",
-    "postinstall": "node Tools/Postinstall/postinstall.mjs"
+    "postinstall": "node Scripts/Tools/Postinstall/postinstall.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -26,6 +26,7 @@
     "@jobs-rn/catalog": "1.0.0",
     "@jobs-rn/components": "1.0.0",
     "@jobs-rn/containers": "1.0.0",
+    "@jobs-rn/media-grid": "1.0.0",
     "@jobs-rn/services": "1.0.0",
     "@jobs-rn/shell": "1.0.0",
     "@jobs-rn/social": "1.0.0",

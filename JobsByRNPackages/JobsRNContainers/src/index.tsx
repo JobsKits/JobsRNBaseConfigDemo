@@ -1,8 +1,8 @@
-import { MicroApp } from './MicroApp';
-import { OfflinePWA } from './OfflinePWA';
-import { PlatformLab } from './PlatformLab';
-import { Sandbox } from './Sandbox';
-import { Sessions } from './Sessions';
+import { MicroApp } from './Sections/micro-apps/MicroApp';
+import { OfflinePWA } from './Sections/micro-apps/OfflinePWA';
+import { PlatformLab } from './Sections/micro-apps/PlatformLab';
+import { Sandbox } from './Sections/micro-apps/Sandbox';
+import { Sessions } from './Sections/micro-apps/Sessions';
 
 const containerTitles = {
   JobsMicroApplicationDemoVC: '微应用 / Native-JS Bridge',

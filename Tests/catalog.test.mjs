@@ -16,8 +16,8 @@ function allEntries(items) {
 
 test('UIKit catalog has stable, unique and navigable routes', () => {
   const items = allEntries(catalog);
-  assert.equal(catalog.length, 18);
-  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 143);
+  assert.equal(catalog.length, 19);
+  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 145);
   assert.equal(new Set(items.map(({ id }) => id)).size, items.length);
   assert.equal(catalog[0].id, 'micro-apps');
   assert.equal(catalog.at(-1).id, 'other');

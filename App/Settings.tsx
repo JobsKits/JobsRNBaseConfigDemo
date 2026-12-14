@@ -9,14 +9,14 @@ import type { StackRoutes } from './navigation';
 type SettingsSection = 'splash' | 'language' | 'row-text';
 
 export function Settings({ navigation }: NativeStackScreenProps<StackRoutes, 'Settings'>) {
-  const { colors, dark, locale, prefs, storageError, t, update } = useEnvironment();
+  const { colors, locale, prefs, storageError, t, update } = useEnvironment();
   const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = useState<Set<SettingsSection>>(() => new Set());
   const language = languages.find(([id]) => id === locale)?.[2] ?? '跟随系统';
   const mode = themeModes.findIndex(([id]) => id === prefs.theme);
   const themeTitle = themeModes[mode]?.[2] ?? '跟随系统';
-  const background = dark ? '#000000' : '#F2F2F7';
-  const card = dark ? '#1C1C1E' : colors.background;
+  const background = colors.settingsBackground;
+  const card = colors.groupedCard;
 
   const toggle = (id: SettingsSection) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -28,7 +28,7 @@ export function Settings({ navigation }: NativeStackScreenProps<StackRoutes, 'Se
     });
   };
 
-  const disclosure = <Icon name="chevron-forward" size={17} color={dark ? '#636366' : '#C7C7CC'} />;
+  const disclosure = <Icon name="chevron-forward" size={17} color={colors.disclosure} />;
   const sectionHeader = (id: SettingsSection, title: string) => (
     <SettingsRow
       title={title}
@@ -150,8 +150,8 @@ function SettingsOption({ title, flag, selected, separate, onPress }: {
 }
 
 function SettingsSeparator() {
-  const { dark } = useEnvironment();
-  return <View style={[styles.separator, { backgroundColor: dark ? '#EBEBF526' : '#3C3C431F' }]} />;
+  const { colors } = useEnvironment();
+  return <View style={[styles.separator, { backgroundColor: colors.settingsRule }]} />;
 }
 
 const styles = StyleSheet.create({

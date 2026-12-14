@@ -35,7 +35,7 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
   const collection = useDeviceCollection();
   const copy = translations[locale] ?? translations.en!;
   const cardColor = dark ? colors.raised : colors.background;
-  const separator = dark ? '#38383A' : '#E5E7EB';
+  const separator = colors.deviceRule;
 
   useFocusEffect(useCallback(() => {
     let active = true;

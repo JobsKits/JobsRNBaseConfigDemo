@@ -1,0 +1,33 @@
+# JobsSwiftTimer系列衍生产品 Section
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+---
+
+## 🔥 <span id="前言">前言</span>
+
+在功能实验室首页展开「JobsSwiftTimer系列衍生产品」进入本组。以下入口与应用目录使用同一组 ID，跨组共用的实现通过源码链接定位。
+
+## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+本组实现或页面文件有 [Timers.tsx](<../../../JobsByRNPackages/JobsRNComponents/src/Sections/timers/Timers.tsx>)、[Tasks.tsx](<../../../JobsByRNPackages/JobsRNComponents/src/Sections/timers/Tasks.tsx>)、[AdvancedTimers.tsx](<../../../JobsByRNPackages/JobsRNComponents/src/Sections/timers/AdvancedTimers.tsx>)。
+| 应用内入口 | 路由 ID | 源码或分派 |
+| --- | --- | --- |
+| 🐯 节流防抖 | `JobsWorkerDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🧠 任务中枢@TaskCenter | `TaskCenterComponentDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| ⏰ JobsSwiftTimer | `TimerDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🛠️ Jobs时间管理大师 | `JobsTimerMgrDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🎲 时时彩@单页面管理多个Timer | `JobsMultiTimerTableDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 动态时钟图标｜顺/逆时针 | `JobsImageRotationDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🏷️ 动效数字按钮 | `AnimatedButtonNumberDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🐎 跑马灯 / 🛞 轮播图 | `JobsMarqueeDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 下拉头像为轮播图 | `JobsAvatarHistoryDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
+| 💥 倒计时按钮 | `JobsCountdownDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 时钟 | `ClockDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
+| 🎲 抽奖轮盘@仿系统减速曲线 | `LuckyWheelDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 🧧 红包雨 | `RedPacketRainDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 💣 任意UIView.layer@导火索倒计时效果 | `JobsCountdownLayerDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+| 系统进度条 | `JobsSysProgressDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
+| 自定义进度条（进度值+前进方向） | `JobsProgressDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

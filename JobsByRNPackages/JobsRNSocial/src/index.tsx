@@ -1,11 +1,14 @@
-import { AvatarHistory } from './AvatarHistory';
-import { Comments } from './Comments';
-import { MessageListDemo } from './MessageListDemo';
-import { Messages } from './Messages';
-import { Moments } from './Moments';
+import { AvatarHistory } from './Sections/feature-pages/AvatarHistory';
+import { Comments } from './Sections/feature-pages/Comments';
+import { MessageListDemo } from './Sections/feature-pages/MessageListDemo';
+import { Messages } from './Sections/feature-pages/Messages';
+import { Moments } from './Sections/basic-navigation/Moments';
+import { MediaGridDemo } from './Sections/basic-navigation/MediaGridDemo';
 
 export function supportsSocialDemo({ id }: { id: string }) {
   return [
+    'JobsMediaGridDemoVC',
+    'JobsMediaGridMomentsDemoVC',
     'MessageListDemoVC',
     'JobsAvatarHistoryDemoVC',
     'JobsSwiftCommentDemoVC',
@@ -16,6 +19,10 @@ export function supportsSocialDemo({ id }: { id: string }) {
 
 export function SocialDemo({ id, onOpenOrdinaryMessages }: { id: string; onOpenOrdinaryMessages?: () => void }) {
   switch (id) {
+    case 'JobsMediaGridDemoVC':
+      return <MediaGridDemo />;
+    case 'JobsMediaGridMomentsDemoVC':
+      return <Moments texture={false} />;
     case 'JobsAvatarHistoryDemoVC':
       return <AvatarHistory />;
     case 'MessageListDemoVC':
@@ -31,5 +38,5 @@ export function SocialDemo({ id, onOpenOrdinaryMessages }: { id: string; onOpenO
   }
 }
 
-export { JobsAvatarHistory, type JobsAvatarItem, type JobsAvatarSelection } from './AvatarHistory';
+export { JobsAvatarHistory, type JobsAvatarItem, type JobsAvatarSelection } from './Sections/feature-pages/AvatarHistory';
 export { useSocialFeedback } from './feedback';

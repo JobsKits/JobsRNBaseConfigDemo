@@ -1,9 +1,11 @@
 import { useEnvironment } from '@jobs-rn/shell';
 import { useAudioPlayer } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, AppState, Easing, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, AppState, Easing, type GestureResponderEvent, Pressable, StyleSheet, Text, View } from 'react-native';
 
 const tapSound = require('../Assets/fuse-press.wav') as number;
+const clockHoldMs = 450;
+const clockDragDistance = 8;
 
 export function FloatingTools({ active, interactive, showClock, top, bottom, onClock, onBounce }: {
   active: boolean;
@@ -14,7 +16,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   onClock: () => void;
   onBounce: (selected: boolean) => void;
 }) {
-  const { t } = useEnvironment();
+  const { t, update } = useEnvironment();
   const [clock, setClock] = useState(new Date());
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
@@ -24,34 +26,47 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
   const [clockSize, setClockSize] = useState({ width: 0, height: 0 });
   const [clockOrigin, setClockOrigin] = useState<{ x: number; y: number }>();
-  const pendingDrag = useRef(false);
-  const dragging = useRef(false);
+  const clockPress = useRef<{
+    x: number; y: number; start: number; dragging: boolean;
+  } | undefined>(undefined);
   const offset = useRef(new Animated.ValueXY()).current;
   const minX = 12;
   const maxX = Math.max(minX, bounds.width - clockSize.width - 12);
   const maxY = Math.max(0, bounds.height - bottom - clockSize.height);
   const clockX = Math.min(maxX, Math.max(minX, clockOrigin?.x ?? 15));
   const clockY = Math.min(maxY, Math.max(0, clockOrigin?.y ?? top));
-  const dragClock = PanResponder.create({
-    onMoveShouldSetPanResponderCapture: (_, gesture) => pendingDrag.current && Math.hypot(gesture.dx, gesture.dy) > 4,
-    onPanResponderGrant: () => { dragging.current = true; },
-    onPanResponderMove: (_, gesture) => offset.setValue({
-      x: Math.max(minX, Math.min(clockX + gesture.dx, maxX)) - clockX,
-      y: Math.max(0, Math.min(clockY + gesture.dy, maxY)) - clockY,
-    }),
-    onPanResponderRelease: (_, gesture) => {
-      const x = clockX + gesture.dx < (minX + maxX) / 2 ? minX : maxX;
-      const y = Math.max(0, Math.min(clockY + gesture.dy, maxY));
-      setClockOrigin({ x, y });
-      offset.setValue({ x: 0, y: 0 });
-      pendingDrag.current = false;
-    },
-    onPanResponderTerminate: () => {
-      offset.setValue({ x: 0, y: 0 });
-      pendingDrag.current = false;
-      dragging.current = false;
-    },
-  });
+
+  function cancelClockPress() {
+    clockPress.current = undefined;
+    offset.setValue({ x: 0, y: 0 });
+  }
+
+  function handleClockPress({ nativeEvent }: GestureResponderEvent, released: boolean) {
+    const press = clockPress.current;
+    if (!press) return;
+    const dx = nativeEvent.pageX - press.x;
+    const dy = nativeEvent.pageY - press.y;
+    const held = nativeEvent.timestamp - press.start >= clockHoldMs;
+    if (!press.dragging && Math.hypot(dx, dy) > clockDragDistance) {
+      if (!held) return cancelClockPress();
+      press.dragging = true;
+    }
+    const x = Math.max(minX, Math.min(clockX + dx, maxX));
+    const y = Math.max(0, Math.min(clockY + dy, maxY));
+    if (!released) {
+      if (press.dragging) offset.setValue({ x: x - clockX, y: y - clockY });
+      return;
+    }
+
+    cancelClockPress();
+    if (press.dragging) setClockOrigin({ x: x < (minX + maxX) / 2 ? minX : maxX, y });
+    else if (held) update({ showClock: false });
+    else onClock();
+  }
+
+  useEffect(() => {
+    if (!active || !interactive || !showClock || !foreground) cancelClockPress();
+  }, [active, interactive, showClock, foreground]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => setForeground(state === 'active'));
     return () => sub.remove();
@@ -82,21 +97,26 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
       accessibilityElementsHidden={!interactive} importantForAccessibility={interactive ? 'auto' : 'no-hide-descendants'}
       onLayout={({ nativeEvent }) => setBounds(nativeEvent.layout)}>
       {active && showClock && (
-        <Animated.View {...dragClock.panHandlers} style={{
+        <Animated.View style={{
           position: 'absolute', top: clockY, left: clockX, transform: offset.getTranslateTransform(),
           maxWidth: Math.max(115, bounds.width - 30),
         }}>
-          <Pressable
-            accessibilityRole="button" accessibilityLabel={t('当前时间')} testID="floating-clock" style={styles.clock}
+          <View
+            accessible accessibilityRole="button" accessibilityLabel={t('当前时间')} testID="floating-clock" style={styles.clock}
+            accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={onClock}
             onLayout={({ nativeEvent }) => setClockSize(nativeEvent.layout)}
-            delayLongPress={450}
-            onPressIn={() => { pendingDrag.current = false; dragging.current = false; }}
-            onLongPress={() => { pendingDrag.current = true; }}
-            onPress={() => { if (!dragging.current && !pendingDrag.current) onClock(); }}
+            onStartShouldSetResponder={() => true}
+            onResponderGrant={({ nativeEvent }) => {
+              clockPress.current = { x: nativeEvent.pageX, y: nativeEvent.pageY, start: nativeEvent.timestamp, dragging: false };
+            }}
+            onResponderStart={({ nativeEvent }) => { if (nativeEvent.touches.length > 1) cancelClockPress(); }}
+            onResponderMove={(event) => handleClockPress(event, false)}
+            onResponderRelease={(event) => handleClockPress(event, true)}
+            onResponderTerminate={cancelClockPress}
           >
             <Text style={styles.clockTitle}>{t('当前时间')}</Text>
             <Text style={styles.clockValue}>{clock.toLocaleTimeString('en-GB', { hour12: false })}</Text>
-          </Pressable>
+          </View>
         </Animated.View>
       )}
       {active && <>

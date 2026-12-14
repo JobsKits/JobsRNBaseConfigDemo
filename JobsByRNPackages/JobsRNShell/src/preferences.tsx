@@ -1,3 +1,5 @@
+import { darkColors, lightColors } from './theme-colors';
+export type { AppColors } from './theme-colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales, useLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -79,24 +81,10 @@ const defaultPreferences: Preferences = {
   clearedCrashLogSamples: false,
 };
 
-const lightColors = {
-  background: '#FFFFFF', surface: '#F2F2F7', text: '#151518', muted: '#5D6068', border: '#D5D6DB',
-  accent: '#0069D9', accentText: '#FFFFFF', danger: '#B82432', success: '#126834',
-  highlight: '#975600', highlightText: '#FFFFFF', overlay: '#00000070', raised: '#FFFFFF',
-};
-
-const darkColors = {
-  background: '#101114', surface: '#191B20', text: '#F5F5F7', muted: '#B0B4BF', border: '#3C4049',
-  accent: '#67ADFF', accentText: '#101114', danger: '#FF7C86', success: '#82D89A',
-  highlight: '#535762', highlightText: '#FFFFFF', overlay: '#00000095', raised: '#24262D',
-};
-
-export type AppColors = typeof lightColors;
-
 type Environment = {
   prefs: Preferences;
   update: (delta: Partial<Preferences> | ((previous: Preferences) => Partial<Preferences>)) => void;
-  colors: AppColors;
+  colors: typeof lightColors;
   dark: boolean;
   locale: TranslatedLanguage;
   t: (text: string) => string;

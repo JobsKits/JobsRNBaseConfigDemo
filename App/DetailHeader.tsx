@@ -12,7 +12,7 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
   trailing?: ReactNode;
   separator?: boolean;
 }) {
-  const { colors, dark, t } = useEnvironment();
+  const { colors, t } = useEnvironment();
   const insets = useSafeAreaInsets();
   return (
     <View style={{ paddingTop: insets.top, backgroundColor: colors.background }}>
@@ -39,7 +39,7 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
         </Pressable>
         {trailing && <View style={styles.trailing}>{trailing}</View>}
       </View>
-      {separator && <View style={[styles.separator, { backgroundColor: dark ? '#54545899' : '#3C3C432E' }]} />}
+      {separator && <View style={[styles.separator, { backgroundColor: colors.headerRule }]} />}
     </View>
   );
 }

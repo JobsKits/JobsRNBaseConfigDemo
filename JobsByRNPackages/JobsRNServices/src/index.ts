@@ -1,13 +1,13 @@
 import { createElement, type ComponentType } from 'react';
-import { AudioDemo } from './audio';
-import { DatabaseUsersDemo } from './DatabaseUsersDemo';
-import { HTTPDemo, WebSocketDemo } from './network';
-import { ObjectBoxDemo } from './ObjectBoxDemo';
-import { PhotoAlbumDemo, SaltedImageDemo } from './photos';
-import { AppJumpDemo, MotionDemo, OpenURLDemo } from './system';
-import { ClipboardDemo, CompressionDemo } from './stringTools';
-import { DecodeDemo, IdentityDemo, RandomDemo, SnowflakeDemo } from './utilities';
-import { WCDBDemo } from './WCDBDemo';
+import { AudioDemo } from './Sections/system-hardware/audio';
+import { DatabaseUsersDemo } from './Sections/database/DatabaseUsersDemo';
+import { HTTPDemo, WebSocketDemo } from './Sections/networking/network';
+import { ObjectBoxDemo } from './Sections/database/ObjectBoxDemo';
+import { PhotoAlbumDemo, SaltedImageDemo } from './Sections/shared/photos';
+import { AppJumpDemo, MotionDemo, OpenURLDemo } from './Sections/system-hardware/system';
+import { ClipboardDemo, CompressionDemo } from './Sections/utilities/stringTools';
+import { DecodeDemo, IdentityDemo, RandomDemo, SnowflakeDemo } from './Sections/utilities/utilities';
+import { WCDBDemo } from './Sections/database/WCDBDemo';
 import type { ServiceProps, ServiceRoute } from './ui';
 
 export type { DemoColors, ServiceProps, ServiceRoute } from './ui';

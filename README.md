@@ -2,6 +2,10 @@
 
 [**React Native**](https://reactnative.dev/) 双端功能实验室。首页按本仓 [Swift UIKit Demo](../JobsBaseConfig@JobsSwiftBaseConfigDemo/README.md) 的真实分组和入口排列，演示页面由工程内的私有 npm workspaces 提供。
 
+安装或更新本工程的项目级 Agent Skills，见 [Scripts](./Scripts/README.md)。
+
+首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<App/Sections/README.md>)。
+
 ## 一、本地运行
 
 | 项目 | 工具链 |
@@ -26,7 +30,7 @@ npm run android
 
 ### 安装后的钩子
 
-[package.json](./package.json) 的 `scripts.postinstall` 在 `npm ci` 或 `npm install` 完成后运行 [Postinstall](./Tools/Postinstall/README.md)。它核验每个私有包的真实模块路径、应用入口和图标，依赖或目录缺失时返回失败。单独复检用 `npm run postinstall`。原生项目生成、CocoaPods 和 Gradle 构建从对应平台的运行命令执行。
+[package.json](./package.json) 的 `scripts.postinstall` 在 `npm ci` 或 `npm install` 完成后运行 [Postinstall](./Scripts/Tools/Postinstall/README.md)。它核验每个私有包的真实模块路径、应用入口和图标，依赖或目录缺失时返回失败。单独复检用 `npm run postinstall`。原生项目生成、CocoaPods 和 Gradle 构建从对应平台的运行命令执行。
 
 ## 二、目录与本地包
 
@@ -40,19 +44,21 @@ npm run android
 | [JobsRNContainers](./JobsByRNPackages/JobsRNContainers/README.md) | 微应用桥接、会话隔离、平台能力、沙箱和离线 Web |
 | [JobsRNSocial](./JobsByRNPackages/JobsRNSocial/README.md) | 消息列表、评论、图文动态和头像历史 |
 | [JobsRNAdvancedMessageList](./JobsByRNPackages/JobsRNAdvancedMessageList/README.md) | 进阶消息的列表／网格、多选、侧滑和长按操作 |
+| [JobsRNMediaGrid](./JobsByRNPackages/JobsRNMediaGrid/README.md) | 「基础功能与导航容器」的九宫格与朋友圈共用，提供原生相机相册和全屏混合媒体浏览 |
 | [项目相关报告](./项目相关报告/README.md) | 骨架资产清单、逐路由对照和验证记录 |
 
-截至 2026-11-29，`npm run postinstall` 核对七个 `private: true` 的本地 workspace，均可通过 `@jobs-rn/*` 引用。根工程随 JobsBaseConfig 源码检出，私有包随工程安装。
+截至 2026-12-04，`npm run postinstall` 核对八个 `private: true` 的本地 workspace，均可通过 `@jobs-rn/*` 引用。根工程随 JobsBaseConfig 源码检出，私有包随工程安装。
 
 ## 三、功能与验证入口
 
 - 开屏默认展示本地图，可跳过。首页右上菜单提供搜索、批量展开或收缩和设置，长按组头排序，长按功能行置顶。左上或首页左缘打开侧栏。
+- 点按首页「当前时间」进入世界时钟，原地长按松手关闭，长按拖动后吸边。可在「设置 → 悬浮时间」重新开启。
 - 搜索历史、主题、语言、分组顺序、置顶及最近使用保存在设备上。设置页点按主题行直接循环三态，世界时钟独立保存 12／24 小时制。
 - 搜索「消息」可进入「一般站内信消息」或弹出「进阶系统消息页面」。进阶组件接入列表、网格、编辑多选、左滑删除及长按置顶。[进阶组件](./JobsByRNPackages/JobsRNAdvancedMessageList/README.md)
 - 搜索「下拉头像为轮播图」，可点头像从相册或相机导入照片，下拉浏览图片和带音轨的视频。「JobsAppDoor」可打开双风格认证，测试登录、注册、找回密码和用户名建议。[头像轮播接入](./JobsByRNPackages/JobsRNSocial/README.md) · [双风格认证](./JobsByRNPackages/JobsRNComponents/README.md)
 - 搜索 `WebSocket`，进入「WebSocket 双向通信」。地址默认 `ws://192.168.1.15:8765`，断开后可填运行终端服务的电脑地址。iOS 首次连接时允许本地网络。Android 的 `ws://` 联调使用 Debug 构建。连接后可发消息，再从电脑终端回一条。[WebSocket 局域网联调](../README.md#websocket-lan-chat)
 - 自动巡检从首页搜索进入实际页面，临时启动本机 WebSocket 服务，验证握手、收发和断开。[巡检参数和结果路径](./Tests/Inspection/README.md)
-- 目录目前对应 18 组、143 个一级 Demo 及 25 个二级路由，以 [目录测试](./Tests/catalog.test.mjs) 和 [逐路由对照](./项目相关报告/RN%20路由对照表.md) 为准。资产盘点标出 Swift 原生框架的替代实现、待移植路由和运行验证范围。
+- 目录目前对应 19 组、145 个一级 Demo 及 25 个二级路由，以 [目录测试](./Tests/catalog.test.mjs) 和 [逐路由对照](./项目相关报告/RN%20路由对照表.md) 为准。资产盘点标出 Swift 原生框架的替代实现、待移植路由和运行验证范围。
 
 ```bash
 npm run postinstall
