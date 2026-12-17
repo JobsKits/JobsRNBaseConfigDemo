@@ -1,0 +1,18 @@
+# macOS 必须使用桌面适配包的脚本，避免从外层 Expo 工程解析手机端 RN。
+require_relative '../node_modules/react-native-macos/scripts/react_native_pods'
+
+platform :macos, '14.0'
+prepare_react_native_project!
+
+target 'JobsRNBaseConfigDemo-macOS' do
+  macos_path = '../node_modules/react-native-macos'
+  use_native_modules!
+  use_react_native!(
+    :path => macos_path,
+    :app_path => File.expand_path('..', __dir__)
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer, macos_path)
+  end
+end

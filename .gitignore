@@ -19,3 +19,7 @@ android/
 /.agents/skills/jobs-macos-shell/
 /.agents/skills/jobs-gui/
 /.agents/skills/jobs-podspec/
+
+# Local Expo module sources survive native project regeneration.
+!/modules/jobs-mobile-db/ios/
+!/modules/jobs-mobile-db/android/

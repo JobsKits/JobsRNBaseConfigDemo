@@ -8,7 +8,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，当前 RN 目录登记 19 组、145 条一级 Demo 和 25 条二级路由。原目录于 2026-11-27 至 2026-11-30 核对，2026-12-04 增加九宫格与朋友圈。
+以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，当前 RN 目录登记 19 组、146 条一级 Demo 和 25 条二级路由。原目录于 2026-11-27 至 2026-11-30 核对，2026-12-04 增加九宫格与朋友圈。
 
 目录来源见 [Swift 首页登记](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[RN 目录包](<../JobsByRNPackages/JobsRNCatalog/src/catalog.ts>)和[RN 页面分发](<../App/Demo.tsx>)。
 
@@ -18,9 +18,9 @@
 
 | 粒度 | 功能已接入 | 控件已接入 | 服务已接入 | 子目录已接入 | 功能待补齐 | 待移植 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 一级 Demo | 14 | 69 | 22 | 6 | 0 | 34 | 145 |
+| 一级 Demo | 14 | 69 | 23 | 6 | 0 | 34 | 146 |
 | 二级路由 | 0 | 2 | 12 | 0 | 2 | 9 | 25 |
-| 合计 | 14 | 71 | 34 | 6 | 2 | 43 | 170 |
+| 合计 | 14 | 71 | 35 | 6 | 2 | 43 | 171 |
 
 - 功能、控件和服务的接入以当前源码中的可调用页面为准。不同平台的系统或第三方接口差异以对应行及资产盘点为准。
 - 待移植行可由首页或子目录进入页面并查看原生控制器名。
@@ -47,6 +47,7 @@
 | Realm示例 | `JobsRealmDemoVC` | 服务已接入 | [DatabaseUsersDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/Sections/database/DatabaseUsersDemo.tsx>) | [JobsRealmDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmDemoVC.swift>) | 与 Swift 的 FMDB／Realm 共用布局对应，顶部双渐变按钮、记录数与居中空态。独立 SQLite 文件保留历史记录。 |
 | WCDB 示例 | `WCDBDemoVC` | 服务已接入 | [WCDBDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/Sections/database/WCDBDemo.tsx>) | [Demo@WCDB.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@WCDB/Demo@WCDB.swift>) | 页面按 Swift 使用路径复制、三操作及可滚动控制台，查询最新 20 条。独立 SQLite 文件迁移旧时间记录并保留 ID，WCDB 与 SQLCipher 能力待原生接入。 |
 | ObjectBox | `ObjectBoxDemoVC` | 服务已接入 | [ObjectBoxDemo.tsx](<../JobsByRNPackages/JobsRNServices/src/Sections/database/ObjectBoxDemo.tsx>) | [ObjectBoxDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/ObjectBoxDemoVC.swift>) | 按 Swift UIKit 使用双输入、选中态及新增／修改／删除／查询／清空输入，查询空态可点按。独立 SQLite 库保留已有记录及 ID，原生 ObjectBox 引擎待接入。 |
+| JobsMobileDB | `JobsMobileDBDemo` | 服务已接入 | [页面](../JobsByRNPackages/JobsRNServices/src/Sections/database/JobsMobileDBDemo.tsx) · [原生模块](../modules/jobs-mobile-db/) | 直接通过 [**Expo**](https://expo.dev/) 调用共享核心 |
 
 ### 2.3、<span id="system-hardware">系统能力与硬件通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

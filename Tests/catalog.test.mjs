@@ -17,7 +17,7 @@ function allEntries(items) {
 test('UIKit catalog has stable, unique and navigable routes', () => {
   const items = allEntries(catalog);
   assert.equal(catalog.length, 19);
-  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 145);
+  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 146);
   assert.equal(new Set(items.map(({ id }) => id)).size, items.length);
   assert.equal(catalog[0].id, 'micro-apps');
   assert.equal(catalog.at(-1).id, 'other');
@@ -38,5 +38,14 @@ test('database routes remain direct and grouped by Swift provenance', () => {
   const database = catalog.find(({ id }) => id === 'database');
   assert.deepEqual(database?.children.map(({ id }) => id), [
     'JobsCoreDataDemoVC', 'FMDBDemoVC', 'JobsRealmDemoVC', 'WCDBDemoVC', 'ObjectBoxDemoVC',
+    'JobsMobileDBDemo',
   ]);
+  assert.equal(database.children.at(-1).title, 'JobsMobileDB');
+  const source = new URL('../JobsByRNPackages/JobsRNServices/src/Sections/database/', import.meta.url);
+  assert.ok(existsSync(new URL('JobsMobileDBDemo.tsx', source)));
+  const translations = JSON.parse(readFileSync(new URL('mobile-db-translations.json', source)));
+  for (const copy of Object.values(translations)) {
+    assert.deepEqual(Object.keys(copy), Object.keys(translations.en));
+    assert.ok(Object.values(copy).every(Boolean));
+  }
 });

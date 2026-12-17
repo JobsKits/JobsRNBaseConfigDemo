@@ -1,0 +1,27 @@
+{
+  "name": "jobs-rn-base-config-demo-macos",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.19.4"
+  },
+  "scripts": {
+    "start": "react-native start",
+    "macos": "react-native run-macos",
+    "pods": "pod install --project-directory=macos"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-native": "0.83.10",
+    "react-native-macos": "0.83.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.83.10",
+    "@react-native/metro-config": "0.83.10"
+  }
+}

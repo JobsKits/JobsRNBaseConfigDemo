@@ -1,0 +1,5 @@
+/macos/Pods/
+/macos/.xcode.env*
+/macos/*.xcworkspace/
+xcuserdata/
+*.xcuserstate

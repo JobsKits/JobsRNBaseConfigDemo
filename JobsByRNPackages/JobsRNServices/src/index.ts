@@ -2,6 +2,7 @@ import { createElement, type ComponentType } from 'react';
 import { AudioDemo } from './Sections/system-hardware/audio';
 import { DatabaseUsersDemo } from './Sections/database/DatabaseUsersDemo';
 import { HTTPDemo, WebSocketDemo } from './Sections/networking/network';
+import { JobsMobileDBDemo } from './Sections/database/JobsMobileDBDemo';
 import { ObjectBoxDemo } from './Sections/database/ObjectBoxDemo';
 import { PhotoAlbumDemo, SaltedImageDemo } from './Sections/shared/photos';
 import { AppJumpDemo, MotionDemo, OpenURLDemo } from './Sections/system-hardware/system';
@@ -19,6 +20,7 @@ const screens: Record<string, ComponentType<ServiceProps>> = {
   JobsRealmDemoVC: DatabaseUsersDemo,
   WCDBDemoVC: WCDBDemo,
   ObjectBoxDemoVC: ObjectBoxDemo,
+  JobsMobileDBDemo,
   JobsAppJumpDemoVC: AppJumpDemo,
   JobsAudioRecorderDemoVC: AudioDemo,
   JobsVoicePlaybackDemoVC: AudioDemo,

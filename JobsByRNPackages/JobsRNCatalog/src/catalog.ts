@@ -99,6 +99,12 @@ export const catalog: readonly CatalogEntry[] = [
         source: `${demoSources}Section@数据库/Demo@ObjectBox/ObjectBoxDemoVC.swift`,
         section: "第三方数据库",
       },
+      {
+        id: "JobsMobileDBDemo",
+        title: "JobsMobileDB",
+        subtitle: "SQLite · C++",
+        icon: "cylinder.fill",
+      },
     ],
   },
   {

@@ -1,0 +1,9 @@
+{
+  "name": "@jobs-rn/rnoh-archive",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.cjs",
+  "dependencies": {
+    "tar8": "npm:tar@8.1.9"
+  }
+}

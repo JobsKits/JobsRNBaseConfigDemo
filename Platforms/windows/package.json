@@ -1,0 +1,36 @@
+{
+  "name": "jobs-rn-base-config-demo-windows",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "react-native start",
+    "windows": "react-native run-windows"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-windows": "0.85.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.1.0",
+    "@react-native/babel-preset": "0.85.3",
+    "@react-native/metro-config": "0.85.3"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "JobsRNBaseConfigDemo",
+      "namespace": "JobsRNBaseConfigDemo",
+      "template": "cpp-app"
+    }
+  },
+  "overrides": {
+    "minimatch@^10.0.3": "11.0.13",
+    "fast-xml-parser@^4.4.1": "5.12.1"
+  }
+}

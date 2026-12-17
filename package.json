@@ -9,6 +9,11 @@
   "workspaces": [
     "JobsByRNPackages/*"
   ],
+  "jobsRNPlatforms": {
+    "macos": "Platforms/macos",
+    "windows": "Platforms/windows",
+    "ohos": "Platforms/ohos"
+  },
   "scripts": {
     "start": "expo start",
     "ios": "expo run:ios",
@@ -18,9 +23,11 @@
     "bundle:ios": "expo export --platform ios --output-dir build/metro-ios",
     "bundle:android": "expo export --platform android --output-dir build/metro-android",
     "check:catalog": "node --test Tests/catalog.test.mjs",
+    "check:platforms": "node --test Tests/platforms.test.mjs/platforms.test.mjs",
     "postinstall": "node Scripts/Tools/Postinstall/postinstall.mjs"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
     "@expo/vector-icons": "^15.0.2",
     "@jobs-rn/advanced-message-list": "1.0.0",
     "@jobs-rn/catalog": "1.0.0",
@@ -55,11 +62,18 @@
     "jpeg-js": "^0.4.4",
     "pako": "^2.1.0",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
+    "react-native-web": "^0.21.4",
     "react-native-webview": "14.0.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.13"
+    }
   },
   "devDependencies": {
     "@types/pako": "^2.0.4",
