@@ -2,7 +2,36 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、接入状态](#route-status)
+- [二、逐路由对照](#route-mapping)
+  - [2.1、微应用与容器技术学习](#micro-apps)
+  - [2.2、数据库](#database)
+  - [2.3、系统能力与硬件通信](#system-hardware)
+  - [2.4、JobsSwiftTimer系列衍生产品](#timers)
+  - [2.5、Label](#labels)
+  - [2.6、阿里巴巴矢量图标库](#iconfont)
+  - [2.7、Pods集成@其他外源框架使用示例](#external-packages)
+  - [2.8、Pods集成@网络请求适用示例](#networking)
+  - [2.9、3rd集成@区分设备条件编译](#device-integrations)
+  - [2.10、直播项目相关](#live-media)
+  - [2.11、炫技特效](#visual-effects)
+  - [2.12、实用UI@Sys](#system-ui)
+  - [2.13、实用工具集](#utilities)
+  - [2.14、一些常见功能模块页面](#feature-pages)
+  - [2.15、JXSegmentedView](#jx-segmented-view)
+  - [2.16、富文本/普通文本处理](#text)
+  - [2.17、安全推页面（高度自定义）](#navigation)
+  - [2.18、其他](#other)
+  - [2.19、基础功能与导航容器](#media-grid)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 

@@ -4,7 +4,17 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、平台边界](#scope)
+- [二、配置与复查](#verify)
+- [三、依赖兼容](#overrides)
+
+</details>
+<!-- jobs-toc:end -->
 
 ## 一、<span id="scope">平台边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

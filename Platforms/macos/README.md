@@ -5,7 +5,16 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、单独准备依赖](#setup)
+- [二、工程入口](#sources)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 

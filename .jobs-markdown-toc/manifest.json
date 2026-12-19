@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": [
+    ".jobs-markdown-toc/README.md",
+    "Platforms/README.md",
+    "Platforms/macos/README.md",
+    "Platforms/ohos/README.md",
+    "Platforms/ohos/Scripts/PrepareHvigor.mjs/README.md",
+    "README.md",
+    "Scripts/README.md",
+    "Scripts/ScriptsByAI.command/README.md",
+    "Tests/platforms.test.mjs/README.md",
+    "项目相关报告/RN 路由对照表.md"
+  ]
+}
