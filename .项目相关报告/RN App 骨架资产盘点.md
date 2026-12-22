@@ -4,7 +4,7 @@
 
 > 当前总行数：62（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-初次核对为 2026-11-27 至 2026-11-30。2026-12-17 补核各端配置与共享目录。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
+初次核对为 2026-11-27 至 2026-11-30。2026-12-17 补核各端配置与共享目录。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
 
 ## 一、App 骨架
 
