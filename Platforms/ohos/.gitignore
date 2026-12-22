@@ -1,18 +1,25 @@
+# React Native 的鸿蒙工程忽略本机配置、构建输出及签名材料。
+# IDE、Hvigor、本机 SDK 路径及签名配置。
 /harmony/.idea/
 /harmony/.hvigor/
 /harmony/local.properties
 /harmony/signing.local.json
+# 鸿蒙依赖、原生编译缓存和预览配置。
 /harmony/**/oh_modules/
 /harmony/**/.cxx/
 /harmony/**/.preview/
 /harmony/**/BuildProfile.ets
+# 自动链接配置及原生桥接代码由工具链生成。
 /harmony/entry/src/main/cpp/generated/
 /harmony/entry/src/main/cpp/autolinking.cmake
 /harmony/entry/src/main/cpp/RNOHPackagesFactory.h
 /harmony/entry/src/main/ets/RNOHPackagesFactory.ets
 /harmony/entry/src/main/ets/codegen/
+# 本地打包的资源目录。
 /harmony/entry/src/main/resources/rawfile/
+# 开发证书与签名材料留在签名环境。
 /harmony/*.p12
 /harmony/*.p7b
 /harmony/*.cer
+# RNOH 在本机维护的工作目录。
 /.rnoh/

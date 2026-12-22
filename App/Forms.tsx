@@ -179,7 +179,8 @@ function Profile() {
         ])} />
         <ListRow title={t('生日')} subtitle={profile.birthday ?? t('选择年月日')} icon="calendar-outline" onPress={openBirthday} separate={false} />
       </View>
-      <Modal visible={editing} transparent animationType="slide" onRequestClose={() => setEditing(false)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={editing} transparent animationType="slide" onRequestClose={() => setEditing(false)}>
         <View style={[styles.modal, { backgroundColor: colors.overlay }]}>
           <View style={[styles.sheet, { backgroundColor: colors.background }]}>
             <View style={styles.sheetActions}>

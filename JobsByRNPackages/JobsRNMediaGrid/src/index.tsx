@@ -210,7 +210,8 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
         <Gallery items={visible} initial={preview} onClose={() => setPreview(undefined)} />
       )}
       {source && (
-        <Modal transparent animationType="slide" onRequestClose={() => setSource(false)}>
+        <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+          transparent animationType="slide" onRequestClose={() => setSource(false)}>
           <View style={styles.backdrop}>
             <Pressable accessibilityLabel={t('取消')} style={StyleSheet.absoluteFill} onPress={() => setSource(false)} />
             <View style={[styles.sheet, { backgroundColor: colors.raised, paddingBottom: 12 + insets.bottom }]}>

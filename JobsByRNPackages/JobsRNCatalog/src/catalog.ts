@@ -48,6 +48,12 @@ export const catalog: readonly CatalogEntry[] = [
         icon: "safari",
         source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift`,
       },
+      {
+        id: "JobsRemoteKitsDemo",
+        title: "JobsRemoteKits",
+        subtitle: "Rust · C++ · WebAssembly",
+        icon: "rectangle.on.rectangle",
+      },
     ],
   },
   {

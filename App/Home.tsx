@@ -23,7 +23,7 @@ export function Home({ navigation }: HomeProps) {
   const [menu, setMenu] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [reorder, setReorder] = useState(false);
-  const [catalogStart, setCatalogStart] = useState(62);
+  const [catalogStart, setCatalogStart] = useState(0);
   const reduceMotion = useReduceCatalogMotion();
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<'demo' | 'messages' | 'me'>('demo');
@@ -150,7 +150,9 @@ export function Home({ navigation }: HomeProps) {
   );
 
   return (
-    <View style={[styles.page, { backgroundColor: colors.background, paddingTop: insets.top }]} {...drawerGesture.panHandlers}>
+    <View style={[styles.page, {
+      backgroundColor: colors.background, paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right,
+    }]} {...drawerGesture.panHandlers}>
       <Animated.View style={[styles.page, prefs.drawerMode === 'following' && {
         transform: [{ translateX: drawerProgress.interpolate({ inputRange: [0, 1], outputRange: [0, drawerWidth] }) }],
       }]} accessibilityElementsHidden={drawer}>
@@ -255,8 +257,8 @@ export function Home({ navigation }: HomeProps) {
         <FloatingTools
           active={tab === 'demo' && isFocused && !reorder}
           interactive={!drawer && !menu}
-          showClock={prefs.showClock}
-          top={catalogStart}
+          showClock={prefs.showClock && catalogStart > 0}
+          top={catalogStart + 8}
           bottom={insets.bottom + (prefs.tabEntry ? 55 : 8)}
           onClock={() => navigation.navigate('WorldClock')}
           onBounce={(selected) => {
@@ -280,7 +282,7 @@ export function Home({ navigation }: HomeProps) {
         accessibilityViewIsModal={drawer}
         style={[styles.drawer, {
           width: drawerWidth, backgroundColor: colors.background, paddingTop: insets.top + 44,
-          paddingBottom: insets.bottom,
+          paddingBottom: insets.bottom, paddingLeft: insets.left,
           transform: [{ translateX: drawerProgress.interpolate({ inputRange: [0, 1], outputRange: [-drawerWidth, 0] }) }],
         }]}
       >

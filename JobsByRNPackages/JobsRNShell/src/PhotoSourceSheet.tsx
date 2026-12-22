@@ -33,7 +33,8 @@ export function PhotoSourceSheet({ visible, onClose, onAlbum, onCamera }: {
   }
 
   return (
-    <Modal visible={visible} transparent animationType="slide"
+    <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+      visible={visible} transparent animationType="slide"
       statusBarTranslucent navigationBarTranslucent onRequestClose={onClose} onDismiss={presentSelectedSource}>
       <View style={styles.overlay} accessibilityViewIsModal>
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]}

@@ -122,7 +122,8 @@ export function Gallery({ items, initial, onClose }: { items: readonly MediaGrid
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   return (
-    <Modal animationType="fade" onRequestClose={onClose}>
+    <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+      animationType="fade" onRequestClose={onClose}>
       <StatusBar barStyle="light-content" />
       <View {...swipeDown.panHandlers} style={[styles.browser, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={styles.viewerHeader}>

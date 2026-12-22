@@ -33,17 +33,17 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-在 `JobsRNBaseConfigDemo` 的手机端，先搜「消息」体验普通列表和进阶列表，再搜「九宫格」编辑图片与视频，最后到「朋友圈」看看同一网格怎样嵌进动态。想检查原生能力，可以从「数据库 → JobsMobileDB」离线发送一条消息，重启 App 验证恢复。
+> 当前总行数：121（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**React Native**](https://reactnative.dev/) 跨端功能实验室。手机首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
 
+## 一、<span id="demo-guide">功能实验室导览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在 `JobsRNBaseConfigDemo` 的手机端，先搜「消息」体验普通列表和进阶列表，再搜「九宫格」编辑图片与视频，最后到「朋友圈」看看同一网格怎样嵌进动态。想检查原生能力，可以从「数据库 → JobsMobileDB」离线发送一条消息，重启 App 验证恢复。
+
 首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<./App/Sections/README.md>)。
 
-右键「一键配置 RN 项目」支持 Android、iOS、Web、macOS、WindowsOS 与 HarmonyOS。后面三端独立锁定依赖，复用 31 个跨端示例。请先看[平台配置、主机要求和测试](./Platforms/README.md)。
-
-本项目由 Jobs 维护，面向需要对照各端实现、复用组件和测试交互的开发者。[本地运行](#getting-started) · [持续集成与制品](#github-actions) · [项目规模](#inventory) · [父仓与脚本](#repository)
-
-## 一、<span id="demo-guide">功能实验室导览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+首页「微应用与容器技术学习 → [JobsRemoteKits](<./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/README.md>)」打开本机练习桌面。先试只看时点击，再允许操作 30 秒，最后收回并重试。无需连接外部服务。
 
 手机端默认显示可跳过的本地图片开屏，5 秒后进入功能实验室。默认展开首组，长按组头排序、长按条目置顶。点左上角或从首页左缘右滑可打开侧栏。右上角菜单提供搜索、批量展开或收缩和设置。搜索支持标题、组名和控制器 ID。左侧抽屉提供用户信息、崩溃日志、最近使用、设置与关于。[设置页](./App/Settings.tsx)可选择 Demo 列表或三标签入口，调整开屏、抽屉、悬浮时间、返回收缩、语言和文字样式。
 
@@ -91,6 +91,10 @@ flowchart TD
 
 ## 二、<span id="getting-started">本地运行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+右键「一键配置 RN 项目」支持 Android、iOS、Web、macOS、WindowsOS 与 HarmonyOS。后面三端独立锁定依赖，复用 31 个跨端示例。请先看[平台配置、主机要求和测试](./Platforms/README.md)。
+
+本项目由 Jobs 维护，面向需要对照各端实现、复用组件和测试交互的开发者。[本地运行](#getting-started) · [持续集成与制品](#github-actions) · [项目规模](#inventory) · [父仓与脚本](#repository)
+
 - [**JavaScript**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)　[**Node.js**](https://nodejs.org) 22.13+（22 系列）、24.3+（24 系列）或 26+，[**npm**](https://www.npmjs.com/)，[**TypeScript**](https://www.typescriptlang.org/) 6.0。
 - **App**　[**React**](https://react.dev/) 19.3、[**React Native**](https://reactnative.dev/) 0.88.1、[**Expo SDK**](https://docs.expo.dev/versions/latest/) 58、[**Hermes**](https://hermesengine.dev/)。
 - [**iOS**](https://developer.apple.com/ios/)　[**MacOS**](https://www.apple.com/macos/)、[**Xcode**](https://developer.apple.com/xcode/)、[**iOS Simulator**](https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device)、[**CocoaPods**](https://cocoapods.org/)。原生工程生成的最低目标为 [**iOS**](https://developer.apple.com/ios/) 16.4。
@@ -118,7 +122,7 @@ npm run ios
 
 首页「数据库 → JobsMobileDB」直达[演示页](./JobsByRNPackages/JobsRNServices/src/Sections/database/JobsMobileDBDemo.tsx)。使用 `0.1.0-dev` 的 [**SQLite**](https://www.sqlite.org/) 3.53.0 明文样例，默认账号 A。点「生成 1,000 条」和「离线发送」，重新打开后应有 1,001 条消息，其中 1 条待发。点「确认两次」后再重开，应只看到 1 条已发送，待发为零。每页 50 条，可切换到独立账号 B，验证失败事务回滚。重置需确认，只清空当前账号的样例。压测在独立库中写入 10,000 条。
 
-使用 `npm run ios` 或 `npm run android` 构建包含[本地模块](./modules/jobs-mobile-db/)的 [**Expo**](https://expo.dev/) 客户端。页面在打开时查找 `JobsMobileDBDemo`，通过原生异步调用执行操作。已有客户端若缺少模块，须重新编译。样例保存在应用私有目录，卸载或清除应用数据后可能丢失。查看[服务代码](./JobsByRNPackages/JobsRNServices/src/Sections/database/README.md)、[构建核验](./项目相关报告/JobsMobileDB/Build.json)和[核心来源与许可](./项目相关报告/JobsMobileDB/)。
+使用 `npm run ios` 或 `npm run android` 构建包含[本地模块](./modules/jobs-mobile-db/)的 [**Expo**](https://expo.dev/) 客户端。页面在打开时查找 `JobsMobileDBDemo`，通过原生异步调用执行操作。已有客户端若缺少模块，须重新编译。样例保存在应用私有目录，卸载或清除应用数据后可能丢失。查看[服务代码](./JobsByRNPackages/JobsRNServices/src/Sections/database/README.md)、[构建核验](./.项目相关报告/JobsMobileDB/Build.json)和[核心来源与许可](./.项目相关报告/JobsMobileDB/)。
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">3.2、常用交互与联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -166,7 +170,7 @@ npm run bundle:android
 
 ## 五、<span id="inventory">项目规模与依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-19，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、171 个路由 ID，含 146 个一级项和 25 个二级项。其中 120 个实验已接入（功能 14、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 43 个待移植项。桌面与鸿蒙复用 31 个示例。
+截至 2026-12-20，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、172 个路由 ID，含 147 个一级项和 25 个二级项。其中 121 个实验已接入（功能 15、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 43 个待移植项。桌面与鸿蒙复用 31 个示例。
 
 ### 5.1、<span id="code-size">源码构成</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -174,15 +178,15 @@ npm run bundle:android
 
 | 类别 | 文件数 | 行数 | 行数占比 |
 | --- | ---: | ---: | ---: |
-| 业务与页面 | 84 | 15659 | 95.37% |
-| 测试 | 3 | 220 | 1.34% |
-| 配置与脚本 | 4 | 541 | 3.29% |
+| 业务与页面 | 86 | 15702 | 95.32% |
+| 测试 | 3 | 230 | 1.40% |
+| 配置与脚本 | 4 | 541 | 3.28% |
 
 ```mermaid
 pie showData
     title 源码行数分布
-    "业务与页面" : 15659
-    "测试" : 220
+    "业务与页面" : 15702
+    "测试" : 230
     "配置与脚本" : 541
 ```
 

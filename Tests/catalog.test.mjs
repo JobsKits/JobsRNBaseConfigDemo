@@ -17,7 +17,7 @@ function allEntries(items) {
 test('UIKit catalog has stable, unique and navigable routes', () => {
   const items = allEntries(catalog);
   assert.equal(catalog.length, 19);
-  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 146);
+  assert.equal(catalog.reduce((count, item) => count + item.children.length, 0), 147);
   assert.equal(new Set(items.map(({ id }) => id)).size, items.length);
   assert.equal(catalog[0].id, 'micro-apps');
   assert.equal(catalog.at(-1).id, 'other');
@@ -48,4 +48,14 @@ test('database routes remain direct and grouped by Swift provenance', () => {
     assert.deepEqual(Object.keys(copy), Object.keys(translations.en));
     assert.ok(Object.values(copy).every(Boolean));
   }
+});
+
+test('JobsRemoteKits is a standalone offline entry in the first group', () => {
+  const row = catalog[0].children.find(entry => entry.id === 'JobsRemoteKitsDemo');
+  assert.equal(row?.title, 'JobsRemoteKits');
+  const pkg = new URL('../JobsByRNPackages/JobsRNContainers/src/', import.meta.url);
+  const html = JSON.parse(readFileSync(new URL('Sections/micro-apps/JobsRemoteKits.json', pkg))).html;
+  assert.match(readFileSync(new URL('index.tsx', pkg), 'utf8'), /return <JobsRemoteKitsDemo \/>/);
+  assert.match(html, /WebAssembly/);
+  assert.doesNotMatch(html, /<script[^>]+src=/);
 });

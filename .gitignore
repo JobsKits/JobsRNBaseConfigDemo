@@ -1,12 +1,17 @@
+# React Native 基础工程忽略依赖、Expo 生成目录及本机签名材料。
+# 本机安装的依赖、Expo 缓存及编译输出。
 node_modules/
 .expo/
 dist/
 build/
+# 忽略可重新生成的原生工程目录，手写模块按下方例外保留。
 ios/
 android/
+# 密钥库及签名描述文件仅存放在开发或签名环境。
 *.jks
 *.keystore
 *.mobileprovision
+# 调试日志与访达元数据。
 *.log
 .DS_Store
 
@@ -21,5 +26,6 @@ android/
 /.agents/skills/jobs-podspec/
 
 # Local Expo module sources survive native project regeneration.
+# 保留 JobsMobileDB 模块的 iOS 和 Android 接入源码，供原生工程重新生成时使用。
 !/modules/jobs-mobile-db/ios/
 !/modules/jobs-mobile-db/android/

@@ -1,5 +1,7 @@
+# React Native 的 macOS 工程忽略本机安装的 Pods、构建环境与工作区。
 /macos/Pods/
 /macos/.xcode.env*
 /macos/*.xcworkspace/
+# Xcode 用户数据和窗口状态仅供当前开发者使用。
 xcuserdata/
 *.xcuserstate

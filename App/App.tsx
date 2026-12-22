@@ -99,7 +99,7 @@ function Splash({ onFinish }: { onFinish: () => void }) {
         onFinish();
         Linking.openURL('https://www.baidu.com').catch(() => {});
       }} style={StyleSheet.absoluteFill} />
-      <Pressable accessibilityRole="button" accessibilityLabel={t('跳过')} testID="jobs-rn-skip-splash" onPress={onFinish} style={[styles.skip, { top: insets.top + 10, backgroundColor: colors.surface }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('跳过')} testID="jobs-rn-skip-splash" onPress={onFinish} style={[styles.skip, { top: insets.top + 10, right: insets.right + 20, backgroundColor: colors.surface }]}>
         <Text style={{ color: colors.text }}>{t('跳过')} · {remaining}</Text>
       </Pressable>
     </View>
@@ -122,5 +122,5 @@ const styles = StyleSheet.create({
   splashMedia: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   notification: { position: 'absolute', left: 24, right: 24, alignItems: 'center', zIndex: 150 },
   notificationText: { overflow: 'hidden', maxWidth: 340, fontSize: 14, textAlign: 'center', paddingHorizontal: 17, paddingVertical: 10, borderRadius: 16 },
-  skip: { position: 'absolute', right: 20, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center', borderRadius: 22 },
+  skip: { position: 'absolute', paddingHorizontal: 16, minHeight: 44, justifyContent: 'center', borderRadius: 22 },
 });

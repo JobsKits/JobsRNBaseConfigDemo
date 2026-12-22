@@ -1,5 +1,9 @@
 # JobsRNSocial
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：5（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `@jobs-rn/social` 导出 `SocialDemo` 和 `supportsSocialDemo`，承载消息详情、编辑、评论、图文动态和头像轮播。样例来自 Swift UIKit Demo，交互状态位于当前页面或当前进程。
 
 ## 下拉头像为轮播图

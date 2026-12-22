@@ -126,7 +126,8 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
           )}
         />
       )}
-      <Modal visible={confirmClear} transparent animationType="fade" onRequestClose={() => setConfirmClear(false)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={confirmClear} transparent animationType="fade" onRequestClose={() => setConfirmClear(false)}>
         <View style={styles.confirmationOverlay} accessibilityViewIsModal>
           <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]}
             accessible={false} onPress={() => setConfirmClear(false)} />

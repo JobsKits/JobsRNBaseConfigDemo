@@ -7,12 +7,16 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-暂无章节。
+- [🔥 前言](#jobs-toc-heading-1)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 按[平台说明](../../Platforms/README.md)准备依赖，在靶场根目录执行 `npm run check:platforms`。
 

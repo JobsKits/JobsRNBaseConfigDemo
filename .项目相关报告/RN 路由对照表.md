@@ -37,7 +37,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，当前 RN 目录登记 19 组、146 条一级 Demo 和 25 条二级路由。原目录于 2026-11-27 至 2026-11-30 核对，2026-12-04 增加九宫格与朋友圈。
+> 当前总行数：226（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，当前 RN 目录登记 19 组、147 条一级 Demo 和 25 条二级路由。原目录于 2026-11-27 至 2026-11-30 核对，2026-12-04 增加九宫格与朋友圈。 2026-12-20 增加独立 JobsRemoteKits 演示。
 
 目录来源见 [Swift 首页登记](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[RN 目录包](<../JobsByRNPackages/JobsRNCatalog/src/catalog.ts>)和[RN 页面分发](<../App/Demo.tsx>)。
 
@@ -47,9 +49,9 @@
 
 | 粒度 | 功能已接入 | 控件已接入 | 服务已接入 | 子目录已接入 | 功能待补齐 | 待移植 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 一级 Demo | 14 | 69 | 23 | 6 | 0 | 34 | 146 |
+| 一级 Demo | 15 | 69 | 23 | 6 | 0 | 34 | 147 |
 | 二级路由 | 0 | 2 | 12 | 0 | 2 | 9 | 25 |
-| 合计 | 14 | 71 | 35 | 6 | 2 | 43 | 171 |
+| 合计 | 15 | 71 | 35 | 6 | 2 | 43 | 172 |
 
 - 功能、控件和服务的接入以当前源码中的可调用页面为准。不同平台的系统或第三方接口差异以对应行及资产盘点为准。
 - 待移植行可由首页或子目录进入页面并查看原生控制器名。
@@ -66,6 +68,7 @@
 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 功能已接入 | [PlatformLab.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/PlatformLab.tsx>) | [JobsMPaaSDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift>) |  |
 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 功能已接入 | [Sandbox.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/Sandbox.tsx>) | [JobsSandboxDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift>) |  |
 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 功能已接入 | [OfflinePWA.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/OfflinePWA.tsx>) | [JobsPWADemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift>) | 随包运行离线页面，远程 HTTPS 页面可检测浏览器的实际 SW 和 CacheStorage。 |
+| JobsRemoteKits | `JobsRemoteKitsDemo` | 功能已接入 | [离线授权练习](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/JobsRemoteKits.tsx>) |
 
 ### 2.2、<span id="database">数据库</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

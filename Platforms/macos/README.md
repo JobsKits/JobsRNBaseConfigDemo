@@ -10,6 +10,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、单独准备依赖](#setup)
 - [二、工程入口](#sources)
 
@@ -17,6 +18,10 @@
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：22（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 在[靶场根目录](../../README.md)的「一键配置 RN 项目」中勾选 macOS。配置工具准备本目录的 JavaScript 依赖和原生 Pods，完成后返回配置结果。
 

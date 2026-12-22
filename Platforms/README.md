@@ -7,6 +7,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
+- [🔥 前言](#jobs-toc-heading-1)
 - [一、按平台准备依赖](#projects)
 - [二、示例和验证](#shared)
 
@@ -14,6 +15,10 @@
 <!-- jobs-toc:end -->
 
 ---
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 在 Finder 或资源管理器里选中[靶场根目录](../README.md)，右键打开「一键配置 RN 项目」。勾选要准备的平台，点击开始，在终端读完说明后按回车。未选平台时只准备根工程。配置流程不编译、安装或启动应用。
 

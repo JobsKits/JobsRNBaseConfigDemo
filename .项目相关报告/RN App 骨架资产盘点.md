@@ -1,6 +1,10 @@
 # RN App 骨架资产盘点
 
-初次核对为 2026-11-27 至 2026-11-30。2026-12-17 补核各端配置与共享目录。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：62（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+初次核对为 2026-11-27 至 2026-11-30。2026-12-17 补核各端配置与共享目录。基准为 [Swift UIKit App 骨架功能盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>)、[原生 iOS Demo 需求复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md>)及当前 UIKit 路由源码。详细 Demo 清单见 [RN 路由对照表](./RN%20路由对照表.md)。
 
 ## 一、App 骨架
 
@@ -11,11 +15,14 @@
 | 安装与启动 | 终端 `npm ci` 或右键「配置开发环境」按锁文件安装，再运行 `scripts.postinstall`。iOS、Android 分别由 Expo 生成原生工程并启动 RN 注册入口 | App 管理八个私有 workspace，npm 锁文件固定依赖。项目级 `allow-remote=root` 在 npm 12 允许直接声明的 SheetJS CDN 压缩包。应用入口从相对路径解析 | [.npmrc](../.npmrc)、[package.json](../package.json)、[postinstall.mjs](../Scripts/Tools/Postinstall/postinstall.mjs)、[index.ts](../index.ts) | macOS 已安装右键脚本在 npm 12.2.3 下切换备用缓存后完成安装，核验七个本地包并进入平台选择。双端原生工程已生成 |
 | App 开屏 | 启动时覆盖已准备好的首页。五秒自动结束，可手动跳过。设置提供本地图片、GIF、远程图片、本地视频与远程视频 | 默认启用、本地图片。选项下次启动生效，离场取消计时 | [App.tsx](../App/App.tsx)、[Settings.tsx](../App/Settings.tsx) | RN 开屏点击跳转系统浏览器。摇一摇跳转和 Swift 预下载缓存待补。GIF 在 Android 的显示待验 |
 | 首页目录 | 19 组，首组展开。组头点按时同步播放内容折叠、箭头旋转与布局过渡，展开后按 Swift 的方式定位组头；菜单保留批量展开／收缩。长按组头排序，功能行可置顶。 | 展开集合为内存状态，排序与置顶写入 AsyncStorage。减弱动态效果时直接更新。「其他」保持末尾。 | [Home.tsx](../App/Home.tsx)、[CatalogSection.tsx](../App/CatalogSection.tsx)、[CatalogIcon.tsx](../App/CatalogIcon.tsx) | iOS 目录按 Swift 登记使用 SF Symbols、自有图标字体及图片，Android 沿用 Ionicons 等备用图标。 |
+| JobsRemoteKits | 首页微应用组末项，打开本地授权练习。申请、拒绝、允许、点击定位、收回与停止 | 初始未共享，授权 30 秒。仅本页内存，隐藏文档或离开即终止。宿主不申请录屏及系统控制 | [目录](../JobsByRNPackages/JobsRNCatalog/src/catalog.ts)、[分派](../JobsByRNPackages/JobsRNContainers/src/index.tsx)、[页面及资源](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/README.md) | 2026-12-20 独立工作副本完成 4 项目录测试、类型检查、Android 与 iOS Metro 打包。离线内容已在 Chrome 沙箱验证，原生 WebView 及设备未验 |
 | 搜索 | 右上菜单进入，按名称、组名、Swift 控制器名和关键词搜索。逐处高亮，零结果时显示空态。结果行沿用首页与子目录的标题和可见副标题 | 初始空查询显示历史，最多 20 条，回车从原生输入事件读取完整关键词。右侧垃圾桶删除当条并保留读屏名称，清空需点弹窗左侧「清空」，右侧「取消」保留历史。退出搜索保留首页位置 | [Search.tsx](../App/Search.tsx) | 独立原生栈路由，支持子入口，显示扁平结果。双端 Metro 打包与 iOS Release 模拟器工作区构建通过。iPhone 17e／iOS 27.2 实测回车记录完整关键词、图标单删、清空确认左右位置、取消保留以及确认清空 |
 | 侧栏和最近使用 | 首页左上、左缘右滑打开。居中 App 图标与安装日期，依次为用户信息、崩溃日志、最近使用、设置、关于。设置与右上菜单共用 `Settings`，关于显示提示。 | 默认半宽且内容随动，设置可切到固定方式。最近使用去重保留 30 项，安装日期来自已有偏好存储。 | [HomeMenus.tsx](../App/HomeMenus.tsx)、[Home.tsx](../App/Home.tsx)、[CrashLogs.tsx](../App/CrashLogs.tsx) | 崩溃日志页面提供测试样本、详情与复制，RN 原生崩溃归档仍待接入。 |
 | 用户与设备信息 | 抽屉首项进入，显示用户信息与本机公开设备信息两组，可各自展开／收起。联网采集、刷新结果、打开采集网页、清除采集对应独立操作。 | 无会话值使用占位，设备基础值可离线读取。采集由用户操作触发，当页维护采集会话，离页清理。 | [Device.tsx](../App/Device.tsx)、[DeviceCollection.ts](../App/DeviceCollection.ts) | iOS 描述文件及实际 UDID 依赖实体设备。登录凭据使用占位。 |
 | 导航与主题 | 首页功能菜单含搜索 Demo、全部展开／全部收缩、设置。独立设置页与 Demo 共用紧凑导航栏，设置右上留空，主题行点按即循环。 | 跟随系统→白天→黑夜→跟随系统，选择持久化。返回首页按设置处理收缩和回顶刷新。 | [HomeMenus.tsx](../App/HomeMenus.tsx)、[DetailHeader.tsx](../App/DetailHeader.tsx)、[Demo.tsx](../App/Demo.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | 首页功能菜单按 Swift 采用独立圆角阴影卡片，主题入口位于设置。 |
 | 语言与文字 | 设置页折叠卡片选择语言和 Demo 单元格文字策略。支持简繁中文、藏文、英语、日语、法语、西班牙语、德语、俄语、韩语、Tagalog、跟随系统。 | 跟随系统按设备语言顺序解析，保留简繁变体。修改立即保存并应用，展开状态随页面销毁。 | [Settings.tsx](../App/Settings.tsx)、[ui.tsx](../JobsByRNPackages/JobsRNShell/src/ui.tsx) | 设置卡片和开关按 Swift 布局呈现。 |
+| iPhone Duo 首页 | 浮钟默认位于导航栏实际底边下 8 pt。左右按钮、抽屉和开屏跳过按钮避开对应侧安全区。 | 随窗口和安全区变化重排。手动拖钟仍可使用全窗，吸边保存左右方向，尺寸变化时终止未完成的拖动。位置仅在页面内生效，沿用 `showClock`。 | [开屏](../App/App.tsx) · [首页](../App/Home.tsx) · [浮动控件](../App/FloatingTools.tsx) | 横竖屏随宿主窗口变化，不依赖机型尺寸。 |
+| iPhone 弹层 | 表单、搜索、图源选择、媒体预览、消息、数据库和系统控件等 15 处 Modal 均允许横竖屏，避免打开后被切回竖屏。 | 弹出期间配合宿主允许的方向，无新开关或存储。 | [表单](../App/Forms.tsx) · [搜索](../App/Search.tsx) · [公共弹层](../JobsByRNPackages/JobsRNShell/src/PhotoSourceSheet.tsx) · [媒体](../JobsByRNPackages/JobsRNMediaGrid/src/) · [组件](../JobsByRNPackages/JobsRNComponents/src/Sections/) · [消息](../JobsByRNPackages/JobsRNSocial/src/) · [数据库](../JobsByRNPackages/JobsRNServices/src/Sections/database/DatabaseUsersDemo.tsx) | 已核验 `supportedOrientations` 声明，逐弹层真机操作待验。 |
 | 时间与悬浮操作 | 点按「当前时间」进入标题居中的世界时钟。原地长按 450 毫秒后松手直接关闭，在「设置 → 悬浮时间」重开。长按拖动后左右吸边，拖回原位或中断均不会关闭。右下计时短按启停。左下短按播放声音并切换列表首尾，长按 0.8 秒点燃 1.2 秒导火索环并放大，松手／取消收回。 | 悬浮钟默认开启，沿用 `showClock` 持久化。悬浮钟和右下计时只在首页前台更新。浮控位置与导火索动画为页面内状态，世界时钟的 12／24 小时制独立持久化。 | [FloatingTools.tsx](../App/FloatingTools.tsx)、[LocalTools.tsx](../App/LocalTools.tsx)、[导航](../App/App.tsx) | iOS 动画使用原生驱动，长按完成后抑制短按。 |
 | App 入口与偏好 | 设置切换 Demo 列表与三 Tab，调整开屏、时间按钮、回顶刷新、销毁提示与侧栏模式。开屏内容、应用语言及单元格文字策略在页内展开。 | 初装默认 Demo 列表、开屏和悬浮钟开启、回顶部刷新和返场收缩开启、销毁提示开启。已有显式值保留。统一保存在 `jobs.rn.preferences.v1`。 | [Settings.tsx](../App/Settings.tsx)、[preferences.tsx](../JobsByRNPackages/JobsRNShell/src/preferences.tsx) | iOS 返回首页收缩使用系统开关。三 Tab 模式复用消息 Demo，Swift 多 Window 和桥接能力逐项见路由表。 |
 | 发帖及资料 | 从「业务页面」进入发帖和编辑个人资料。相册、草稿和年月日确认可操作 | 草稿、资料和头像在本设备保存 | [Forms.tsx](../App/Forms.tsx) | 权限和重启回读待实际逐项验收 |
@@ -33,7 +40,7 @@
 - [JobsMobileDB](../JobsByRNPackages/JobsRNServices/src/Sections/database/JobsMobileDBDemo.tsx) 使用原生模块 `JobsMobileDBDemo`，版本 `0.1.0-dev`，[**SQLite**](https://www.sqlite.org/) 3.53.0。默认账号 A，A、B 与压测库分开保存。[**iOS**](https://developer.apple.com/ios/) 使用应用支持目录，[**Android**](https://developer.android.com/) 使用 `noBackupFilesDir`。异步执行，离页后忽略迟到结果。入口按需加载，缺少原生模块时显示错误。重置需确认，仅清空当前账号的样例消息。 2026-12-15 本地静态检查、目录测试 3 项、[**Android**](https://developer.android.com/) [**Metro**](https://metrobundler.dev/) 导出、双端预生成与模块发现通过。[苹果模拟器](./JobsMobileDB/RN-iOS.tsv)及[安卓模拟器](./JobsMobileDB/RN-Android.tsv)均从首页打开，冷启动恢复、重复确认、回滚、分页、切号与重置通过。真机待验。
 - RN 网络使用原生 Fetch 和 WebSocket。公共回显、模拟数据、串行、并发、上传、下载均有操作入口。CONNECT 隧道及 TRACE 的底层请求能力仍待适配。WebSocket 由首页搜索进入，默认地址 `ws://192.168.1.15:8765`，断开后可改，默认消息为 `Hello WebSocket`。地址、正文、连接和日志留在页面，离开时释放连接。iOS 使用本地网络权限，Android 使用 Debug 明文连接。类型检查、三个目录测试、双端 Metro 构建和巡检脚本静态检查通过。巡检服务用本地客户端验证真实收发和无收包失败路径，Maestro 设备实跑待验。[网络页面](../JobsByRNPackages/JobsRNServices/src/Sections/networking/network.tsx) · [巡检](../Tests/Inspection/README.md)
 - 手势解锁和倒计时由 RN 状态与本地存储承载。冻结表格、富文本、滚轮、刷新、Tab／侧栏及手势为对应 RN 交互。Swift 原生绘制、动画参数、局部动效与样本数据仍有差异。[组件注册](../JobsByRNPackages/JobsRNComponents/src/index.ts)
-- 已登记的 171 个路由中，120 个接入可操作页面，6 个接入子目录，2 个为部分实现，43 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口、Flutter／Unity 和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
+- 已登记的 172 个路由中，121 个接入可操作页面，6 个接入子目录，2 个为部分实现，43 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口、Flutter／Unity 和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录校验和 TypeScript 类型检查通过。 [逐路由对照](<./RN 路由对照表.md>)
 
@@ -41,6 +48,7 @@
 
 | 范围 | 结果 |
 | --- | --- |
+| 2026-12-22 iPhone Duo | 隔离工作副本通过类型检查、4 项目录测试、iOS Metro 生产导出及 arm64 模拟器 Release 构建。核对产物四方向声明及打包内容中 15 处弹层声明。组件级模拟验证短按、长按关闭、向右吸边和变宽时中断拖动。新编译的 Release 宿主在 iOS 27.3 Duo 模拟器上完成展开、闭合、半折、转向和恢复展开，5 张首页截图均确认浮钟位于导航下，左右下角按钮避开安全区。实体机及各弹层实操待验。 |
 | 2026-12-17 六端配置 | 在靶场隔离副本中通过已安装的右键工具执行 Android、iOS、macOS、鸿蒙、Web，退出码 0。Gradle 解析成功。iOS 复用既有 Pods 并还原本地数据库模块，共 118 个 Pod，macOS 80 个。OHPM 与 JS 对齐 RNOH 0.86.1，Hvigor 任务清单、自动链接与代码生成通过。Windows 方案预检通过，Mac 返回 65，Windows 上的 VS、SDK 与 NuGet 还原待验。 |
 | 2026-12-17 依赖与路由 | Android、iOS 和 Web 的 Expo 生产资源导出通过。类型检查、3 项目录测试、6 项独立平台测试和 3 项鸿蒙依赖测试通过。根工程和鸿蒙 npm 审计各 0 条。macOS 16 条、Windows 15 条中危告警均涉及 `glob`，保留现有 RN 工具链所依赖的回调接口。未构建原生应用，未启动应用。 |
 | 2026-12-13 首页浮钟 | TypeScript、3 项目录测试、iOS 与 Android 的 Expo 生产导出通过。模拟组件响应事件验证点按、长按松手、拖回、手势中断、提前移动和多指干扰，共 6 项通过。两端原生手势、设置重开、重启保持和标题位置待设备复测。 |
@@ -50,7 +58,7 @@
 | Windows 脚本依赖回归（2026-11-29） | macOS 上以 PowerShell 运行 Windows 右键脚本的 npm 调用和缓存回退，使用 npm 12.2.3 及隔离夹具。项目 `.npmrc` 生效时安装退出码为 0，锁文件逐字节一致。移除夹具配置复现 `EALLOWREMOTE`。Windows 资源管理器实机待验。 |
 | TypeScript | `npm run typecheck` 通过 |
 | 2026-12-04 九宫格与朋友圈 | 8 个私有包安装钩子、TypeScript、3 项目录测试、双端 Metro、Android 原生 Debug APK 和 iOS Release 模拟器构建通过。iPhone 17 Pro／iOS 27.2 安装并启动成功。两个 Demo 的原生手势、相机相册和物理震动待设备验证。 |
-| 目录验证 | `npm run check:catalog` 核实 19 组、146 个一级入口和 25 个二级入口的 ID、数据库次序，以及工作区内 Swift 对应文件路径 |
+| 目录验证 | `npm run check:catalog` 核实 19 组、147 个一级入口和 25 个二级入口的 ID、数据库次序，以及工作区内 Swift 对应文件路径 |
 | Metro | iOS 与 Android 已分别导出 Hermes bundle 和所需本地资产 |
 | 原生工程 | iOS 和 Android 的 Expo prebuild 通过，两端生成配置含录音权限 |
 | iOS 原生启动 | Xcode 27.2 构建 Release 模拟器 App，安装并启动于 iPhone 13／iOS 27.2。已观察到全屏开屏、自动进入首页，以及随系统切换为黑夜。截图保存在本机 `build/QA/ios-launch.png`、`build/QA/ios-home-light.png`、`build/QA/ios-home-dark.png`。逐个 Demo 的点按与真机权限待验 |

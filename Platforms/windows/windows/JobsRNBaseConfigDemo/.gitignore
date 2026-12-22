@@ -1,1 +1,2 @@
+# Windows 版 JobsRNBaseConfigDemo 忽略打包生成的 Bundle 目录。
 /Bundle

@@ -117,7 +117,8 @@ export function PickerDemo({ colors }: ColorsProps) {
           </Pressable>
         );
       })}
-      <Modal transparent animationType="slide" visible={mode !== null} onRequestClose={() => setMode(null)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        transparent animationType="slide" visible={mode !== null} onRequestClose={() => setMode(null)}>
         <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: '#0008' }}>
           <Pressable style={{ flex: 1 }} onPress={() => setMode(null)} accessibilityRole="button" accessibilityLabel="关闭选择器" />
           <View accessibilityViewIsModal style={{ paddingTop: 8, paddingBottom: 24, backgroundColor: colors.background, borderTopLeftRadius: 12, borderTopRightRadius: 12 }}>

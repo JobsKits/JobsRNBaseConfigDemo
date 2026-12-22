@@ -25,7 +25,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   const [foreground, setForeground] = useState(AppState.currentState === 'active');
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
   const [clockSize, setClockSize] = useState({ width: 0, height: 0 });
-  const [clockOrigin, setClockOrigin] = useState<{ x: number; y: number }>();
+  const [clockOrigin, setClockOrigin] = useState<{ right: boolean; y: number }>();
   const clockPress = useRef<{
     x: number; y: number; start: number; dragging: boolean;
   } | undefined>(undefined);
@@ -33,7 +33,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   const minX = 12;
   const maxX = Math.max(minX, bounds.width - clockSize.width - 12);
   const maxY = Math.max(0, bounds.height - bottom - clockSize.height);
-  const clockX = Math.min(maxX, Math.max(minX, clockOrigin?.x ?? 15));
+  const clockX = clockOrigin ? (clockOrigin.right ? maxX : minX) : Math.min(maxX, 15);
   const clockY = Math.min(maxY, Math.max(0, clockOrigin?.y ?? top));
 
   function cancelClockPress() {
@@ -59,7 +59,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
     }
 
     cancelClockPress();
-    if (press.dragging) setClockOrigin({ x: x < (minX + maxX) / 2 ? minX : maxX, y });
+    if (press.dragging) setClockOrigin({ right: x >= (minX + maxX) / 2, y });
     else if (held) update({ showClock: false });
     else onClock();
   }
@@ -67,6 +67,9 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   useEffect(() => {
     if (!active || !interactive || !showClock || !foreground) cancelClockPress();
   }, [active, interactive, showClock, foreground]);
+  useEffect(() => {
+    cancelClockPress();
+  }, [bounds.width, bounds.height]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => setForeground(state === 'active'));
     return () => sub.remove();
@@ -96,7 +99,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
     <View pointerEvents={interactive ? 'box-none' : 'none'} style={StyleSheet.absoluteFill}
       accessibilityElementsHidden={!interactive} importantForAccessibility={interactive ? 'auto' : 'no-hide-descendants'}
       onLayout={({ nativeEvent }) => setBounds(nativeEvent.layout)}>
-      {active && showClock && (
+      {active && showClock && bounds.height > 0 && (
         <Animated.View style={{
           position: 'absolute', top: clockY, left: clockX, transform: offset.getTranslateTransform(),
           maxWidth: Math.max(115, bounds.width - 30),

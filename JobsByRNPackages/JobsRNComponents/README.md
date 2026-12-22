@@ -1,5 +1,9 @@
 # JobsRNComponents
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：5（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `@jobs-rn/components` 导出共用控件、`ComponentDemo` 和 `supportsComponentDemo`。交互覆盖计时、搜索、控件状态、滚轮、手势、刷新、浮层、表格、列表与富文本。冻结表格使用固定行列布局。XLSX 页面读取系统文件，只读预览工作表数据。
 
 ## 双风格认证

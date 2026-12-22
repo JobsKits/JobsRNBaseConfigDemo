@@ -78,7 +78,8 @@ export function DropdownDemo({ colors }: ColorsProps) {
         <Action colors={colors} secondary title="◎ 测试 JobsDialogBox ▶︎" onPress={() => { toggle(false); setPopover('dialog'); }} />
         {!!selection && <Label colors={colors} muted live>点击：{selection}</Label>}
       </View>
-      <Modal transparent visible={popover !== null} animationType="fade" onRequestClose={() => setPopover(null)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        transparent visible={popover !== null} animationType="fade" onRequestClose={() => setPopover(null)}>
         <View style={{ flex: 1, justifyContent: popover === 'custom' ? 'flex-start' : 'center', paddingTop: popover === 'custom' ? 64 : 0, paddingHorizontal: 24 }}>
           <Pressable accessibilityRole="button" accessibilityLabel="关闭弹层" onPress={() => setPopover(null)} style={[StyleSheet.absoluteFill, { backgroundColor: '#0006' }]} />
           <View accessibilityViewIsModal style={{ alignSelf: popover === 'custom' ? 'flex-end' : 'stretch', maxWidth: 360 }}>
@@ -144,7 +145,8 @@ export function AlertsDemo({ colors }: ColorsProps) {
       {!!choice && <Label colors={colors} muted live>{choice}</Label>}
       <PhotoSourceSheet visible={sourceOpen} onClose={() => setSourceOpen(false)}
         onAlbum={() => setChoice(t('相册'))} onCamera={() => setChoice(t('照相'))} />
-      <Modal transparent visible={mode !== null} animationType="fade" onRequestClose={() => setMode(null)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        transparent visible={mode !== null} animationType="fade" onRequestClose={() => setMode(null)}>
         <View style={overlayStyle.center}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setMode(null)} accessibilityRole="button" accessibilityLabel="关闭" />
           <Card colors={colors}>
@@ -247,7 +249,7 @@ export function PresentationDemo({ colors, variant }: ColorsProps & { variant: P
       )}
       {!!result && <Label colors={colors} muted live>{result}</Label>}
       </Animated.View>
-      <Modal
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
         animationType={sheet ? 'slide' : 'none'}
         visible={direction !== null || sheet !== null}
         transparent
@@ -313,7 +315,8 @@ export function EntryKitDemo({ colors }: ColorsProps) {
         setEntry({ title: '队列演示', message: '⚡️ 高优先级覆盖', position: 'top', auto: true });
       }} />
       <Action colors={colors} title="手动关闭所有" secondary onPress={() => { queue.current = []; setEntry(null); }} />
-      <Modal visible={entry !== null} transparent animationType="fade" onRequestClose={close}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={entry !== null} transparent animationType="fade" onRequestClose={close}>
         <View style={[overlayStyle.center, { justifyContent: entry?.position === 'top' ? 'flex-start' : entry?.position === 'bottom' ? 'flex-end' : 'center', paddingTop: entry?.position === 'top' ? 64 : 20 }]}>
           <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="关闭弹层" onPress={close} />
           {entry && (

@@ -15,7 +15,8 @@ export function MessageListDemo({ onOpenOrdinary }: { onOpenOrdinary: () => void
       <ListRow title={t('一般站内信消息')} icon="list-outline" onPress={onOpenOrdinary} testID="jobs.messageList.ordinary" />
       <ListRow title={t('进阶系统消息页面')} icon="grid-outline" onPress={() => setShowsAdvanced(true)} testID="jobs.messageList.advanced" />
       {showsAdvanced && (
-        <Modal animationType="slide" onRequestClose={() => setShowsAdvanced(false)}>
+        <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+          animationType="slide" onRequestClose={() => setShowsAdvanced(false)}>
           <SafeAreaView style={[styles.modal, { backgroundColor: colors.background }]}>
             <AdvancedDemo onClose={() => setShowsAdvanced(false)} />
           </SafeAreaView>

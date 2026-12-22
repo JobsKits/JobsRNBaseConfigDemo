@@ -25,6 +25,7 @@ export function orderedGroups(order: readonly string[]) {
 type IconName = ComponentProps<typeof Ionicons>['name'];
 export function routeIcon(item: CatalogEntry): IconName {
   const name = item.title + ' ' + item.icon;
+  if (item.id === 'JobsRemoteKitsDemo') return 'desktop-outline';
   if (/WebSocket|通信|连接|Wi-Fi|网络|HTTP/i.test(name)) return 'wifi-outline';
   if (/Excel|数据|SQLite|Realm|WCDB|ObjectBox/i.test(name)) return 'layers-outline';
   if (/时间|计时|Countdown|Clock/i.test(name)) return 'time-outline';

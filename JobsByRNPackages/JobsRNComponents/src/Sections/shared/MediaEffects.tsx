@@ -110,7 +110,8 @@ export function ImageLoadingDemo({ colors }: ColorsProps) {
       {!!cache && <Label colors={colors} muted>{cache}</Label>}
       <Preview key={url + reload + '-image'} uri={url} label="远程图片 · 点击预览，长按查询缓存" colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
       <Preview key={url + reload + '-button'} uri={url} label="按钮背景图 · 点击预览" colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable accessibilityRole="button" accessibilityLabel="关闭图片预览" onPress={() => setOpen(false)} style={styles.backdrop}>
           <Image style={styles.fullImage} source={{ uri: url }} resizeMode="contain" />
         </Pressable>

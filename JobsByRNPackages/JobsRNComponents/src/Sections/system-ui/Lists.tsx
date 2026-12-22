@@ -355,7 +355,8 @@ export function ContextMenuDemo({ colors }: ColorsProps) {
         </Pressable>
       ))}
       {!!result && <Label colors={colors} muted live>{result}</Label>}
-      <Modal visible={menu !== null} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={menu !== null} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
         <View style={{ flex: 1, padding: 24, justifyContent: 'center', backgroundColor: '#0008' }}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel="关闭" accessibilityRole="button" />
           {menu !== null && (

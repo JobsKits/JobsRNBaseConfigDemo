@@ -166,7 +166,8 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
           <DatabaseButton kind="clear" title={t('清空数据库')} testID={controlID + '.clear'} disabled={busy || !ready || !rows.length} onPress={clearDatabase} />
         </View>
       )}
-      <Modal visible={form !== null} transparent animationType="fade" onRequestClose={() => setForm(null)}>
+      <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+        visible={form !== null} transparent animationType="fade" onRequestClose={() => setForm(null)}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={[styles.modal, { backgroundColor: colors.overlay }]}

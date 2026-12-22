@@ -6,6 +6,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 在功能实验室首页展开「微应用与容器技术学习」进入本组。以下入口与应用目录使用同一组 ID，跨组共用的实现通过源码链接定位。
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -18,5 +20,6 @@
 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | [CatalogIcon.tsx](<../../CatalogIcon.tsx>) |
+| JobsRemoteKits | `JobsRemoteKitsDemo` | [离线授权练习](<../../../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/JobsRemoteKits.tsx>) |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

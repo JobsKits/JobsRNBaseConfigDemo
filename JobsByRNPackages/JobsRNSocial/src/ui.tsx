@@ -47,7 +47,8 @@ export function Scene({ title, onClose, sheet, children }: PropsWithChildren<{
   const t = useSocialText();
   const insets = useSafeAreaInsets();
   return (
-    <Modal animationType={sheet ? 'slide' : 'fade'} transparent={sheet} onRequestClose={onClose}>
+    <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
+      animationType={sheet ? 'slide' : 'fade'} transparent={sheet} onRequestClose={onClose}>
       <View style={[styles.scene, { backgroundColor: sheet ? colors.overlay : colors.background, paddingTop: sheet ? 0 : insets.top }]}>
         {sheet && <Pressable accessibilityRole="button" accessibilityLabel={t('关闭')} style={styles.backdrop} onPress={onClose} />}
         <View style={[

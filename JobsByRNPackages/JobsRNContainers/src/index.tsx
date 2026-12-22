@@ -1,3 +1,4 @@
+import { JobsRemoteKitsDemo } from './Sections/micro-apps/JobsRemoteKits';
 import { MicroApp } from './Sections/micro-apps/MicroApp';
 import { OfflinePWA } from './Sections/micro-apps/OfflinePWA';
 import { PlatformLab } from './Sections/micro-apps/PlatformLab';
@@ -9,6 +10,7 @@ const containerTitles = {
   JobsMultiSessionDemoVC: '多账户 / 会话隔离',
   JobsMPaaSDemoVC: 'mPaaS / 平台适配教学',
   JobsSandboxDemoVC: '沙箱 / 逻辑目录隔离',
+  JobsRemoteKitsDemo: 'JobsRemoteKits',
   JobsPWADemoVC: 'PWA / 离线资源',
 } as const;
 
@@ -26,6 +28,8 @@ export function ContainerDemo({ id, onOpenDemo }: { id: string; onOpenDemo?: (id
       return <PlatformLab onOpenDemo={onOpenDemo} />;
     case 'JobsSandboxDemoVC':
       return <Sandbox />;
+    case 'JobsRemoteKitsDemo':
+      return <JobsRemoteKitsDemo />;
     case 'JobsPWADemoVC':
       return <OfflinePWA />;
     default:
