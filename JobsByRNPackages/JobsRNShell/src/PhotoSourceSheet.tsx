@@ -54,8 +54,8 @@ export function PhotoSourceSheet({ visible, onClose, onAlbum, onCamera }: {
             </Pressable>
           </View>
           <Pressable accessibilityRole="button" testID="jobs.photoSourceSheet.cancel"
-            style={[styles.row, styles.cancel]} onPress={onClose}>
-            <Text style={[styles.label, styles.cancelLabel]}>{t('取消')}</Text>
+            style={[styles.row, styles.cancel, { backgroundColor: colors.danger }]} onPress={onClose}>
+            <Text style={[styles.label, { color: colors.accentText }]}>{t('取消')}</Text>
           </Pressable>
         </View>
       </View>
@@ -69,6 +69,5 @@ const styles = StyleSheet.create({
   group: { borderRadius: 16, overflow: 'hidden' },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, paddingHorizontal: 12, paddingVertical: 10 },
   label: { fontSize: 17, fontWeight: '600', flexShrink: 1, textAlign: 'center' },
-  cancel: { backgroundColor: '#B82432', borderRadius: 16 },
-  cancelLabel: { color: '#FFFFFF' },
+  cancel: { borderRadius: 16 },
 });

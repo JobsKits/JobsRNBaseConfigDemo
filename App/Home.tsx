@@ -1,3 +1,4 @@
+import { FloatingTools } from '@jobs-rn/floating-tools';
 import { SocialDemo } from '@jobs-rn/social';
 import { translateCatalogText, type CatalogEntry } from '@jobs-rn/catalog';
 import { GroupTitle, Header, HeaderButton, Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
@@ -10,20 +11,21 @@ import { entries, groups, orderedGroups, splitTitle } from './catalog';
 import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
 import { animateCatalogLayout, CatalogSection, useReduceCatalogMotion } from './CatalogSection';
 import type { StackRoutes } from './navigation';
-import { FloatingTools } from './FloatingTools';
 import { HomeDrawer, HomeMenu, HomeMenuButton, type DrawerRoute } from './HomeMenus';
 
 export const appIcon = require('../Assets/icon.png');
+const tapSound = require('../Assets/fuse-press.wav') as number;
 
-type HomeProps = NativeStackScreenProps<StackRoutes, 'Home'>;
+type HomeProps = NativeStackScreenProps<StackRoutes, 'Home'> & { splashVisible: boolean };
 
-export function Home({ navigation }: HomeProps) {
+export function Home({ navigation, splashVisible }: HomeProps) {
   const { colors, locale, notify, prefs, update, t } = useEnvironment();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(groups[0] ? [groups[0].id] : []));
   const [menu, setMenu] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [reorder, setReorder] = useState(false);
   const [catalogStart, setCatalogStart] = useState(0);
+  const [tabsHeight, setTabsHeight] = useState(0);
   const reduceMotion = useReduceCatalogMotion();
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<'demo' | 'messages' | 'me'>('demo');
@@ -35,8 +37,10 @@ export function Home({ navigation }: HomeProps) {
   const insets = useSafeAreaInsets();
   const shownGroups = orderedGroups(prefs.order);
   const drawerWidth = width * 0.5;
-  const drawerProgress = useRef(new Animated.Value(0)).current;
+  const bottomInset = prefs.tabEntry ? Math.max(tabsHeight, insets.bottom + 49) : insets.bottom;
   const isFocused = useIsFocused();
+  const toolsVisible = isFocused && tab === 'demo' && !splashVisible && !reorder && !drawer && !menu;
+  const drawerProgress = useRef(new Animated.Value(0)).current;
   const drawerGesture = PanResponder.create({
     onMoveShouldSetPanResponderCapture: (_, move) => {
       return (drawer || move.x0 <= 24) && Math.abs(move.dx) > 16 && Math.abs(move.dx) > Math.abs(move.dy) * 1.5
@@ -81,6 +85,14 @@ export function Home({ navigation }: HomeProps) {
   const pinned = prefs.pinned.map((id) => entries.get(id)).filter((item) => item !== undefined);
   const offset = pinned.length ? 1 : 0;
   const translate = (title: string) => splitTitle(translateCatalogText(title, locale));
+  const demoCount = (count: number) => {
+    const ending = count % 10;
+    const teens = count % 100 >= 11 && count % 100 <= 14;
+    const singular = locale === 'ru' ? ending === 1 && !teens : count === 1;
+    const few = locale === 'ru' && ending >= 2 && ending <= 4 && !teens;
+    const unit = singular ? t('示例') : few ? t('少量示例') : t('多个示例');
+    return `${count} ${unit}`;
+  };
   const openDemo = (item: CatalogEntry) => {
     departing.current = true;
     navigation.push('Demo', { id: item.id });
@@ -169,7 +181,7 @@ export function Home({ navigation }: HomeProps) {
             <ScrollView
               ref={scroll}
               testID="jobs-rn-home-catalog"
-              contentContainerStyle={[styles.catalog, { paddingBottom: Math.max(insets.bottom, 16) }]}
+              contentContainerStyle={[styles.catalog, { paddingBottom: (prefs.tabEntry ? 0 : insets.bottom) + 78 }]}
               refreshControl={
                 <RefreshControl refreshing={refreshing} tintColor={colors.accent} onRefresh={() => {
                   setRefreshing(true);
@@ -185,7 +197,7 @@ export function Home({ navigation }: HomeProps) {
               )}
               {pinned.length > 0 && (
                 <View style={[styles.group, { backgroundColor: colors.surface }]}>
-                  <GroupTitle title={t('置顶')} count={pinned.length} status={`${pinned.length} Demo · ${t('已置顶')}`} number={1} expanded />
+                  <GroupTitle title={t('置顶')} count={pinned.length} status={`${demoCount(pinned.length)} · ${t('已置顶')}`} number={1} expanded />
                   {pinned.map(renderItem)}
                 </View>
               )}
@@ -197,7 +209,7 @@ export function Home({ navigation }: HomeProps) {
                     <CatalogSection
                       title={translate(group.title)}
                       count={children.length}
-                      status={`${children.length} Demo · ${t(groupExpanded ? '已展开' : '点击展开')}`}
+                      status={`${demoCount(children.length)} · ${t(groupExpanded ? '已展开' : '点击展开')}`}
                       number={i + offset + 1}
                       expanded={groupExpanded}
                       reduceMotion={reduceMotion || reorder}
@@ -221,16 +233,19 @@ export function Home({ navigation }: HomeProps) {
             </View>
           )}
           {tab === 'me' && (
-            <View style={styles.catalog}>
+            <ScrollView style={styles.page} contentContainerStyle={styles.catalog}>
               <ListRow title={t('最近浏览')} icon="time-outline" onPress={() => navigation.navigate('Recent')} />
               <ListRow title={t('用户与设备信息')} icon="information-circle-outline" onPress={() => navigation.navigate('Device')} />
               <ListRow title={t('设置')} icon="settings-outline" onPress={() => navigation.navigate('Settings')} />
-            </View>
+            </ScrollView>
           )}
           {prefs.tabEntry && (
-            <View style={[styles.tabs, { borderColor: colors.border, paddingBottom: insets.bottom }]}>
+            <View
+              onLayout={({ nativeEvent }) => setTabsHeight(nativeEvent.layout.height)}
+              style={[styles.tabs, { borderColor: colors.border, paddingBottom: insets.bottom }]}
+            >
               {([
-                ['demo', 'Demo', 'flask-outline'],
+                ['demo', '演示', 'flask-outline'],
                 ['messages', '消息', 'chatbubble-outline'],
                 ['me', '我的', 'person-outline'],
               ] as const).map(([id, label, icon]) => (
@@ -255,11 +270,16 @@ export function Home({ navigation }: HomeProps) {
           )}
         </View>
         <FloatingTools
-          active={tab === 'demo' && isFocused && !reorder}
-          interactive={!drawer && !menu}
+          colors={colors}
+          active={toolsVisible}
+          interactive={toolsVisible}
           showClock={prefs.showClock && catalogStart > 0}
           top={catalogStart + 8}
-          bottom={insets.bottom + (prefs.tabEntry ? 55 : 8)}
+          bottom={bottomInset + 20}
+          clockBottom={bottomInset}
+          tapSound={tapSound}
+          t={t}
+          onHideClock={() => update({ showClock: false })}
           onClock={() => navigation.navigate('WorldClock')}
           onBounce={(selected) => {
             if (selected) scroll.current?.scrollToEnd({ animated: true });
@@ -271,7 +291,7 @@ export function Home({ navigation }: HomeProps) {
         pointerEvents={drawer ? 'auto' : 'none'}
         accessibilityElementsHidden={!drawer}
         importantForAccessibility={drawer ? 'auto' : 'no-hide-descendants'}
-        style={[StyleSheet.absoluteFill, styles.drawerDimming, { opacity: drawerProgress }]}
+        style={[StyleSheet.absoluteFill, styles.drawerDimming, { backgroundColor: colors.overlay, opacity: drawerProgress }]}
       >
         <Pressable accessibilityLabel={t('关闭侧滑菜单')} onPress={() => setDrawer(false)} style={StyleSheet.absoluteFill} />
       </Animated.View>
@@ -316,11 +336,11 @@ function GroupPosition({ onMove }: { onMove: (distance: number) => void }) {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  catalog: { paddingHorizontal: 26, paddingTop: 7, gap: 16 },
+  catalog: { paddingHorizontal: 26, paddingTop: 16, gap: 16 },
   group: { borderRadius: 14, overflow: 'hidden' },
   subsection: { paddingHorizontal: 16, paddingVertical: 6, fontSize: 13 },
   menuDismiss: { zIndex: 20 },
-  drawerDimming: { backgroundColor: '#00000059', zIndex: 39 },
+  drawerDimming: { zIndex: 39 },
   drawer: { position: 'absolute', zIndex: 40, left: 0, top: 0, bottom: 0, elevation: 12 },
   tabs: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth },
   tab: { flex: 1, alignItems: 'center', gap: 2, minHeight: 49, paddingTop: 5 },

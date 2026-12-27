@@ -7,7 +7,8 @@ export type Comment = {
   id: string;
   name: string;
   text: string;
-  time: string;
+  minutesAgo?: number;
+  generatedID?: number;
   device?: string;
   location?: string;
   replyTo?: string;
@@ -25,32 +26,32 @@ const modes = [
 const sampleComments: readonly Comment[] = [
   {
     id: 'c-1001', name: 'Jobs', text: '这是一级评论：不需要显示回复谁，只表达对整个新闻事件的观点。',
-    time: '8 分钟前', device: 'iPhone', location: '深圳',
+    minutesAgo: 8, device: 'iPhone', location: '深圳',
     children: [
       {
         id: 'c-1001-1', name: '江左小白', text: '网易风格里这种回复会留在当前评论块里，不需要再打开新页面。',
-        time: '3 分钟前', device: 'iPhone', location: '杭州', replyTo: 'Jobs',
+        minutesAgo: 3, device: 'iPhone', location: '杭州', replyTo: 'Jobs',
         children: [
-          { id: 'c-1001-1-1', name: '北海有风', text: '第三层显示回复对象。', time: '刚刚', device: 'iPhone 15 Pro', location: '广州', replyTo: '江左小白' },
-          { id: 'c-1001-1-2', name: 'AAA', text: '这里是对二级回复的继续回复。', time: '刚刚', device: 'iPhone', location: '深圳', replyTo: '江左小白' },
+          { id: 'c-1001-1-1', name: '北海有风', text: '第三层显示回复对象。', device: 'iPhone 15 Pro', location: '广州', replyTo: '江左小白' },
+          { id: 'c-1001-1-2', name: 'AAA', text: '这里是对二级回复的继续回复。', device: 'iPhone', location: '深圳', replyTo: '江左小白' },
         ],
       },
-      { id: 'c-1001-2', name: '咖啡续杯', text: 'replyID 指向上一级，展示时再按模式决定缩进。', time: '5 分钟前', device: 'Mac', location: '上海', replyTo: 'Jobs' },
-      { id: 'c-1001-3', name: '时间线同学', text: '这条用于演示模式三的固定展示数量。', time: '2 分钟前', device: 'Web', location: '南京', replyTo: 'Jobs' },
-      { id: 'c-1001-4', name: '评论观察员', text: '超过默认 3 条以后，下面会出现显示更多入口。', time: '1 分钟前', device: 'iPad', location: '苏州', replyTo: 'Jobs' },
-      { id: 'c-1001-5', name: '尾巴补充', text: '点击显示更多以后，这条也会展开出来。', time: '刚刚', device: 'Mac', location: '上海', replyTo: 'Jobs' },
+      { id: 'c-1001-2', name: '咖啡续杯', text: 'replyID 指向上一级，展示时再按模式决定缩进。', minutesAgo: 5, device: 'Mac', location: '上海', replyTo: 'Jobs' },
+      { id: 'c-1001-3', name: '时间线同学', text: '这条用于演示模式三的固定展示数量。', minutesAgo: 2, device: 'Web', location: '南京', replyTo: 'Jobs' },
+      { id: 'c-1001-4', name: '评论观察员', text: '超过默认 3 条以后，下面会出现显示更多入口。', minutesAgo: 1, device: 'iPad', location: '苏州', replyTo: 'Jobs' },
+      { id: 'c-1001-5', name: '尾巴补充', text: '点击显示更多以后，这条也会展开出来。', device: 'Mac', location: '上海', replyTo: 'Jobs' },
     ],
   },
   {
     id: 'c-1002', name: '产品同学', text: '模式二适合评论主线和回复详情分开，列表会更轻。',
-    time: '20 分钟前', device: 'iPhone', location: '成都',
+    minutesAgo: 20, device: 'iPhone', location: '成都',
     children: [
-      { id: 'c-1002-1', name: '月台来信', text: '今日头条模式下，主列表只露出入口，点进去单开回复页。', time: '12 分钟前', device: 'iPad', location: '北京', replyTo: '产品同学' },
+      { id: 'c-1002-1', name: '月台来信', text: '今日头条模式下，主列表只露出入口，点进去单开回复页。', minutesAgo: 12, device: 'iPad', location: '北京', replyTo: '产品同学' },
     ],
   },
   {
     id: 'c-1003', name: '晴天脚本', text: '模式三主要看层级：二级缩进，三级以后回到主缩进并显示回复对象。',
-    time: '30 分钟前', device: 'Web', location: '厦门',
+    minutesAgo: 30, device: 'Web', location: '厦门',
   },
 ];
 
@@ -64,16 +65,22 @@ function flattenReplies(comments: readonly Comment[], depth = 1): { data: Commen
 function CommentRow({ comment, onPress, inset = 0 }: { comment: Comment; onPress?: () => void; inset?: number }) {
   const { colors } = useEnvironment();
   const t = useSocialText();
+  const name = comment.generatedID ? t(comment.name) : comment.name;
+  const time = comment.minutesAgo ? t('%d 分钟前', comment.minutesAgo) : t('刚刚');
   return (
     <Pressable disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} onPress={onPress} style={[styles.row, { marginLeft: inset }]}>
-      <Avatar name={comment.name} />
+      <Avatar name={name} />
       <View style={styles.content}>
         <Text style={[styles.name, { color: colors.accent }]}>
-          {comment.name}
+          {name}
           {comment.replyTo ? <Text style={{ color: colors.muted }}> {t('回复')} {comment.replyTo}</Text> : ''}
         </Text>
-        <Text style={[styles.body, { color: colors.text }]}>{t(comment.text)}</Text>
-        <Text style={[styles.metadata, { color: colors.muted }]}>{[t(comment.time), comment.device, comment.location].filter(Boolean).join('  ·  ')}</Text>
+        <Text style={[styles.body, { color: colors.text }]}>
+          {comment.generatedID ? t(comment.text, comment.generatedID) : t(comment.text)}
+        </Text>
+        <Text style={[styles.metadata, { color: colors.muted }]}>
+          {[time, comment.device, comment.location && t(comment.location)].filter(Boolean).join('  ·  ')}
+        </Text>
       </View>
     </Pressable>
   );
@@ -96,11 +103,11 @@ export function CommentFeed({ mode = 'netEase', initial = sampleComments, allowP
     const id = ++generatedID.current;
     const comment: Comment = {
       id: `generated-${id}`,
-      name: t(refresh ? '下拉刷新' : '加载更多'),
-      time: '刚刚',
+      name: refresh ? '下拉刷新' : '加载更多',
+      generatedID: id,
       location: '深圳',
       device: 'React Native',
-      text: t(refresh ? '刷新新增评论 %d' : '加载新增评论 %d', id),
+      text: refresh ? '刷新新增评论 %d' : '加载新增评论 %d',
     };
     setRows(previous => refresh ? [comment, ...previous] : [...previous, comment]);
   };
@@ -187,7 +194,7 @@ export function Comments() {
       </ScrollView>
       {scene && (
         <Scene
-          title={reply ? t('%@ 的回复', reply.name) : t(scene.title)}
+          title={reply ? t('%@ 的回复', reply.generatedID ? t(reply.name) : reply.name) : t(scene.title)}
           sheet={scene.id !== 'toutiao'}
           onClose={() => reply ? setReply(undefined) : setMode(undefined)}
         >

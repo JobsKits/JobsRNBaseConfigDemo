@@ -1,3 +1,4 @@
+import { feedbackText, useServiceText, type ServiceFeedback } from '../../localization';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import {
@@ -66,6 +67,7 @@ function ClockText(seconds: number): string {
 const speeds = [1, 1.25, 1.5, 2];
 
 function AudioPlayback({ clip, colors }: { clip: Clip; colors: DemoColors }) {
+  const t = useServiceText();
   const player = useAudioPlayer(clip.uri, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
   const [rate, setRate] = useState(0);
@@ -94,10 +96,10 @@ function AudioPlayback({ clip, colors }: { clip: Clip; colors: DemoColors }) {
 
   return (
     <View style={[styles.player, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-      <Caption colors={colors}>{clip.label}</Caption>
+      <Caption colors={colors}>{t(clip.label)}</Caption>
       <Pressable
         accessibilityRole="adjustable"
-        accessibilityLabel="语音播放进度"
+        accessibilityLabel={t('语音播放进度')}
         accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={event => seek(progress + (event.nativeEvent.actionName === 'increment' ? 0.1 : -0.1))}
@@ -116,11 +118,11 @@ function AudioPlayback({ clip, colors }: { clip: Clip; colors: DemoColors }) {
       <Note colors={colors}>{ClockText(status.currentTime)} / {ClockText(status.duration)}</Note>
       <Actions>
         <ServiceAction
-          title={status.playing ? '暂停' : '播放'} colors={colors} disabled={!status.isLoaded}
+          title={t(status.playing ? '暂停' : '播放')} colors={colors} disabled={!status.isLoaded}
           onPress={() => { void toggle().catch(() => undefined); }}
         />
         <ServiceAction
-          title={`播放倍速 ${speeds[rate] ?? 1}×`} colors={colors} variant="secondary" disabled={!status.isLoaded}
+          title={t('播放倍速 %@×', speeds[rate] ?? 1)} colors={colors} variant="secondary" disabled={!status.isLoaded}
           onPress={() => {
             const next = (rate + 1) % speeds.length;
             player.setPlaybackRate(speeds[next] ?? 1);
@@ -133,11 +135,12 @@ function AudioPlayback({ clip, colors }: { clip: Clip; colors: DemoColors }) {
 }
 
 export function AudioDemo({ id, colors }: ServiceProps) {
+  const t = useServiceText();
   const voiceMode = id.includes('VoicePlayback');
   const [short, setShort] = useState(true);
   const [clips, setClips] = useState<Clip[]>([]);
   const [current, setCurrent] = useState<Clip | null>(null);
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState<ServiceFeedback>('');
   const [busy, setBusy] = useState(false);
   const active = useRef(false);
   const working = useRef(false);
@@ -189,7 +192,7 @@ export function AudioDemo({ id, colors }: ServiceProps) {
       setClips(items => [clip, ...items]);
       setFeedback('录音已保存');
     } catch (error) {
-      if (mounted.current) setFeedback(`无法保存录音：${errorText(error)}`);
+      if (mounted.current) setFeedback(['无法保存录音：%@', errorText(error)]);
     } finally {
       await setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
       working.current = false;
@@ -201,11 +204,13 @@ export function AudioDemo({ id, colors }: ServiceProps) {
     if (active.current || working.current) return;
     working.current = true;
     setBusy(true);
+    let modeEnabled = false;
     try {
       if (!(await requestRecordingPermissionsAsync()).granted) throw new Error('麦克风权限未授予。');
       if (!mounted.current || (holding && !hold.current)) return;
       setCurrent(null);
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      modeEnabled = true;
       await recorder.prepareToRecordAsync();
       if (!mounted.current || (holding && !hold.current)) {
         await recorder.stop().catch(() => undefined);
@@ -218,8 +223,8 @@ export function AudioDemo({ id, colors }: ServiceProps) {
       setFeedback('正在录音');
       if (holding) limit.current = setTimeout(() => void finish(), 30_000);
     } catch (error) {
-      await setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
-      if (mounted.current) setFeedback(`无法录音：${errorText(error)}`);
+      if (modeEnabled) await setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+      if (mounted.current) setFeedback(['无法录音：%@', errorText(error)]);
     } finally {
       working.current = false;
       if (mounted.current) setBusy(false);
@@ -227,16 +232,16 @@ export function AudioDemo({ id, colors }: ServiceProps) {
   }
 
   function remove(clip: Clip) {
-    Alert.alert('删除录音', clip.label, [
-      { text: '取消', style: 'cancel' },
-      { text: '删除', style: 'destructive', onPress: () => {
+    Alert.alert(t('删除录音'), t(clip.label), [
+      { text: t('取消'), style: 'cancel' },
+      { text: t('删除'), style: 'destructive', onPress: () => {
         try {
           if (current?.uri === clip.uri) setCurrent(null);
           if (!clip.sample) new File(clip.uri).delete();
           setClips(list => list.filter(item => item.uri !== clip.uri));
           setFeedback('录音已删除');
         } catch (error) {
-          setFeedback(`无法删除录音：${errorText(error)}`);
+          setFeedback(['无法删除录音：%@', errorText(error)]);
         }
       } },
     ]);
@@ -248,18 +253,18 @@ export function AudioDemo({ id, colors }: ServiceProps) {
         <Actions>
           {[true, false].map(value => (
             <ServiceAction
-              key={String(value)} colors={colors} title={value ? '短暂录音' : '长时间录音'}
+              key={String(value)} colors={colors} title={t(value ? '短暂录音' : '长时间录音')}
               variant={short === value ? 'primary' : 'secondary'} selected={short === value}
               disabled={busy || capture.isRecording} onPress={() => setShort(value)}
             />
           ))}
         </Actions>
       )}
-      <Caption colors={colors}>录音时长 {ClockText(capture.durationMillis / 1000)}</Caption>
+      <Caption colors={colors}>{t('录音时长')} {ClockText(capture.durationMillis / 1000)}</Caption>
       {!voiceMode && short ? (
         <Pressable
-          accessibilityRole="button" accessibilityLabel="按住录音"
-          accessibilityActions={[{ name: 'activate', label: capture.isRecording ? '停止录音' : '开始录音' }]}
+          accessibilityRole="button" accessibilityLabel={t('按住录音')}
+          accessibilityActions={[{ name: 'activate', label: t(capture.isRecording ? '停止录音' : '开始录音') }]}
           onAccessibilityAction={event => {
             if (event.nativeEvent.actionName !== 'activate') return;
             if (active.current) void finish(); else void start();
@@ -270,21 +275,21 @@ export function AudioDemo({ id, colors }: ServiceProps) {
           style={[styles.record, { backgroundColor: colors.accent }]}
         >
           <Text style={{ color: colors.accentText, fontWeight: '700' }}>
-            {capture.isRecording ? '松开保存' : '按住录音'}
+            {t(capture.isRecording ? '松开保存' : '按住录音')}
           </Text>
         </Pressable>
       ) : (
         <Actions>
           <ServiceAction
-            colors={colors} disabled={busy} title={capture.isRecording ? '停止并保存' : voiceMode ? '录制语音' : '开始长时间录音'}
+            colors={colors} disabled={busy} title={t(capture.isRecording ? '停止并保存' : voiceMode ? '录制语音' : '开始长时间录音')}
             onPress={() => { if (active.current) void finish(); else void start(); }}
           />
         </Actions>
       )}
-      {feedback ? <Note colors={colors}>{feedback}</Note> : null}
+      {feedback ? <Note colors={colors}>{feedbackText(t, feedback)}</Note> : null}
       {current && <AudioPlayback key={current.uri} colors={colors} clip={current} />}
-      <Caption colors={colors}>{voiceMode ? '语音消息' : '本地录音'}</Caption>
-      {clips.length === 0 && <Note colors={colors}>暂无录音</Note>}
+      <Caption colors={colors}>{t(voiceMode ? '语音消息' : '本地录音')}</Caption>
+      {clips.length === 0 && <Note colors={colors}>{t('暂无录音')}</Note>}
       {clips.map(clip => <AudioRecordRow key={clip.uri} clip={clip} colors={colors} onPlay={() => setCurrent(clip)} onDelete={() => remove(clip)} />)}
     </ServiceScreen>
   );
@@ -293,6 +298,7 @@ export function AudioDemo({ id, colors }: ServiceProps) {
 function AudioRecordRow({ clip, colors, onPlay, onDelete }: {
   clip: Clip; colors: DemoColors; onPlay: () => void; onDelete: () => void;
 }) {
+  const t = useServiceText();
   const [deleteVisible, setDeleteVisible] = useState(false);
   const gesture = PanResponder.create({
     onMoveShouldSetPanResponder: (_event, state) => Math.abs(state.dx) > 12 && Math.abs(state.dx) > Math.abs(state.dy),
@@ -304,17 +310,17 @@ function AudioRecordRow({ clip, colors, onPlay, onDelete }: {
   return (
     <View {...gesture.panHandlers} style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Pressable
-        style={styles.clip} accessibilityRole="button" accessibilityLabel={`播放 ${clip.label}`}
+        style={styles.clip} accessibilityRole="button" accessibilityLabel={t('播放 %@', t(clip.label))}
         onPress={onPlay} onLongPress={() => setDeleteVisible(value => !value)}
-        accessibilityActions={[{ name: 'delete', label: '删除' }]}
+        accessibilityActions={[{ name: 'delete', label: t('删除') }]}
         onAccessibilityAction={event => { if (event.nativeEvent.actionName === 'delete') onDelete(); }}
       >
-        <Caption colors={colors}>{clip.label}</Caption>
+        <Caption colors={colors}>{t(clip.label)}</Caption>
         <Note colors={colors}>{clip.name}</Note>
       </Pressable>
       {deleteVisible && (
         <Pressable accessibilityRole="button" onPress={onDelete} style={styles.delete}>
-          <Text style={{ color: colors.danger, fontWeight: '600' }}>删除</Text>
+          <Text style={{ color: colors.danger, fontWeight: '600' }}>{t('删除')}</Text>
         </Pressable>
       )}
     </View>

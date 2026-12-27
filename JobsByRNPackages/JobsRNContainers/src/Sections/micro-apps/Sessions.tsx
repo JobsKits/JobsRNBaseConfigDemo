@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import WebView from 'react-native-webview';
 import { useEnvironment } from '@jobs-rn/shell';
+import { LabFrame, useLabFrame } from '../../LabFrame';
 import { Lab, LabAction, LabStageText, useLabLog, useLabText } from '../../lab';
-import { localWebOptions, localWebURL, sessionHTML, sessionOrigin } from '../../pages';
+import { labPalette, labSource, sessionHTML, sessionOrigin } from '../../pages';
 import { DraftStore } from '../../storage';
 
 type Account = 'A' | 'B';
@@ -15,11 +15,11 @@ const origins = {
 
 function SessionWeb({ account, draft }: { account: Account; draft?: number }) {
   const t = useLabText();
-  const { dark, locale } = useEnvironment();
-  const web = useRef<WebView<unknown>>(null);
+  const { colors, dark, locale } = useEnvironment();
+  const web = useLabFrame();
   const [ready, setReady] = useState(false);
   const origin = origins[account];
-  const [source] = useState(() => ({ html: sessionHTML, baseUrl: origin }));
+  const [source] = useState(() => labSource(sessionHTML, origin, dark, colors));
 
   useEffect(() => {
     if (!ready) return;
@@ -30,20 +30,17 @@ function SessionWeb({ account, draft }: { account: Account; draft?: number }) {
     const summary = draft === undefined
       ? t('当前 Web Store 暂无草稿')
       : t('账号 %@ 的 Web 草稿计数：%@', account, draft);
-    web.current?.injectJavaScript(
-      `window.applyLabAppearance(${JSON.stringify(dark)}, ${JSON.stringify(locale)}, ${JSON.stringify(text)}); window.showSession(${JSON.stringify(summary)}, ${draft ?? 'null'}); true;`,
-    );
-  }, [account, draft, dark, locale, ready, t]);
+    web.send('applyLabAppearance', dark, locale, text, labPalette(colors));
+    web.send('showSession', summary, draft ?? null);
+  }, [account, draft, colors, dark, locale, ready, t]);
 
   return (
-    <WebView<unknown>
-      {...localWebOptions}
-      ref={web}
+    <LabFrame
+      frame={web}
       source={source}
+      title={t('当前账号 %@', account)}
+      height={165}
       onLoad={() => setReady(true)}
-      onShouldStartLoadWithRequest={request => localWebURL(request.url, origin)}
-      containerStyle={{ height: 165, flex: 0 }}
-      style={{ backgroundColor: 'transparent' }}
       testID={`lab.sessionWeb.${account}`}
     />
   );
@@ -63,20 +60,19 @@ export function Sessions() {
   const [active, setActive] = useState<Account>('A');
   const [snapshot, setSnapshot] = useState(0);
   const [browserDrafts, setBrowserDrafts] = useState<Partial<Record<Account, number>>>({});
-  const { entries, record } = useLabLog(t('当前账户数据'));
+  const { entries, record } = useLabLog(t => t('当前账户数据'));
 
   useEffect(() => {
     try {
       setSnapshot(loadCount(accountStore('A')));
     } catch (error) {
-      record(String(error));
+      record(t => t(error instanceof Error ? error.message : String(error)));
     }
   }, [record]);
 
   const report = (account: Account, action: string, nativeCount: number, browserCount: number | undefined) => {
     setSnapshot(nativeCount);
-    const browserState = browserCount === undefined ? t('暂无 Web 草稿') : String(browserCount);
-    record(`${action}\n${t('当前账号 %@', account)}  ·  ${t('原生计数')} ${nativeCount}  ·  ${t('Web 草稿')} ${browserState}`);
+    record(t => `${t(action)}\n${t('当前账号 %@', account)}  ·  ${t('原生计数')} ${nativeCount}  ·  ${t('Web 草稿')} ${browserCount ?? t('暂无 Web 草稿')}`);
   };
 
   const select = (account: Account, action: string) => {
@@ -85,7 +81,7 @@ export function Sessions() {
       setActive(account);
       report(account, action, count, browserDrafts[account]);
     } catch (error) {
-      record(String(error));
+      record(t => t(error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -94,14 +90,14 @@ export function Sessions() {
       const store = accountStore(active);
       const next = loadCount(store) + delta;
       if (!Number.isSafeInteger(next)) {
-        record(t('计数已到达边界。'));
+        record(t => t('计数已到达边界。'));
         return;
       }
       store.write(String(next));
       setBrowserDrafts(previous => ({ ...previous, [active]: next }));
-      report(active, t(delta > 0 ? '已写入 +1' : '已写入 −1'), next, next);
+      report(active, delta > 0 ? '已写入 +1' : '已写入 −1', next, next);
     } catch (error) {
-      record(String(error));
+      record(t => t(error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -109,9 +105,9 @@ export function Sessions() {
     try {
       accountStore(active).reset();
       setBrowserDrafts(previous => ({ ...previous, [active]: undefined }));
-      report(active, t('已清空当前账户数据。'), 0, undefined);
+      report(active, '已清空当前账户数据。', 0, undefined);
     } catch (error) {
-      record(String(error));
+      record(t => t(error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -122,11 +118,11 @@ export function Sessions() {
       entries={entries}
       actions={
         <>
-          <LabAction title={t('切换到账户 A')} testID="lab.sessionA" selected={active === 'A'} onPress={() => select('A', t('已切换账户'))} />
-          <LabAction title={t('切换到账户 B')} testID="lab.sessionB" selected={active === 'B'} onPress={() => select('B', t('已切换账户'))} />
+          <LabAction title={t('切换到账户 A')} testID="lab.sessionA" selected={active === 'A'} onPress={() => select('A', '已切换账户')} />
+          <LabAction title={t('切换到账户 B')} testID="lab.sessionB" selected={active === 'B'} onPress={() => select('B', '已切换账户')} />
           <LabAction title={t('写入当前账户 +1')} testID="lab.sessionWrite" onPress={() => change(1)} />
           <LabAction title={t('写入当前账户 −1')} testID="lab.sessionSubtract" onPress={() => change(-1)} />
-          <LabAction title={t('读取当前账户（验证隔离）')} testID="lab.sessionRead" onPress={() => select(active, t('当前账户数据'))} />
+          <LabAction title={t('读取当前账户（验证隔离）')} testID="lab.sessionRead" onPress={() => select(active, '当前账户数据')} />
           <LabAction title={t('退出当前账号并清空其数据')} testID="lab.sessionReset" onPress={reset} />
         </>
       }

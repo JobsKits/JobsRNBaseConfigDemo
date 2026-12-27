@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { SQLiteDatabase } from 'expo-sqlite';
-import { openDatabase, type User } from '../../database';
-import { errorText } from '../../ui';
+import { databaseIssue, openDatabase, type User } from '../../database';
+import { useServiceText } from '../../localization';
 
 export function ObjectBoxDemo() {
-  const { colors, t, notify } = useEnvironment();
+  const { colors, dark, t, notify } = useEnvironment();
   const safe = useSafeAreaInsets();
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
@@ -16,12 +16,13 @@ export function ObjectBoxDemo() {
   const [busy, setBusy] = useState(true);
   const active = useRef(false);
   const pending = useRef(false);
-  const feedback = useRef({ t, notify });
+  const serviceText = useServiceText();
+  const feedback = useRef({ t: serviceText, notify });
   const blue = colors.databaseAction;
 
   useEffect(() => {
-    feedback.current = { t, notify };
-  }, [t, notify]);
+    feedback.current = { t: serviceText, notify };
+  }, [serviceText, notify]);
 
   async function perform(failure: string, mutation?: (database: SQLiteDatabase) => Promise<unknown>) {
     if (pending.current) return;
@@ -37,7 +38,7 @@ export function ObjectBoxDemo() {
       if (active.current) setRows(data);
     } catch (error) {
       if (active.current) {
-        feedback.current.notify(`${feedback.current.t(failure)}：${errorText(error)}`);
+        feedback.current.notify(`${feedback.current.t(failure)} · ${databaseIssue(error)(feedback.current.t)}`);
       }
     } finally {
       pending.current = false;
@@ -99,22 +100,24 @@ export function ObjectBoxDemo() {
           pressed && styles.pressed,
         ]}
       >
-        <Text style={[styles.buttonText, { color: primary ? '#FFFFFF' : colors.text }]}>{t(title)}</Text>
+        <Text style={[styles.buttonText, { color: primary ? colors.accentText : colors.text }]}>{t(title)}</Text>
       </Pressable>
     );
   }
 
-  const inputColors = { color: colors.text, borderColor: colors.databaseInputBorder };
+  const inputColors = { color: colors.text, backgroundColor: colors.background, borderColor: colors.databaseInputBorder };
   const placeholder = colors.databasePlaceholder;
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={[styles.page, { paddingBottom: safe.bottom }]}
+      style={[styles.page, { backgroundColor: colors.background, paddingBottom: safe.bottom }]}
     >
       <View style={styles.form}>
         <TextInput
           accessibilityLabel={t('输入姓名')}
           placeholder={t('输入姓名')}
+          keyboardAppearance={dark ? 'dark' : 'light'}
+          selectionColor={colors.accent}
           placeholderTextColor={placeholder}
           value={name}
           editable={!busy}
@@ -124,6 +127,8 @@ export function ObjectBoxDemo() {
         <TextInput
           accessibilityLabel={t('输入年龄')}
           placeholder={t('输入年龄')}
+          keyboardAppearance={dark ? 'dark' : 'light'}
+          selectionColor={colors.accent}
           placeholderTextColor={placeholder}
           keyboardType="number-pad"
           value={age}
@@ -161,7 +166,7 @@ export function ObjectBoxDemo() {
         ListEmptyComponent={busy ? undefined : (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t('暂无数据') + '，' + t('查询全部')}
+            accessibilityLabel={t('暂无数据') + ' · ' + t('查询全部')}
             onPress={() => void perform('查询失败')}
             style={styles.empty}
           >
@@ -204,7 +209,7 @@ const styles = StyleSheet.create({
   button: { flex: 1, minHeight: 44, padding: 4, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
   buttonText: { fontSize: 17, textAlign: 'center' },
   buttonSpacer: { flex: 1 },
-  pressed: { opacity: 0.65 },
+  pressed: { transform: [{ scale: 0.97 }] },
   emptyContainer: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', padding: 12 },
   emptyTitle: { fontSize: 17, marginTop: 5 },

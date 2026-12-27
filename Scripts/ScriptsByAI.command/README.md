@@ -25,7 +25,7 @@
 ## 一、<span id="skills">安装清单</span>
 
 - 公共 Skills 为 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs`、`jobs-macos-shell`。
-- 工程额外安装 `jobs-gui`、`jobs-podspec`。React Native 使用 `jobs-gui`。Expo 生成的 iOS 工程使用 CocoaPods，对应规范随清单安装。 [工程清单](./Skills.list)
+- 工程额外安装 `jobs-javascript-typescript`、`jobs-gui`、`jobs-podspec`。React Native 的源码和界面分别遵循前两项。Expo 生成的 iOS 工程使用 CocoaPods，对应规范随清单安装。 [工程清单](./Skills.list)
 - 安装源是 [JobsSkills](https://github.com/JobsKits/JobsSkills) 的默认分支。每次运行同步清单里的最新内容。
 
 ## 二、<span id="run">运行与检查</span>

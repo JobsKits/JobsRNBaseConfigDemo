@@ -1,3 +1,4 @@
+import { useServiceText } from '../../localization';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { DeviceMotion, type DeviceMotionMeasurement } from 'expo-sensors';
@@ -6,18 +7,19 @@ import {
 } from '../../ui';
 
 const destinations = [
-  { label: 'OC 项目', scheme: 'jobsocdemo' },
-  { label: 'Swift 项目', scheme: 'jobsswiftdemo' },
-  { label: 'SwiftUI 项目', scheme: 'jobsswiftuidemo' },
-  { label: 'Flutter 项目', scheme: 'jobsflutterdemo' },
+  { label: 'OC', scheme: 'jobsocdemo' },
+  { label: 'Swift', scheme: 'jobsswiftdemo' },
+  { label: 'SwiftUI', scheme: 'jobsswiftuidemo' },
+  { label: 'Flutter', scheme: 'jobsflutterdemo' },
 ];
 
 export function AppJumpDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   async function open(destination: typeof destinations[number]) {
     try {
       await Linking.openURL(`${destination.scheme}://launch`);
     } catch {
-      Alert.alert(`无法打开 ${destination.label}`, '请确认目标 App 已安装。');
+      Alert.alert(t('无法打开 %@', t('%@ 项目', destination.label)), t('请确认目标 App 已安装。'), [{ text: t('确定') }]);
     }
   }
 
@@ -30,7 +32,7 @@ export function AppJumpDemo({ colors }: ServiceProps) {
           onPress={() => void open(destination)}
           style={[styles.row, { borderColor: colors.border, backgroundColor: colors.surface }]}
         >
-          <Caption colors={colors}>{destination.label}</Caption>
+          <Caption colors={colors}>{t('%@ 项目', destination.label)}</Caption>
           <Text accessible={false} style={{ color: colors.muted }}>›</Text>
         </Pressable>
       ))}
@@ -39,6 +41,7 @@ export function AppJumpDemo({ colors }: ServiceProps) {
 }
 
 export function OpenURLDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [url, setURL] = useState('https://example.com');
   const [output, setOutput] = useState('');
 
@@ -47,32 +50,33 @@ export function OpenURLDemo({ colors }: ServiceProps) {
     try {
       if (share) {
         const result = await Share.share({ message: target });
-        setOutput(result.action === Share.sharedAction ? '已交给系统分享' : '已取消');
+        setOutput(t(result.action === Share.sharedAction ? '已交给系统分享' : '已取消'));
       } else {
         if (!/^(?:https?:\/\/|mailto:|tel:|jobs(?:(?:oc|swift|swiftui|flutter)demo|rnbasedemo):\/\/)/i.test(target)) {
           throw new Error('请选择支持的网页、电话、电子邮件或 Demo Scheme');
         }
         await Linking.openURL(target);
-        setOutput(`已交给系统打开：${target}`);
+        setOutput(t('已交给系统打开：%@', target));
       }
     } catch (error) {
-      setOutput(`无法打开：${errorText(error)}`);
+      setOutput(t('无法打开 %@', t(errorText(error))));
     }
   }
 
   return (
     <ServiceScreen colors={colors}>
-      <Field colors={colors} label="要打开的地址" value={url} autoCapitalize="none" autoCorrect={false} onChangeText={setURL} />
+      <Field colors={colors} label={t('要打开的地址')} value={url} autoCapitalize="none" autoCorrect={false} onChangeText={setURL} />
       <Actions>
-        <ServiceAction colors={colors} title="打开地址" onPress={() => void perform()} disabled={!url.trim()} />
-        <ServiceAction colors={colors} title="系统分享" variant="secondary" onPress={() => void perform(true)} disabled={!url.trim()} />
+        <ServiceAction colors={colors} title={t('打开地址')} onPress={() => void perform()} disabled={!url.trim()} />
+        <ServiceAction colors={colors} title={t('系统分享')} variant="secondary" onPress={() => void perform(true)} disabled={!url.trim()} />
       </Actions>
-      <Console colors={colors} value={output} label="系统打开结果" />
+      <Console colors={colors} value={output} label={t('系统打开结果')} />
     </ServiceScreen>
   );
 }
 
 export function MotionDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [sample, setSample] = useState<DeviceMotionMeasurement | null>(null);
   const [running, setRunning] = useState(false);
   const [output, setOutput] = useState('等待运动传感器');
@@ -130,19 +134,19 @@ export function MotionDemo({ colors }: ServiceProps) {
 
   return (
     <ServiceScreen colors={colors}>
-      <Caption colors={colors}>{motionState}</Caption>
-      <Note colors={colors}>{output}</Note>
+      <Caption colors={colors}>{t(motionState)}</Caption>
+      <Note colors={colors}>{t(output)}</Note>
       <View style={styles.metrics}>
         {metrics.map(([label, angle]) => (
           <View key={label} style={[styles.metric, { borderColor: colors.border, backgroundColor: colors.surface }]}>
             <Caption colors={colors}>{angle === undefined ? '–' : `${(angle * 180 / Math.PI).toFixed(1)}°`}</Caption>
-            <Note colors={colors}>{label}</Note>
+            <Note colors={colors}>{t(label)}</Note>
           </View>
         ))}
       </View>
       <Actions>
-        <ServiceAction colors={colors} title="开始采集" disabled={running} onPress={() => void start()} />
-        <ServiceAction colors={colors} title="停止采集" disabled={!running} variant="secondary" onPress={stop} />
+        <ServiceAction colors={colors} title={t('开始采集')} disabled={running} onPress={() => void start()} />
+        <ServiceAction colors={colors} title={t('停止采集')} disabled={!running} variant="secondary" onPress={stop} />
       </Actions>
     </ServiceScreen>
   );

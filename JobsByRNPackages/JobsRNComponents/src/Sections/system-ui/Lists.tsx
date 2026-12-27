@@ -1,5 +1,6 @@
+import { componentText } from '../../componentText';
 import { useEffect, useRef, useState } from 'react';
-import { Icon, useEnvironment } from '@jobs-rn/shell';
+import { formatLocale, Icon, useEnvironment } from '@jobs-rn/shell';
 import {
   ActivityIndicator,
   Animated,
@@ -12,7 +13,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { Action, Card, DemoPage, Label, styles, type ColorsProps } from '../../Controls';
+import { Action, Card, DemoPage, Label, styles, type ColorsProps } from '@jobs-rn/controls';
 
 const marqueeVariants = [
   { label: '向上连续', sign: 1, horizontal: false, period: 900 },
@@ -25,26 +26,27 @@ const marqueeVariants = [
   { label: '向右间隔', sign: -1, horizontal: true, period: 1800 },
 ] as const;
 
-export function MarqueeDemo({ colors }: ColorsProps) {
+export function MarqueeDemo({ colors, locale }: ColorsProps) {
   const [status, setStatus] = useState('');
   return (
     <DemoPage colors={colors}>
       {marqueeVariants.map(variant => (
-        <MarqueeLane colors={colors} key={variant.label} variant={variant} onSelect={setStatus} />
+        <MarqueeLane locale={locale} colors={colors} key={variant.label} variant={variant} onSelect={setStatus} />
       ))}
       {!!status && <Label colors={colors} muted live>{status}</Label>}
     </DemoPage>
   );
 }
 
-function MarqueeLane({ colors, variant, onSelect }: ColorsProps & { variant: (typeof marqueeVariants)[number]; onSelect: (value: string) => void }) {
+function MarqueeLane({ colors, locale, variant, onSelect }: ColorsProps & { variant: (typeof marqueeVariants)[number]; onSelect: (value: string) => void }) {
+  const tr = componentText(locale);
   const [page, setPage] = useState(0);
   const [held, setHeld] = useState(false);
   const [size, setSize] = useState(220);
   const position = useRef(new Animated.Value(0)).current;
   const start = useRef(0);
   const moved = useRef(false);
-  const title = `${variant.label} · ${variant.horizontal && variant.period > 1000 ? 'Banner' : '公告'} ${page + 1}`;
+  const title = `${tr(variant.label)} · ${variant.horizontal && variant.period > 1000 ? tr('横幅') : tr('公告')} ${page + 1}`;
 
   useEffect(() => {
     if (held) return;
@@ -61,7 +63,7 @@ function MarqueeLane({ colors, variant, onSelect }: ColorsProps & { variant: (ty
 
   return (
     <View style={{ gap: 6 }}>
-      <Label colors={colors} muted>{variant.label}</Label>
+      <Label colors={colors} muted>{tr(variant.label)}</Label>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={title}
@@ -79,13 +81,13 @@ function MarqueeLane({ colors, variant, onSelect }: ColorsProps & { variant: (ty
         }}
         onPressOut={() => setHeld(false)}
         onPress={() => { if (!moved.current) onSelect(title); }}
-        onLongPress={() => onSelect('长按：' + title)}
+        onLongPress={() => onSelect(tr('长按：') + title)}
         onLayout={event => setSize(variant.horizontal ? event.nativeEvent.layout.width : event.nativeEvent.layout.height)}
         style={{ height: 70, borderRadius: 9, backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, justifyContent: 'center', overflow: 'hidden' }}
       >
         <Animated.View style={{ transform: variant.horizontal ? [{ translateX: position }] : [{ translateY: position }] }}>
           <Label colors={colors} center heading>{title}</Label>
-          <Label colors={colors} center muted>{variant.period > 1000 ? '间隔翻页' : `更多内容 ${page + 1}`}</Label>
+          <Label colors={colors} center muted>{variant.period > 1000 ? tr('间隔翻页') : `${tr('更多内容')} ${page + 1}`}</Label>
         </Animated.View>
       </Pressable>
       <View accessible={false} style={{ flexDirection: 'row', gap: 6, alignSelf: 'center' }}>
@@ -122,7 +124,8 @@ function useLoopingPhase(active: boolean) {
   return value;
 }
 
-export function DouyinDemo({ colors }: ColorsProps) {
+export function DouyinDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [status, setStatus] = useState<'播放' | '暂停' | '停止'>('停止');
   const task = useRef<ReturnType<typeof setTimeout> | null>(null);
   const value = useLoopingPhase(status === '播放');
@@ -139,14 +142,14 @@ export function DouyinDemo({ colors }: ColorsProps) {
     <DemoPage colors={colors}>
       <Card colors={colors}>
         <DoubleBall colors={colors} value={value} />
-        <Label colors={colors} muted center>{status}</Label>
+        <Label colors={colors} muted center>{tr(status)}</Label>
       </Card>
       <View style={styles.row}>
-        <Action colors={colors} title="开始 / 继续" onPress={() => setStatus('播放')} disabled={status === '播放'} />
-        <Action colors={colors} secondary title="暂停" onPress={() => stop('暂停')} disabled={status !== '播放'} />
-        <Action colors={colors} secondary title="停止" onPress={() => stop('停止')} disabled={status === '停止'} />
+        <Action colors={colors} title={tr('开始 / 继续')} onPress={() => setStatus('播放')} disabled={status === '播放'} />
+        <Action colors={colors} secondary title={tr('暂停')} onPress={() => stop('暂停')} disabled={status !== '播放'} />
+        <Action colors={colors} secondary title={tr('停止')} onPress={() => stop('停止')} disabled={status === '停止'} />
       </View>
-      <Action colors={colors} title="模拟一次 2 秒刷新" onPress={() => {
+      <Action colors={colors} title={tr('模拟一次 2 秒刷新')} onPress={() => {
         if (task.current) clearTimeout(task.current);
         setStatus('播放');
         task.current = setTimeout(() => stop('停止'), 2000);
@@ -204,7 +207,8 @@ function RefreshActivity({ colors, mode, axis }: ColorsProps & { mode: HeaderMod
   );
 }
 
-export function RefreshDemo({ colors }: ColorsProps) {
+export function RefreshDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const { t } = useEnvironment();
   const [mode, setMode] = useState<HeaderMode>('今日头条');
   const [expanded, setExpanded] = useState(false);
@@ -251,7 +255,7 @@ export function RefreshDemo({ colors }: ColorsProps) {
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={styles.body}
       refreshControl={<RefreshControl refreshing={verticalAction === 'refresh'} onRefresh={() => runVertical('refresh')}
-        tintColor="transparent" colors={['transparent']} />}
+        tintColor="transparent" colors={['transparent']} progressBackgroundColor={colors.surface} />}
     >
       <Text testID="jobs.refresher.intro" style={[styles.label, { color: colors.muted }]}>
         {t('同一套动效应用于横向刷新和纵向刷新。横向左右按钮移动卡片，下拉刷新纵向列表，底部加载更多。')}
@@ -300,7 +304,7 @@ export function RefreshDemo({ colors }: ColorsProps) {
         {verticalAction === 'refresh' && <RefreshActivity colors={colors} mode={mode} axis="vertical" />}
         <Label colors={colors} muted live>{t('已完成 %@ 次下拉刷新').replace('%@', String(times))}</Label>
         {Array.from({ length: loaded }, (_, index) => (
-          <Card colors={colors} key={index}><Label colors={colors}>Row {index}</Label></Card>
+          <Card colors={colors} key={index}><Label colors={colors}>{tr('行')} {index}</Label></Card>
         ))}
         {verticalAction === 'load' && <RefreshActivity colors={colors} mode={mode} axis="vertical" />}
         <Action colors={colors} secondary title={t('加载更多')} testID="jobs.refresher.vertical.load"
@@ -310,7 +314,8 @@ export function RefreshDemo({ colors }: ColorsProps) {
   );
 }
 
-export function FoldTableDemo({ colors }: ColorsProps) {
+export function FoldTableDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [open, setOpen] = useState<Record<number, boolean>>({});
   return (
     <DemoPage colors={colors}>
@@ -322,51 +327,52 @@ export function FoldTableDemo({ colors }: ColorsProps) {
             onPress={() => setOpen(previous => ({ ...previous, [index]: !previous[index] }))}
             style={styles.spaced}
           >
-            <View><Label colors={colors} heading>Row {index}</Label><Label colors={colors} muted>Tap to fold / unfold</Label></View>
+            <View><Label colors={colors} heading>{tr('行')} {index}</Label><Label colors={colors} muted>{tr('点按折叠或展开')}</Label></View>
             <Label colors={colors} muted>{open[index] ? '⌄' : '›'}</Label>
           </Pressable>
-          {open[index] && <Label colors={colors}>{`展开区域内容（可换成任意自定义 UI）\n\nIndex = ${index}`}</Label>}
+          {open[index] && <Label colors={colors}>{`${tr('展开区域内容（可换成任意自定义 UI）\n\nIndex =')} ${index}`}</Label>}
         </Card>
       ))}
     </DemoPage>
   );
 }
 
-const venues = ['DG體育', 'DG真人', 'DG電子', 'DG彩票', 'DG棋牌', 'DA電子'];
-export function ContextMenuDemo({ colors }: ColorsProps) {
+const venues = ['DG体育', 'DG真人', 'DG电子', 'DG彩票', 'DG棋牌', 'DA电子'];
+export function ContextMenuDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [menu, setMenu] = useState<number | null>(null);
   const [result, setResult] = useState('');
   return (
     <DemoPage colors={colors}>
-      <Label colors={colors} heading>選擇場館</Label>
+      <Label colors={colors} heading>{tr('选择场馆')}</Label>
       {venues.map((venue, index) => (
         <Pressable
           key={venue}
           testID={`jobs.cell-context-menu.row.${index}`}
           accessibilityRole="button"
-          accessibilityHint="长按预览菜单"
-          accessibilityActions={[{ name: 'longpress', label: '显示预览' }]}
+          accessibilityHint={tr('长按预览菜单')}
+          accessibilityActions={[{ name: 'longpress', label: tr('显示预览') }]}
           onAccessibilityAction={() => setMenu(index)}
           onPress={() => setResult(venue)}
           onLongPress={() => setMenu(index)}
           style={[styles.spaced, { minHeight: 50, borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }]}
         >
-          <Label colors={colors}>{venue}</Label><Label colors={colors} muted>›</Label>
+          <Label colors={colors}>{tr(venue)}</Label><Label colors={colors} muted>›</Label>
         </Pressable>
       ))}
-      {!!result && <Label colors={colors} muted live>{result}</Label>}
+      {!!result && <Label colors={colors} muted live>{tr(result)}</Label>}
       <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
         visible={menu !== null} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
-        <View style={{ flex: 1, padding: 24, justifyContent: 'center', backgroundColor: '#0008' }}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel="关闭" accessibilityRole="button" />
+        <View style={{ flex: 1, padding: 24, justifyContent: 'center', backgroundColor: colors.overlay ?? '#0008' }}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel={tr('关闭')} accessibilityRole="button" />
           {menu !== null && (
             <Card colors={colors}>
-              <View testID="jobs.cell-context-menu.preview"><Label colors={colors} heading>Preview for row {menu}</Label></View>
-              <Label colors={colors}>{venues[menu]}</Label>
+              <View testID="jobs.cell-context-menu.preview"><Label colors={colors} heading>{tr('预览行')} {menu}</Label></View>
+              <Label colors={colors}>{tr(venues[menu] ?? '')}</Label>
               {[1, 2].map(action => (
-                <Action colors={colors} title={`Action ${action}`} secondary key={action} onPress={() => { setResult(`Action ${action} · ${venues[menu]}`); setMenu(null); }} />
+                <Action colors={colors} title={`${tr('操作')} ${action}`} secondary key={action} onPress={() => { setResult(`${tr('操作')} ${action} · ${tr(venues[menu] ?? '')}`); setMenu(null); }} />
               ))}
-              <Action colors={colors} title="关闭" secondary onPress={() => setMenu(null)} />
+              <Action colors={colors} title={tr('关闭')} secondary onPress={() => setMenu(null)} />
             </Card>
           )}
         </View>
@@ -380,54 +386,55 @@ const holidays: Readonly<Record<string, string>> = {
   '9-13': '中秋节', '12-25': '圣诞节', '11-30': '博尼法西奥日', '6-12': '独立日', '4-9': '勇士日',
   '11-1': '万灵节', '12-30': '黎刹日',
 };
-const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-export function CalendarDemo({ colors, lunar = false }: ColorsProps & { lunar?: boolean }) {
+
+export function CalendarDemo({ colors, locale, lunar = false }: ColorsProps & { lunar?: boolean }) {
+  const tr = componentText(locale);
   const [date, setDate] = useState(() => new Date());
-  const [selected, setSelected] = useState<string | null>(null);
-  const [detail, setDetail] = useState('');
+  const [selection, setSelection] = useState<{ date: Date; active: boolean }>();
   const year = date.getFullYear();
   const month = date.getMonth();
   const firstDay = new Date(year, month, 1).getDay();
   const days = new Date(year, month + 1, 0).getDate();
   const dayTotal = Math.ceil((days + firstDay) / 7) * 7;
-  const lunarDay = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { day: 'numeric', month: 'short' });
+  const displayLocale = formatLocale(locale ?? 'zh-Hans');
+  const lunarDay = new Intl.DateTimeFormat(displayLocale, { calendar: 'chinese', day: 'numeric', month: 'short' });
+  const weekday = new Intl.DateTimeFormat(displayLocale, { weekday: 'short' });
+  const weekdays = Array.from({ length: 7 }, (_, day) => weekday.format(new Date(2024, 0, 7 + day)));
 
   return (
     <DemoPage colors={colors}>
       <View style={styles.spaced}>
         <Action colors={colors} title="‹" secondary onPress={() => setDate(new Date(year, month - 1, 1))} />
-        <Label colors={colors} heading>{year}年{month + 1}月</Label>
+        <Label colors={colors} heading>{date.toLocaleDateString(displayLocale, { year: 'numeric', month: 'long' })}</Label>
         <Action colors={colors} title="›" secondary onPress={() => setDate(new Date(year, month + 1, 1))} />
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-        {weekdays.map(day => (
-          <View key={day} style={{ width: '14.2857%', height: 30 }}><Label colors={colors} muted center>{day}</Label></View>
+        {weekdays.map((day, index) => (
+          <View key={index} style={{ width: '14.2857%', minHeight: 30 }}><Label colors={colors} muted center>{day}</Label></View>
         ))}
         {Array.from({ length: dayTotal }, (_, index) => {
           const day = index - firstDay + 1;
           if (day < 1 || day > days) return <View key={index} style={{ width: '14.2857%', minHeight: 52 }} />;
-          const label = `${year}年${month + 1}月${day}日`;
-          const active = selected === label;
-          const special = holidays[`${month + 1}-${day}`];
+          const cellDate = new Date(year, month, day);
+          const label = cellDate.toLocaleDateString(displayLocale);
+          const active = !!selection?.active && selection.date.getTime() === cellDate.getTime();
+          const special = tr(holidays[`${month + 1}-${day}`] ?? '');
           return (
             <Pressable
               key={index}
               accessibilityRole="button"
               accessibilityLabel={special ? label + ' ' + special : label}
               accessibilityState={{ selected: active }}
-              onPress={() => {
-                setSelected(active ? null : label);
-                setDetail((active ? '已取消：' : '已选择：') + label);
-              }}
+              onPress={() => setSelection({ date: cellDate, active: !active })}
               style={{ width: '14.2857%', minHeight: 52, justifyContent: 'center', alignItems: 'center', borderRadius: 7, backgroundColor: active ? colors.accent : colors.background }}
             >
               <Text style={{ color: active ? colors.accentText : colors.text, fontSize: 16 }}>{day}</Text>
-              {(special || lunar) && <Text numberOfLines={1} style={{ fontSize: 9, color: active ? colors.accentText : colors.muted }}>{special || lunarDay.format(new Date(year, month, day))}</Text>}
+              {(special || lunar) && <Text numberOfLines={1} style={{ fontSize: 9, color: active ? colors.accentText : colors.muted }}>{special || lunarDay.format(cellDate)}</Text>}
             </Pressable>
           );
         })}
       </View>
-      <Label colors={colors} muted center live>{detail || '请选择日期'}</Label>
+      <Label colors={colors} muted center live>{selection ? tr(selection.active ? '已选择：' : '已取消：') + selection.date.toLocaleDateString(displayLocale) : tr('请选择日期')}</Label>
     </DemoPage>
   );
 }

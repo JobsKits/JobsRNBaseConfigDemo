@@ -61,12 +61,12 @@ export function SwipeRow({ item, open, onOpenChange, actions, children }: {
             {actions.map(action => (
               <Pressable key={action.id} accessibilityRole="button" accessibilityLabel={action.title}
                 testID={`jobs.advancedMessages.swipe.${item.id}.${action.id}`}
-                style={[styles.action, { backgroundColor: action.destructive ? '#B82432' : colors.raised }]}
+                style={[styles.action, { backgroundColor: action.destructive ? colors.danger : colors.raised }]}
                 onPress={() => {
                   onOpenChange(false);
                   action.onPress(item);
                 }}>
-                <Text style={[styles.actionLabel, { color: action.destructive ? '#FFF' : colors.text }]}>{action.title}</Text>
+                <Text style={[styles.actionLabel, { color: action.destructive ? colors.accentText : colors.text }]}>{action.title}</Text>
               </Pressable>
             ))}
           </ScrollView>

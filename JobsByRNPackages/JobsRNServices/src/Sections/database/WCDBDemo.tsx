@@ -1,27 +1,28 @@
-import { Icon, useEnvironment } from '@jobs-rn/shell';
+import { Icon, formatLocale, useEnvironment } from '@jobs-rn/shell';
 import * as Clipboard from 'expo-clipboard';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { openDatabase } from '../../database';
-import { errorText } from '../../ui';
+import { databaseIssue, openDatabase } from '../../database';
+import { useServiceText } from '../../localization';
 import translations from '../../wcdb-translations.json';
 
 type Message = { id: number; content: string; createdAt: string | null };
 type TextKey = keyof typeof translations.en;
-type Output = { title: TextKey; rows?: Message[]; error?: string };
+type Output = { title: TextKey; rows?: Message[]; error?: ReturnType<typeof databaseIssue> };
 const queryLimit = 20;
 
 export function WCDBDemo() {
   const { colors, locale, notify, t } = useEnvironment();
   const copy = translations[locale];
+  const serviceText = useServiceText();
   const [path, setPath] = useState('');
   const [busy, setBusy] = useState(true);
   const [output, setOutput] = useState<Output>({ title: '等待数据库操作' });
   const mounted = useRef(false);
   const request = useRef(false);
   const consoleRef = useRef<ComponentRef<typeof ScrollView>>(null);
-  const dateFormatter = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'medium' }), [locale]);
+  const dateFormatter = useMemo(() => new Intl.DateTimeFormat(formatLocale(locale), { dateStyle: 'short', timeStyle: 'medium' }), [locale]);
 
   useEffect(() => {
     mounted.current = true;
@@ -29,7 +30,7 @@ export function WCDBDemo() {
       if (!mounted.current) return;
       setPath(database.databasePath);
     }).catch(error => {
-      if (mounted.current) setOutput({ title: '查询失败', error: errorText(error) });
+      if (mounted.current) setOutput({ title: '查询失败', error: databaseIssue(error) });
     }).finally(() => {
       if (mounted.current) setBusy(false);
     });
@@ -47,7 +48,7 @@ export function WCDBDemo() {
       setPath(database.databasePath);
       setOutput(next);
     } catch (error) {
-      if (mounted.current) setOutput({ title: failure, error: errorText(error) });
+      if (mounted.current) setOutput({ title: failure, error: databaseIssue(error) });
     } finally {
       request.current = false;
       if (mounted.current) {
@@ -85,7 +86,7 @@ export function WCDBDemo() {
   };
 
   const lines = [copy[output.title]];
-  if (output.error) lines.push(output.error);
+  if (output.error) lines.push(output.error(serviceText));
   for (const row of output.rows ?? []) {
     const timestamp = row.createdAt ? Date.parse(row.createdAt) : NaN;
     lines.push(`${row.id} | ${Number.isFinite(timestamp) ? dateFormatter.format(timestamp) : '—'} | ${row.content}`);
@@ -112,7 +113,7 @@ export function WCDBDemo() {
         testID="jobs.database.wcdb.path"
         disabled={!path}
         onPress={() => { Clipboard.setStringAsync(path).then(() => notify(t('复制成功'))).catch(() => {}); }}
-        style={({ pressed }) => [styles.path, pressed && { opacity: 0.55 }]}
+        style={({ pressed }) => [styles.path, pressed && { backgroundColor: colors.surface }]}
       >
         <Text style={[styles.pathText, { color: colors.muted }]}>{copy['数据库路径：%@'].replace('%@', () => path)}</Text>
         <Icon name="copy-outline" size={17} color={colors.muted} />

@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "连接同一局域网内的 WebSocket 演示服务。",
+    "NSPhotoLibraryUsageDescription": "从相册选择演示图片和视频。",
+    "NSCameraUsageDescription": "在演示中使用相机拍照和录像。",
+    "NSMicrophoneUsageDescription": "使用麦克风录制演示音频和视频。",
+    "NSMotionUsageDescription": "在演示中显示设备姿态和运动数据。"
+  }
+}

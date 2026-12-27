@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "Conecta con el servidor WebSocket de prueba de tu red local.",
+    "NSPhotoLibraryUsageDescription": "Elige fotos y vídeos para la demostración.",
+    "NSCameraUsageDescription": "Haz fotos y graba vídeos para la demostración.",
+    "NSMicrophoneUsageDescription": "Graba audio y vídeos con sonido para la demostración.",
+    "NSMotionUsageDescription": "Muestra la orientación y el movimiento del dispositivo."
+  }
+}

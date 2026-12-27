@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "Verbindung zum WebSocket-Testserver im lokalen Netzwerk herstellen.",
+    "NSPhotoLibraryUsageDescription": "Fotos und Videos für die Demo auswählen.",
+    "NSCameraUsageDescription": "Fotos und Videos für die Demo aufnehmen.",
+    "NSMicrophoneUsageDescription": "Ton und Videos mit Ton für die Demo aufnehmen.",
+    "NSMotionUsageDescription": "Ausrichtung und Bewegungen des Geräts in der Demo anzeigen."
+  }
+}

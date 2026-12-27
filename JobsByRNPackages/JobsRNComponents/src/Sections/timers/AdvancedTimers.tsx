@@ -1,8 +1,11 @@
+import { componentText } from '../../componentText';
+import { formatLocale } from '@jobs-rn/shell';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, Text, View } from 'react-native';
-import { Action, Card, DemoPage, Field, Label, Segmented, styles, type ColorsProps } from '../../Controls';
+import { Action, Card, DemoPage, Field, Label, Segmented, styles, type ColorsProps } from '@jobs-rn/controls';
 
-export function WorkerDemo({ colors }: ColorsProps) {
+export function WorkerDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [count, setCount] = useState(0);
   const [keyword, setKeyword] = useState('');
   const [log, setLog] = useState<string[]>([]);
@@ -42,12 +45,12 @@ export function WorkerDemo({ colors }: ColorsProps) {
     const next = ++latestCount.current;
     setCount(next);
     const entries = [`ever → count = ${next}`];
-    if (next === 1) entries.push(`once → 首次 count = ${next}`);
+    if (next === 1) entries.push(`${tr('once → 首次 count =')} ${next}`);
     if (next > 2) entries.push(`skip(2) → count = ${next}`);
     if (next <= 3) entries.push(`take(3) → count = ${next}`);
     if (Date.now() >= throttle.current + 1000) {
       throttle.current = Date.now();
-      entries.push(`interval → 1 秒窗口内接收 count = ${next}`);
+      entries.push(`${tr('interval → 1 秒窗口内接收 count =')} ${next}`);
     }
     if (latestKeyword.current) entries.push(`combineLatest → ${next}, ${latestKeyword.current}`);
     add(...entries);
@@ -60,29 +63,29 @@ export function WorkerDemo({ colors }: ColorsProps) {
     throttle.current = 0;
     setCount(0);
     setKeyword('');
-    setLog(['演示已重置']);
+    setLog([tr('演示已重置')]);
   }
 
   return (
     <DemoPage colors={colors}>
-      <Label colors={colors} heading>交互演示区</Label>
-      <Label colors={colors}>当前状态：count = {count}，keyword = {keyword || '<empty>'}</Label>
-      <Field colors={colors} accessibilityLabel="关键词输入" placeholder="请输入搜索词，例如：会员、折扣、年卡" value={keyword} onChangeText={setKeyword} />
+      <Label colors={colors} heading>{tr('交互演示区')}</Label>
+      <Label colors={colors}>{tr('当前状态：count =')} {count} · {tr('关键词输入')} = {keyword || '∅'}</Label>
+      <Field colors={colors} accessibilityLabel={tr('关键词输入')} placeholder={tr('请输入搜索词，例如：会员、折扣、年卡')} value={keyword} onChangeText={setKeyword} />
       <View style={styles.row}>
-        <Action colors={colors} title="计数 +1" onPress={increment} />
-        <Action colors={colors} title="连续触发" secondary onPress={() => {
-          add('开始执行：连续触发 5 次 count 递增');
+        <Action colors={colors} title={tr('计数 +1')} onPress={increment} />
+        <Action colors={colors} title={tr('连续触发')} secondary onPress={() => {
+          add(tr('开始执行：连续触发 5 次 count 递增'));
           for (let index = 0; index < 5; index += 1) later(increment, 100 * index);
         }} />
-        <Action colors={colors} title="回放输入" secondary onPress={() => {
-          add('开始执行：回放输入序列 a → ab → abc → abc → abcd → abcd');
+        <Action colors={colors} title={tr('回放输入')} secondary onPress={() => {
+          add(tr('开始执行：回放输入序列 a → ab → abc → abc → abcd → abcd'));
           ['a', 'ab', 'abc', 'abc', 'abcd', 'abcd'].forEach((part, index) => later(() => setKeyword(part), 140 * index));
         }} />
-        <Action colors={colors} title="重置演示" secondary onPress={reset} />
+        <Action colors={colors} title={tr('重置演示')} secondary onPress={reset} />
       </View>
       <Card colors={colors}>
-        <Label colors={colors} heading>实时日志</Label>
-        <Label colors={colors} muted>{log.join('\n') || '暂无日志。请点击上方按钮或输入文字开始演示。'}</Label>
+        <Label colors={colors} heading>{tr('实时日志')}</Label>
+        <Label colors={colors} muted>{log.join('\n') || tr('暂无日志。请点击上方按钮或输入文字开始演示。')}</Label>
       </Card>
     </DemoPage>
   );
@@ -91,7 +94,8 @@ export function WorkerDemo({ colors }: ColorsProps) {
 const engineOptions = ['GCD', 'DisplayLink', 'NSTimer'] as const;
 type Engine = (typeof engineOptions)[number];
 type TimerStatus = '空闲' | '运行' | '手动暂停' | '后台暂停';
-export function TimerManagerDemo({ colors }: ColorsProps) {
+export function TimerManagerDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [engine, setEngine] = useState<Engine>('GCD');
   const [usedEngine, setUsedEngine] = useState<Engine>('GCD');
   const [a, setA] = useState<TimerStatus>('空闲');
@@ -108,10 +112,10 @@ export function TimerManagerDemo({ colors }: ColorsProps) {
       if (next === 'background') {
         setA(previous => previous === '运行' ? '后台暂停' : previous);
         setB(false);
-        record('进入后台：A 仅在此前运行时自动暂停，B 停止并移除。');
+        record(tr('进入后台：A 仅在此前运行时自动暂停，B 停止并移除。'));
       } else if (next === 'active') {
         setA(previous => previous === '后台暂停' ? '运行' : previous);
-        record('回到前台：仅恢复从后台自动暂停的 A。');
+        record(tr('回到前台：仅恢复从后台自动暂停的 A。'));
       }
     });
     return () => {
@@ -163,59 +167,60 @@ export function TimerManagerDemo({ colors }: ColorsProps) {
 
   return (
     <DemoPage colors={colors}>
-      <Label colors={colors} heading>一个管理器，统一管理三种调度方式</Label>
-      <Label colors={colors} muted>JavaScript 对应示例使用周期回调、动画帧与递归延迟。切到后台验证暂停和清理策略。</Label>
-      <Segmented colors={colors} options={engineOptions} value={engine} onChange={setEngine} />
+      <Label colors={colors} heading>{tr('一个管理器，统一管理三种调度方式')}</Label>
+      <Label colors={colors} muted>{tr('JavaScript 对应示例使用周期回调、动画帧与递归延迟。切到后台验证暂停和清理策略。')}</Label>
+      <Segmented colors={colors} t={tr} options={engineOptions} value={engine} onChange={setEngine} />
       <Card colors={colors}>
-        <Label colors={colors} heading>实时实验状态</Label>
-        <Label colors={colors}>A 持续任务：{countA} 次 · {a} · {usedEngine}</Label>
-        <Label colors={colors}>B 后台取消：{countB} 次 · {b ? '运行' : '空闲'}</Label>
-        <Label colors={colors}>一次性任务：{one}</Label>
+        <Label colors={colors} heading>{tr('实时实验状态')}</Label>
+        <Label colors={colors}>{tr('A 持续任务：')}{countA} {tr('次 ·')} {tr(a)} · {usedEngine}</Label>
+        <Label colors={colors}>{tr('B 后台取消：')}{countB} {tr('次 ·')} {b ? tr('运行') : tr('空闲')}</Label>
+        <Label colors={colors}>{tr('一次性任务：')}{tr(one)}</Label>
       </Card>
       <Card colors={colors}>
-        <Label colors={colors} heading>实验 1 · 创建与同 ID 替换</Label>
-        <Action colors={colors} title="创建 A + B" onPress={() => {
+        <Label colors={colors} heading>{tr('实验 1 · 创建与同 ID 替换')}</Label>
+        <Action colors={colors} title={tr('创建 A + B')} onPress={() => {
           setUsedEngine(engine);
           setA('运行');
           setB(true);
           setCountA(0);
           setCountB(0);
-          record('已创建 A 与 B');
+          record(tr('已创建 A 与 B'));
         }} />
-        <Action colors={colors} secondary title="同 ID 替换 A" disabled={a === '空闲'} onPress={() => {
+        <Action colors={colors} secondary title={tr('同 ID 替换 A')} disabled={a === '空闲'} onPress={() => {
           const next = engineOptions[(engineOptions.indexOf(usedEngine) + 1) % engineOptions.length] ?? 'GCD';
           setUsedEngine(next);
-          record('A 同 ID 替换：' + next);
+          record(tr('A 同 ID 替换：') + next);
         }} />
       </Card>
       <Card colors={colors}>
-        <Label colors={colors} heading>实验 2 · 暂停与前后台策略</Label>
-        <Action colors={colors} secondary title="手动暂停 A" disabled={a !== '运行'} onPress={() => { setA('手动暂停'); record('A 已手动暂停'); }} />
-        <Action colors={colors} secondary title="恢复 A" disabled={a !== '手动暂停'} onPress={() => { setA('运行'); record('A 已恢复'); }} />
+        <Label colors={colors} heading>{tr('实验 2 · 暂停与前后台策略')}</Label>
+        <Action colors={colors} secondary title={tr('手动暂停 A')} disabled={a !== '运行'} onPress={() => { setA('手动暂停'); record(tr('A 已手动暂停')); }} />
+        <Action colors={colors} secondary title={tr('恢复 A')} disabled={a !== '手动暂停'} onPress={() => { setA('运行'); record(tr('A 已恢复')); }} />
       </Card>
       <Card colors={colors}>
-        <Label colors={colors} heading>实验 3 · 一次性任务</Label>
-        <Action colors={colors} title="启动 2 秒任务" disabled={one === '运行'} onPress={() => {
+        <Label colors={colors} heading>{tr('实验 3 · 一次性任务')}</Label>
+        <Action colors={colors} title={tr('启动 2 秒任务')} disabled={one === '运行'} onPress={() => {
           setOne('运行');
-          oneJob.current = setTimeout(() => { oneJob.current = null; setOne('已完成'); record('一次性任务已触发并移除'); }, 2000);
+          oneJob.current = setTimeout(() => { oneJob.current = null; setOne('已完成'); record(tr('一次性任务已触发并移除')); }, 2000);
         }} />
-        <Action colors={colors} secondary title="取消并移除" disabled={one !== '运行'} onPress={cancelOne} />
+        <Action colors={colors} secondary title={tr('取消并移除')} disabled={one !== '运行'} onPress={cancelOne} />
       </Card>
       <Card colors={colors}>
-        <Label colors={colors} heading>实验 4 · 检查与集中清理</Label>
-        <Action colors={colors} secondary title="查看活跃 ID" onPress={() => record('活跃 ID：' + ([a !== '空闲' && 'A', b && 'B', one === '运行' && 'OneShot'].filter(Boolean).join('，') || '无'))} />
-        <Action colors={colors} secondary title="停止并清空全部" onPress={() => { setA('空闲'); setB(false); if (one === '运行') cancelOne(); record('已集中清理'); }} />
+        <Label colors={colors} heading>{tr('实验 4 · 检查与集中清理')}</Label>
+        <Action colors={colors} secondary title={tr('查看活跃 ID')} onPress={() => record(tr('活跃 ID：') + ([a !== '空闲' && 'A', b && 'B', one === '运行' && 'OneShot'].filter(Boolean).join(', ') || tr('无')))} />
+        <Action colors={colors} secondary title={tr('停止并清空全部')} onPress={() => { setA('空闲'); setB(false); if (one === '运行') cancelOne(); record(tr('已集中清理')); }} />
       </Card>
       <Card colors={colors}>
-        <Label colors={colors} heading>实验日志</Label>
-        <Action colors={colors} secondary title="清除日志" onPress={() => setLog([])} />
-        <Label colors={colors} muted>{log.join('\n') || '等待开始'}</Label>
+        <Label colors={colors} heading>{tr('实验日志')}</Label>
+        <Action colors={colors} secondary title={tr('清除日志')} onPress={() => setLog([])} />
+        <Label colors={colors} muted>{log.join('\n') || tr('等待开始')}</Label>
       </Card>
     </DemoPage>
   );
 }
 
-export function MultiTimerDemo({ colors }: ColorsProps) {
+export function MultiTimerDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [startedAt, setStartedAt] = useState(Date.now);
   const [now, setNow] = useState(Date.now);
   const [details, setDetails] = useState(false);
@@ -227,18 +232,18 @@ export function MultiTimerDemo({ colors }: ColorsProps) {
   return (
     <DemoPage colors={colors}>
       <View style={styles.spaced}>
-        <Action colors={colors} secondary title="查看设计智慧" onPress={() => setDetails(previous => !previous)} />
-        <Action colors={colors} secondary title="重新开始" onPress={() => { const time = Date.now(); setStartedAt(time); setNow(time); }} />
+        <Action colors={colors} secondary title={tr('查看设计智慧')} onPress={() => setDetails(previous => !previous)} />
+        <Action colors={colors} secondary title={tr('重新开始')} onPress={() => { const time = Date.now(); setStartedAt(time); setNow(time); }} />
       </View>
-      {details && <Card colors={colors}><Label colors={colors}>每一行有独立的结束时间。页面内只刷新显示，实际剩余时间由结束时间减当前时间计算。</Label></Card>}
+      {details && <Card colors={colors}><Label colors={colors}>{tr('每一行有独立的结束时间。页面内只刷新显示，实际剩余时间由结束时间减当前时间计算。')}</Label></Card>}
       {Array.from({ length: 32 }, (_, index) => {
         const initial = 18 + index * 4;
         const remains = Math.max(0, Math.ceil((startedAt + initial * 1000 - now) / 1000));
         return (
           <Card key={index} colors={colors}>
             <View style={styles.spaced}>
-              <Label colors={colors} heading>时时彩 {index + 1}</Label>
-              <Text style={{ color: remains ? colors.accent : colors.muted, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{remains ? `${Math.floor(remains / 60)}:${String(remains % 60).padStart(2, '0')}` : '已结束'}</Text>
+              <Label colors={colors} heading>{tr('时时彩')} {index + 1}</Label>
+              <Text style={{ color: remains ? colors.accent : colors.muted, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{remains ? `${Math.floor(remains / 60)}:${String(remains % 60).padStart(2, '0')}` : tr('已结束')}</Text>
             </View>
           </Card>
         );
@@ -254,26 +259,28 @@ const numberScenarios = [
   { title: '④ 有图：副标题（普通字符串）', start: 199, end: 9, prefix: '倒计时 ', suffix: ' 秒' },
 ];
 
-export function AnimatedNumbersDemo({ colors, button = false }: ColorsProps & { button?: boolean }) {
+export function AnimatedNumbersDemo({ colors, locale, button = false }: ColorsProps & { button?: boolean }) {
+  const tr = componentText(locale);
   if (!button) return (
     <DemoPage colors={colors}>
-      <Label colors={colors}>起点 → 终点（只允许数字输入）</Label>
-      <NumberAnimation colors={colors} start={60} end={0} prefix="" suffix="" />
+      <Label colors={colors}>{tr('起点 → 终点（只允许数字输入）')}</Label>
+      <NumberAnimation locale={locale} colors={colors} start={60} end={0} prefix="" suffix="" />
     </DemoPage>
   );
   return (
     <DemoPage colors={colors}>
       {numberScenarios.map(item => (
         <Card colors={colors} key={item.title}>
-          <Label colors={colors} heading>{item.title}</Label>
-          <NumberAnimation {...item} colors={colors} button />
+          <Label colors={colors} heading>{tr(item.title)}</Label>
+          <NumberAnimation locale={locale} {...item} colors={colors} button />
         </Card>
       ))}
     </DemoPage>
   );
 }
 
-function NumberAnimation({ colors, start, end, prefix, suffix, button }: ColorsProps & { start: number; end: number; prefix: string; suffix: string; button?: boolean }) {
+function NumberAnimation({ colors, locale, start, end, prefix, suffix, button }: ColorsProps & { start: number; end: number; prefix: string; suffix: string; button?: boolean }) {
+  const tr = componentText(locale);
   const [inputStart, setInputStart] = useState('');
   const [inputEnd, setInputEnd] = useState('');
   const [number, setNumber] = useState(start);
@@ -307,25 +314,27 @@ function NumberAnimation({ colors, start, end, prefix, suffix, button }: ColorsP
   }
 
   function valueText() {
-    return prefix + number.toLocaleString() + suffix;
+    const before = prefix.endsWith(' ') ? `${tr(prefix.trim())} ` : prefix;
+    const after = suffix.startsWith(' ') ? ` ${tr(suffix.trim())}` : suffix;
+    return before + number.toLocaleString(formatLocale(locale ?? 'zh-Hans')) + after;
   }
 
   return (
     <View style={{ gap: 10 }}>
       <View style={styles.spaced}>
-        <Field colors={colors} keyboardType="number-pad" accessibilityLabel="起点" value={inputStart} placeholder={`默认：${start}`} onChangeText={value => setInputStart(value.replace(/\D/g, '').slice(0, 9))} style={{ flex: 1 }} />
-        <Field colors={colors} keyboardType="number-pad" accessibilityLabel="终点" value={inputEnd} placeholder={`默认：${end}`} onChangeText={value => setInputEnd(value.replace(/\D/g, '').slice(0, 9))} style={{ flex: 1 }} />
+        <Field colors={colors} keyboardType="number-pad" accessibilityLabel={tr('起点')} value={inputStart} placeholder={`${tr('默认：')}${start}`} onChangeText={value => setInputStart(value.replace(/\D/g, '').slice(0, 9))} style={{ flex: 1 }} />
+        <Field colors={colors} keyboardType="number-pad" accessibilityLabel={tr('终点')} value={inputEnd} placeholder={`${tr('默认：')}${end}`} onChangeText={value => setInputEnd(value.replace(/\D/g, '').slice(0, 9))} style={{ flex: 1 }} />
       </View>
       {button ? (
-        <Pressable accessibilityRole="button" accessibilityHint="点按启动数字动效" onPress={begin} style={[styles.button, { backgroundColor: colors.accent }]}>
+        <Pressable accessibilityRole="button" accessibilityHint={tr('点按启动数字动效')} onPress={begin} style={[styles.button, { backgroundColor: colors.accent }]}>
           <Text style={{ color: colors.accentText, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{valueText()}</Text>
         </Pressable>
       ) : (
         <>
           <Text testID="jobs.animatedLabel.value" style={[styles.value, { color: colors.text }]}>{valueText()}</Text>
           <View style={styles.row}>
-            <Action colors={colors} testID="jobs.animatedLabel.start" title="启动" onPress={begin} disabled={phase === 'playing'} />
-            <Action colors={colors} testID="jobs.animatedLabel.togglePause" title={phase === 'paused' ? '继续' : '停止'} secondary onPress={() => setPhase(phase === 'paused' ? 'playing' : 'paused')} disabled={phase === 'idle'} />
+            <Action colors={colors} testID="jobs.animatedLabel.start" title={tr('启动')} onPress={begin} disabled={phase === 'playing'} />
+            <Action colors={colors} testID="jobs.animatedLabel.togglePause" title={phase === 'paused' ? tr('继续') : tr('停止')} secondary onPress={() => setPhase(phase === 'paused' ? 'playing' : 'paused')} disabled={phase === 'idle'} />
           </View>
         </>
       )}

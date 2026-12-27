@@ -31,13 +31,16 @@ function Navigation() {
         colors: { ...theme.colors, primary: colors.accent, background: colors.background, card: colors.background, text: colors.text, border: colors.border },
       }}>
         <Stack.Navigator screenOptions={{
+          statusBarStyle: dark ? 'light' : 'dark',
           headerTintColor: colors.text,
           headerBackTitle: t('返回'),
           headerBackButtonDisplayMode: 'default',
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right },
         }}>
-          <Stack.Screen name="Home" component={Home} options={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
+          <Stack.Screen name="Home" options={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+            {props => <Home {...props} splashVisible={showSplash} />}
+          </Stack.Screen>
           <Stack.Screen name="Search" component={Search} options={{ title: t('搜索 Demo') }} />
           <Stack.Screen name="Settings" component={Settings} options={{ headerShown: false, contentStyle: { backgroundColor: colors.surface, paddingLeft: insets.left, paddingRight: insets.right } }} />
           <Stack.Screen name="Demo" component={Demo} options={{ headerShown: false }} />

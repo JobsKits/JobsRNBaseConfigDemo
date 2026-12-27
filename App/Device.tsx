@@ -1,6 +1,7 @@
+import { collectionFieldKeys, collectionSite, useDeviceCollection } from '@jobs-rn/device-collection';
 import { Icon, Panel, useEnvironment, type AppColors } from '@jobs-rn/shell';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Clipboard from 'expo-clipboard';
 import * as DeviceInfo from 'expo-device';
@@ -11,7 +12,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import collectionTranslations from '../Assets/device-collection-translations.json';
 import { DetailHeader } from './DetailHeader';
-import { collectionFieldKeys, collectionSite, useDeviceCollection } from './DeviceCollection';
 import { profileStorageKey } from './Forms';
 import type { StackRoutes } from './navigation';
 import { ThemeOptions } from './QuickPreferences';
@@ -32,7 +32,8 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
   const [nickname, setNickname] = useState<string>();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const collection = useDeviceCollection();
+  const focused = useIsFocused();
+  const collection = useDeviceCollection(focused);
   const copy = translations[locale] ?? translations.en!;
   const cardColor = dark ? colors.raised : colors.background;
   const separator = colors.deviceRule;
@@ -80,7 +81,7 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
   const status = copy[collection.status];
   const confirmCollection = () => Alert.alert(copy.title, copy.consent + '\n\n' + collectionSite, [
     { text: copy.cancel, style: 'cancel' },
-    { text: copy.agree, onPress: () => { void collection.run('POST'); } },
+    { text: copy.agree, onPress: () => { void collection.start(); } },
   ]);
   const copyValue = (value: string) => {
     Clipboard.setStringAsync(value).then(() => notify(copy.copy)).catch(() => {});
@@ -115,7 +116,7 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
               >
                 <Text style={[styles.fieldName, { color: colors.text }]}>{field.name}</Text>
                 <Text style={[styles.fieldValue, { color: colors.muted }]}>
-                  {field.value}{field.source && '\n' + copy.source + '：' + field.source}
+                  {field.value}{field.source && '\n' + copy.source + (locale.startsWith('zh') || locale === 'ja' ? '：' : ': ') + field.source}
                 </Text>
               </Pressable>
               {index < fields.length - 1 && <View style={[styles.fieldDivider, { backgroundColor: separator }]} />}
@@ -135,7 +136,7 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
           accessibilityLabel={t('主题切换')}
           accessibilityState={{ expanded: menu }}
           onPress={() => setMenu(!menu)}
-          style={({ pressed }) => [styles.menuButton, pressed && { opacity: 0.55 }]}
+          style={({ pressed }) => [styles.menuButton, pressed && { transform: [{ scale: 0.97 }] }]}
         >
           <Icon name="ellipsis-horizontal-circle-outline" size={24} color={colors.text} />
         </Pressable>
@@ -150,11 +151,11 @@ export function Device({ navigation }: NativeStackScreenProps<StackRoutes, 'Devi
             <Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.text }]}>{status}</Text>
             <View style={styles.actionsRow}>
               <CollectionButton id="start" title={copy.start} primary disabled={collection.busy} color={cardColor} colors={colors} onPress={confirmCollection} />
-              <CollectionButton id="refresh" title={copy.refresh} disabled={collection.busy} color={cardColor} colors={colors} onPress={() => { void collection.run('GET'); }} />
+              <CollectionButton id="refresh" title={copy.refresh} disabled={collection.busy} color={cardColor} colors={colors} onPress={() => { void collection.refresh(); }} />
             </View>
             <View style={styles.actionsRow}>
               <CollectionButton id="open" title={copy.resume} disabled={!collection.canOpen} color={cardColor} colors={colors} onPress={collection.open} />
-              <CollectionButton id="clear" title={copy.clear} disabled={!collection.canClear} color={cardColor} colors={colors} onPress={() => { void collection.run('DELETE'); }} />
+              <CollectionButton id="clear" title={copy.clear} disabled={!collection.canClear} color={cardColor} colors={colors} onPress={() => { void collection.clear(); }} />
             </View>
           </View>
           {renderSection('user', copy.userTitle, userFields, userExpanded, () => setUserExpanded(!userExpanded), copy.userFooter)}

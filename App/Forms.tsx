@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Action, Card, DemoPage, Field, JobsAuthDoor, Label, Segmented, type JobsAuthSubmit } from '@jobs-rn/components';
+import { Action, Card, DemoPage, Field, Label, Segmented } from '@jobs-rn/controls';
+import { JobsAuthDoor, type JobsAuthSubmit } from '@jobs-rn/auth-door';
 import { useSocialFeedback } from '@jobs-rn/social';
 import { Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
 import { useNavigation, usePreventRemove } from '@react-navigation/native';

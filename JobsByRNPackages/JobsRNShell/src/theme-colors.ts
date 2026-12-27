@@ -1,6 +1,6 @@
 const lightBase = {
   background: '#FFFFFF', surface: '#F2F2F7', text: '#151518', muted: '#5D6068', border: '#D5D6DB',
-  accent: '#0069D9', accentText: '#FFFFFF', danger: '#B82432', success: '#126834',
+  accent: '#005FC6', accentText: '#FFFFFF', danger: '#B82432', success: '#126834',
   highlight: '#975600', highlightText: '#FFFFFF', overlay: '#00000070', raised: '#FFFFFF',
 };
 
@@ -14,6 +14,8 @@ export type AppColors = typeof lightBase;
 
 export const lightColors = {
   ...lightBase,
+  keyboardAppearance: 'light' as const,
+  floatingClock: '#1565C0', floatingJump: '#AA129C', floatingTimer: '#AC4900',
   catalogIcon: '#8E8E93',
   catalogGlyph: '#0096FF',
   chargedSegment: '#34C759',
@@ -24,19 +26,21 @@ export const lightColors = {
   menuSurface: '#E8EFEB',
   menuBorder: '#3C3C4324',
   menuPressed: '#0000000C',
-  drawerDate: '#8A8A8E',
+  drawerDate: lightBase.muted,
   drawerIcon: '#009BFF',
   disclosure: '#C7C7CC',
   settingsBackground: '#F2F2F7',
   groupedCard: lightBase.background,
   settingsRule: '#3C3C431F',
-  databaseAction: '#008DFF',
+  databaseAction: lightBase.accent,
   databaseInputBorder: '#DDDDDD',
-  databasePlaceholder: '#C7C7CC',
+  databasePlaceholder: lightBase.muted,
 };
 
 export const darkColors = {
   ...darkBase,
+  keyboardAppearance: 'dark' as const,
+  floatingClock: '#83BEFF', floatingJump: '#F594F1', floatingTimer: '#FFAD5C',
   catalogIcon: '#98989F',
   catalogGlyph: '#0A84FF',
   chargedSegment: '#30D158',
@@ -47,13 +51,13 @@ export const darkColors = {
   menuSurface: '#232C28',
   menuBorder: '#54545899',
   menuPressed: '#FFFFFF18',
-  drawerDate: '#8E8E93',
+  drawerDate: darkBase.muted,
   drawerIcon: '#0A84FF',
   disclosure: '#636366',
   settingsBackground: '#000000',
   groupedCard: '#1C1C1E',
   settingsRule: '#EBEBF526',
-  databaseAction: '#0A84FF',
+  databaseAction: darkBase.accent,
   databaseInputBorder: darkBase.border,
   databasePlaceholder: darkBase.muted,
 };

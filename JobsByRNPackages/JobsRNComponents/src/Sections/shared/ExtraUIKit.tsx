@@ -1,3 +1,4 @@
+import { componentText } from '../../componentText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, usePreventRemove, type NavigationAction } from '@react-navigation/native';
 import { memo, useEffect, useRef, useState, type ComponentRef, type ComponentType } from 'react';
@@ -15,7 +16,7 @@ import {
   useWindowDimensions,
   type GestureResponderEvent,
 } from 'react-native';
-import { Action, Field, Label, type ColorsProps } from '../../Controls';
+import { Action, Field, Label, type ColorsProps } from '@jobs-rn/controls';
 
 type Point = { x: number; y: number };
 type CanvasSize = { width: number; height: number };
@@ -69,7 +70,8 @@ const InkStroke = memo(function InkStroke({ stroke, size, color }: { stroke: Str
   });
 });
 
-export function HandwritingDemo({ colors }: ColorsProps) {
+export function HandwritingDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const navigation = useNavigation();
   const [size, setSize] = useState(initialSize);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
@@ -140,10 +142,10 @@ export function HandwritingDemo({ colors }: ColorsProps) {
       if (await save(discard)) setResume(data.action);
       alertOpen.current = false;
     };
-    Alert.alert('是否保存手写内容？', '选择“不保存”会清除已保存的笔迹，下次进入显示空白手写板。', [
-      { text: '继续手写', style: 'cancel', onPress: () => { alertOpen.current = false; } },
-      { text: '不保存', style: 'destructive', onPress: () => { void finish(true); } },
-      { text: '保存并退出', onPress: () => { void finish(false); } },
+    Alert.alert(tr('是否保存手写内容？'), tr('选择“不保存”会清除已保存的笔迹，下次进入显示空白手写板。'), [
+      { text: tr('继续手写'), style: 'cancel', onPress: () => { alertOpen.current = false; } },
+      { text: tr('不保存'), style: 'destructive', onPress: () => { void finish(true); } },
+      { text: tr('保存并退出'), onPress: () => { void finish(false); } },
     ], { cancelable: true, onDismiss: () => { alertOpen.current = false; } });
   });
 
@@ -177,13 +179,13 @@ export function HandwritingDemo({ colors }: ColorsProps) {
     <View style={[styles.handwriting, { backgroundColor: colors.background }]}>
       <View style={styles.startActions}>
         <View style={styles.flex}>
-          <Label colors={colors} muted>用手指或触控笔书写。保存后，下次进入会恢复笔迹。</Label>
+          <Label colors={colors} muted>{tr('用手指或触控笔书写。保存后，下次进入会恢复笔迹。')}</Label>
         </View>
-        <Action colors={colors} title="保存" testID="jobs.handwriting.save" disabled={busy || !ready} onPress={() => { void save(); }} />
+        <Action colors={colors} title={tr('保存')} testID="jobs.handwriting.save" disabled={busy || !ready} onPress={() => { void save(); }} />
       </View>
       <View
         testID="jobs.gesture.handwriting.canvas"
-        accessibilityLabel="手写画布"
+        accessibilityLabel={tr('手写画布')}
         style={[styles.canvas, { backgroundColor: colors.surface, borderColor: colors.border }]}
         onLayout={({ nativeEvent }) => setSize({ width: nativeEvent.layout.width, height: nativeEvent.layout.height })}
         onStartShouldSetResponder={() => ready && !busy}
@@ -205,7 +207,7 @@ export function HandwritingDemo({ colors }: ColorsProps) {
           <InkStroke stroke={activeStroke} size={size} color={colors.text} />
         </View>
       </View>
-      {feedback ? <Label colors={colors} muted center live>{feedback}</Label> : null}
+      {feedback ? <Label colors={colors} muted center live>{tr(feedback)}</Label> : null}
       <Pressable
         accessibilityRole="button"
         testID="jobs.handwriting.clear"
@@ -217,13 +219,14 @@ export function HandwritingDemo({ colors }: ColorsProps) {
         }}
         style={styles.clear}
       >
-        <Text style={{ color: !strokes.length || busy ? colors.muted : colors.danger, fontSize: 16, fontWeight: '600' }}>清空手写板</Text>
+        <Text style={{ color: !strokes.length || busy ? colors.muted : colors.danger, fontSize: 16, fontWeight: '600' }}>{tr('清空手写板')}</Text>
       </Pressable>
     </View>
   );
 }
 
-export function KeyboardDemo({ colors }: ColorsProps) {
+export function KeyboardDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [value, setValue] = useState('');
   const [offset, setOffset] = useState(0);
   const region = useRef<ComponentRef<typeof View>>(null);
@@ -243,8 +246,8 @@ export function KeyboardDemo({ colors }: ColorsProps) {
             colors={colors}
             style={[styles.keyboardField, { marginTop: height > 520 ? 80 : 12 }]}
             testID="jobs.keyboard.input"
-            accessibilityLabel="键盘示例输入"
-            placeholder="请输入文字，弹出键盘试试"
+            accessibilityLabel={tr('键盘示例输入')}
+            placeholder={tr('请输入文字，弹出键盘试试')}
             returnKeyType="done"
             value={value}
             onChangeText={setValue}
@@ -252,7 +255,7 @@ export function KeyboardDemo({ colors }: ColorsProps) {
           />
         </View>
         <View style={[styles.keyboardBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Label colors={colors} muted center>我是底部栏，会跟随键盘上移</Label>
+          <Label colors={colors} muted center>{tr('我是底部栏，会跟随键盘上移')}</Label>
         </View>
       </KeyboardAvoidingView>
     </View>
@@ -261,29 +264,31 @@ export function KeyboardDemo({ colors }: ColorsProps) {
 
 const listItems = (length: number) => Array.from({ length }, (_, i) => i + 1);
 
-function EmptyAction({ colors, title, fill }: ColorsProps & { title: string; fill: () => void }) {
+function EmptyAction({ colors, locale, title, fill }: ColorsProps & { title: string; fill: () => void }) {
+  const tr = componentText(locale);
   return (
     <View style={styles.empty}>
       <Label colors={colors} heading center>{title}</Label>
-      <Action colors={colors} title="点我填充示例数据" onPress={fill} secondary />
+      <Action colors={colors} title={tr('点我填充示例数据')} onPress={fill} secondary />
     </View>
   );
 }
 
 const rowsPerSection = [1, 3, 5, 2] as const;
 
-export function RoundedCellsDemo({ colors }: ColorsProps) {
+export function RoundedCellsDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.roundedGroups}>
       {rowsPerSection.map((count, group) => (
         <View key={group} style={styles.group}>
-          <Label colors={colors} heading>Section {group}</Label>
+          <Label colors={colors} heading>{tr('分组')} {group}</Label>
           <View style={styles.roundedGroup}>
             {listItems(count).map((_, index) => (
               <Pressable
                 accessibilityRole="button"
                 key={index}
-                onPress={() => Alert.alert(`Section ${group} · Row ${index}`)}
+                onPress={() => Alert.alert(`${tr('分组')} ${group} · ${tr('行')} ${index}`)}
                 style={({ pressed }) => [
                   styles.roundedRow,
                   {
@@ -297,8 +302,8 @@ export function RoundedCellsDemo({ colors }: ColorsProps) {
                   },
                 ]}
               >
-                <Label colors={colors} heading>Section {group} · Row {index}</Label>
-                <Label colors={colors} muted>左右边距 24 · 圆角 18</Label>
+                <Label colors={colors} heading>{tr('分组')} {group} · {tr('行')} {index}</Label>
+                <Label colors={colors} muted>{tr('左右边距 24 · 圆角 18')}</Label>
               </Pressable>
             ))}
           </View>
@@ -308,15 +313,16 @@ export function RoundedCellsDemo({ colors }: ColorsProps) {
   );
 }
 
-export function EmptyTableDemo({ colors }: ColorsProps) {
+export function EmptyTableDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [count, setCount] = useState(0);
   const expand = () => setCount((previous) => previous ? Math.min(previous + 6, 30) : 12);
   const fill = () => setCount(10);
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <View style={styles.listActions}>
-        <Action colors={colors} title="空数据刷新" onPress={() => setCount(0)} secondary />
-        <Action colors={colors} title="数据刷新" onPress={expand} />
+        <Action colors={colors} title={tr('空数据刷新')} onPress={() => setCount(0)} secondary />
+        <Action colors={colors} title={tr('数据刷新')} onPress={expand} />
       </View>
       <FlatList
         data={listItems(count)}
@@ -324,20 +330,20 @@ export function EmptyTableDemo({ colors }: ColorsProps) {
         onRefresh={expand}
         keyExtractor={String}
         contentContainerStyle={count ? styles.table : styles.emptyList}
-        ListEmptyComponent={<EmptyAction colors={colors} title="暂无数据" fill={fill} />}
+        ListEmptyComponent={<EmptyAction locale={locale} colors={colors} title={tr('暂无数据')} fill={fill} />}
         ListFooterComponent={count ? (
-          <Action colors={colors} title={count >= 30 ? '没有更多数据' : '加载更多'} disabled={count >= 30} secondary onPress={expand} />
+          <Action colors={colors} title={count >= 30 ? tr('没有更多数据') : tr('加载更多')} disabled={count >= 30} secondary onPress={expand} />
         ) : undefined}
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"
-            onPress={() => Alert.alert(`Row ${item}`)}
+            onPress={() => Alert.alert(`${tr('行')} ${item}`)}
             style={({ pressed }) => [
               styles.tableRow,
               { backgroundColor: pressed ? colors.border : colors.surface, borderBottomColor: colors.border },
             ]}
           >
-            <Label colors={colors}>Row {item}</Label>
+            <Label colors={colors}>{tr('行')} {item}</Label>
           </Pressable>
         )}
       />
@@ -361,7 +367,8 @@ function CollectionCell({ colors, label, narrow }: ColorsProps & { label: string
   );
 }
 
-export function EmptyCollectionDemo({ colors }: ColorsProps) {
+export function EmptyCollectionDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [verticalCount, setVerticalCount] = useState(0);
   const [horizontalCount, setHorizontalCount] = useState(0);
   const expandVertical = () => setVerticalCount((count) => Math.min(30, count + 6));
@@ -369,8 +376,8 @@ export function EmptyCollectionDemo({ colors }: ColorsProps) {
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <View style={styles.listActions}>
-        <Action colors={colors} title="空数据刷新" secondary onPress={() => { setVerticalCount(0); setHorizontalCount(0); }} />
-        <Action colors={colors} title="数据刷新" onPress={() => { expandVertical(); expandHorizontal(); }} />
+        <Action colors={colors} title={tr('空数据刷新')} secondary onPress={() => { setVerticalCount(0); setHorizontalCount(0); }} />
+        <Action colors={colors} title={tr('数据刷新')} onPress={() => { expandVertical(); expandHorizontal(); }} />
       </View>
       <View style={styles.verticalCollection}>
         <FlatList
@@ -381,9 +388,9 @@ export function EmptyCollectionDemo({ colors }: ColorsProps) {
           onRefresh={expandVertical}
           contentContainerStyle={verticalCount ? styles.table : styles.emptyList}
           columnWrapperStyle={styles.columns}
-          ListEmptyComponent={<EmptyAction colors={colors} title="暂无数据（竖向）" fill={expandVertical} />}
+          ListEmptyComponent={<EmptyAction locale={locale} colors={colors} title={tr('暂无数据（竖向）')} fill={expandVertical} />}
           ListFooterComponent={verticalCount ? (
-            <Action colors={colors} title="加载更多" onPress={expandVertical} disabled={verticalCount >= 30} secondary />
+            <Action colors={colors} title={tr('加载更多')} onPress={expandVertical} disabled={verticalCount >= 30} secondary />
           ) : undefined}
           renderItem={({ item }) => <CollectionCell colors={colors} label={`V-${item}`} />}
         />
@@ -395,10 +402,10 @@ export function EmptyCollectionDemo({ colors }: ColorsProps) {
             data={listItems(horizontalCount)}
             keyExtractor={String}
             contentContainerStyle={styles.horizontalItems}
-            ListFooterComponent={<Action colors={colors} title="加载更多" secondary disabled={horizontalCount >= 30} onPress={expandHorizontal} />}
+            ListFooterComponent={<Action colors={colors} title={tr('加载更多')} secondary disabled={horizontalCount >= 30} onPress={expandHorizontal} />}
             renderItem={({ item }) => <CollectionCell colors={colors} label={`H-${item}`} narrow />}
           />
-        ) : <EmptyAction colors={colors} title="暂无数据（横向）" fill={expandHorizontal} />}
+        ) : <EmptyAction locale={locale} colors={colors} title={tr('暂无数据（横向）')} fill={expandHorizontal} />}
       </View>
     </View>
   );
@@ -406,7 +413,8 @@ export function EmptyCollectionDemo({ colors }: ColorsProps) {
 
 const benefits = ['贵族勋章', '超级会员', '专属皮肤', '聊天气泡', '进场特效', '昵称边框'] as const;
 
-function FullCellDemo({ colors, grid }: ColorsProps & { grid: boolean }) {
+function FullCellDemo({ colors, locale, grid }: ColorsProps & { grid: boolean }) {
+  const tr = componentText(locale);
   const [count, setCount] = useState(0);
   const [selection, setSelection] = useState<number | null>(null);
   const reload = () => {
@@ -424,24 +432,24 @@ function FullCellDemo({ colors, grid }: ColorsProps & { grid: boolean }) {
       onRefresh={reload}
       contentContainerStyle={count ? styles.table : styles.emptyList}
       ListHeaderComponent={selection !== null ? (
-        <Label colors={colors} muted live>点击了 {grid ? 'UICollectionViewCell' : 'UITableViewCell'} · {selection - 1}</Label>
+        <Label colors={colors} muted live>{tr('点击了')} {grid ? 'UICollectionViewCell' : 'UITableViewCell'} · {selection - 1}</Label>
       ) : undefined}
-      ListEmptyComponent={<EmptyAction title="暂无数据" colors={colors} fill={reload} />}
+      ListEmptyComponent={<EmptyAction locale={locale} title={tr('暂无数据')} colors={colors} fill={reload} />}
       ListFooterComponent={count ? (
         <Action
           colors={colors}
-          title={count < 60 ? '加载更多' : '没有更多数据'}
+          title={count < 60 ? tr('加载更多') : tr('没有更多数据')}
           onPress={() => setCount((previous) => Math.min(previous + 12, 60))}
           disabled={count >= 60}
           secondary
         />
       ) : undefined}
       renderItem={({ item }) => {
-        const title = benefits[(item - 1) % benefits.length]!;
+        const title = tr(benefits[(item - 1) % benefits.length]!);
         return (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${title}，第 ${item} 项`}
+            accessibilityLabel={`${title} · ${tr('项')} ${item}`}
             onPress={() => setSelection(item)}
             style={({ pressed }) => [
               styles.coverCell,
@@ -454,7 +462,7 @@ function FullCellDemo({ colors, grid }: ColorsProps & { grid: boolean }) {
           >
             <View pointerEvents="none">
               <Label colors={colors} heading>{title}</Label>
-              <Label colors={colors} muted>发言时聊天专属皮肤</Label>
+              <Label colors={colors} muted>{tr('发言时聊天专属皮肤')}</Label>
             </View>
           </Pressable>
         );
@@ -463,12 +471,12 @@ function FullCellDemo({ colors, grid }: ColorsProps & { grid: boolean }) {
   );
 }
 
-export function CoveredTableCellDemo({ colors }: ColorsProps) {
-  return <FullCellDemo colors={colors} grid={false} />;
+export function CoveredTableCellDemo({ colors, locale }: ColorsProps) {
+  return <FullCellDemo locale={locale} colors={colors} grid={false} />;
 }
 
-export function CoveredCollectionCellDemo({ colors }: ColorsProps) {
-  return <FullCellDemo colors={colors} grid />;
+export function CoveredCollectionCellDemo({ colors, locale }: ColorsProps) {
+  return <FullCellDemo locale={locale} colors={colors} grid />;
 }
 
 const tabs = [
@@ -481,7 +489,8 @@ const tabs = [
   { id: 'me', title: '我的', icon: '◎' },
 ] as const;
 
-export function SwipeTabBarDemo({ colors }: ColorsProps) {
+export function SwipeTabBarDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [selected, setSelected] = useState<typeof tabs[number]['id']>('home');
   const [dot, setDot] = useState(false);
   const [feedback, setFeedback] = useState('');
@@ -489,8 +498,8 @@ export function SwipeTabBarDemo({ colors }: ColorsProps) {
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <View style={styles.tabContent}>
-        <Label colors={colors} heading center>{active.title}</Label>
-        {feedback ? <Label colors={colors} muted center live>{feedback}</Label> : null}
+        <Label colors={colors} heading center>{tr(active.title)}</Label>
+        {feedback ? <Label colors={colors} muted center live>{tr(feedback)}</Label> : null}
       </View>
       <View style={[styles.tabDock, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <ScrollView horizontal testID="jobs.tabbar.scroll" showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabScroll}>
@@ -501,7 +510,7 @@ export function SwipeTabBarDemo({ colors }: ColorsProps) {
               <Pressable
                 accessibilityRole="tab"
                 accessibilityState={{ selected: active }}
-                accessibilityLabel={tab.title}
+                accessibilityLabel={tr(tab.title)}
                 testID={`jobs.tabbar.${tab.id}`}
                 key={tab.id}
                 onPress={() => {
@@ -518,11 +527,12 @@ export function SwipeTabBarDemo({ colors }: ColorsProps) {
                 style={({ pressed }) => [
                   styles.tab,
                   tab.id === 'wallet' && styles.raisedTab,
-                  { backgroundColor: active ? colors.accent : colors.surface, borderColor: colors.border, opacity: pressed ? 0.65 : 1 },
+                  { backgroundColor: active ? colors.accent : colors.surface, borderColor: colors.border },
+                  pressed && { transform: [{ scale: 0.97 }] },
                 ]}
               >
                 <Text style={[styles.tabSymbol, { color: foreground }]}>{tab.icon}</Text>
-                <Text style={[styles.tabCaption, { color: foreground }]}>{tab.title}</Text>
+                <Text style={[styles.tabCaption, { color: foreground }]}>{tr(tab.title)}</Text>
                 {tab.id === 'discount' && dot ? <View style={[styles.cornerDot, { backgroundColor: colors.danger }]} /> : null}
               </Pressable>
             );

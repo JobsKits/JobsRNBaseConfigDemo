@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { feedbackText, useServiceText, type ServiceFeedback } from '../../localization';
+import { useEffect, useRef, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
@@ -8,7 +9,7 @@ import { decode as decodeJPEG } from 'jpeg-js';
 import {
   Actions, Console, Note, ServiceAction, ServiceScreen, errorText, type ServiceProps,
 } from '../../ui';
-import { decodeImage, encodeImage, encodePNG, imageCodecs, type ImageCodec } from '../../codecs';
+import { decodeImage, encodeImage, encodePNG, imageCodecs, type ImageCodec } from '@jobs-rn/codecs';
 
 const filterOptions = ['原图', '黑白', '铬黄', '怀旧', '鲜艳', '漫画'] as const;
 type Filter = typeof filterOptions[number];
@@ -72,9 +73,16 @@ async function applyPhotoFilter(uri: string, width: number, filter: Filter) {
 }
 
 export function PhotoAlbumDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [media, setMedia] = useState<Media | null>(null);
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState<ServiceFeedback>('');
   const [busy, setBusy] = useState(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   async function pick(camera: boolean, video: boolean) {
     if (busy) return;
@@ -84,20 +92,21 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
       if (camera && !(await ImagePicker.requestCameraPermissionsAsync()).granted) {
         throw new Error('相机权限未授予。');
       }
+      if (!mounted.current) return;
       const options: ImagePicker.ImagePickerOptions = {
         mediaTypes: video ? ['videos'] : ['images'], quality: 0.9, videoMaxDuration: 60,
       };
       const picked = camera
         ? await ImagePicker.launchCameraAsync(options)
         : await ImagePicker.launchImageLibraryAsync(options);
-      if (!picked.canceled && picked.assets[0]) {
+      if (mounted.current && !picked.canceled && picked.assets[0]) {
         setMedia({ asset: picked.assets[0], filter: '原图' });
         setFeedback(`${picked.assets[0].width} × ${picked.assets[0].height}`);
       }
     } catch (error) {
-      setFeedback(errorText(error));
+      if (mounted.current) setFeedback(errorText(error));
     } finally {
-      setBusy(false);
+      if (mounted.current) setBusy(false);
     }
   }
 
@@ -111,9 +120,9 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
     try {
       const filtered = await applyPhotoFilter(media.asset.uri, media.asset.width, filter);
       setMedia({ asset: media.asset, filtered, filter });
-      setFeedback(`已应用${filter}滤镜。`);
+      setFeedback(['已应用%@滤镜。', filter]);
     } catch (error) {
-      setFeedback(`滤镜处理失败：${errorText(error)}`);
+      setFeedback(['滤镜处理失败：%@', errorText(error)]);
     } finally {
       setBusy(false);
     }
@@ -122,12 +131,12 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
   return (
     <ServiceScreen colors={colors}>
       <Actions>
-        <ServiceAction colors={colors} title="调用相机照相 + 滤镜" onPress={() => void pick(true, false)} disabled={busy} />
-        <ServiceAction colors={colors} title="从系统相册选图" variant="secondary" onPress={() => void pick(false, false)} disabled={busy} />
+        <ServiceAction colors={colors} title={t('调用相机照相 + 滤镜')} onPress={() => void pick(true, false)} disabled={busy} />
+        <ServiceAction colors={colors} title={t('从系统相册选图')} variant="secondary" onPress={() => void pick(false, false)} disabled={busy} />
       </Actions>
       <Actions>
-        <ServiceAction colors={colors} title="调用相机录像" onPress={() => void pick(true, true)} disabled={busy} />
-        <ServiceAction colors={colors} title="从系统相册选视频" variant="secondary" onPress={() => void pick(false, true)} disabled={busy} />
+        <ServiceAction colors={colors} title={t('调用相机录像')} onPress={() => void pick(true, true)} disabled={busy} />
+        <ServiceAction colors={colors} title={t('从系统相册选视频')} variant="secondary" onPress={() => void pick(false, true)} disabled={busy} />
       </Actions>
       {media ? (
         media.asset.type === 'video'
@@ -135,7 +144,7 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
           : (
             <>
               <Image
-                accessibilityLabel="选择的照片"
+                accessibilityLabel={t('选择的照片')}
                 source={{ uri: media.filtered ?? media.asset.uri }}
                 resizeMode="contain"
                 style={[styles.preview, { backgroundColor: colors.surface }]}
@@ -143,7 +152,7 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
               <Actions>
                 {filterOptions.map(filter => (
                   <ServiceAction
-                    colors={colors} title={filter} key={filter} selected={media.filter === filter}
+                    colors={colors} title={t(filter)} key={filter} selected={media.filter === filter}
                     variant={filter === media.filter ? 'primary' : 'secondary'}
                     onPress={() => void selectFilter(filter)} disabled={busy}
                   />
@@ -151,19 +160,21 @@ export function PhotoAlbumDemo({ colors }: ServiceProps) {
               </Actions>
             </>
           )
-      ) : <Note colors={colors}>拍摄照片或选择相册项目后可在这里预览。</Note>}
-      {feedback ? <Note colors={colors}>{feedback}</Note> : null}
+      ) : <Note colors={colors}>{t('拍摄照片或选择相册项目后可在这里预览。')}</Note>}
+      {feedback ? <Note colors={colors}>{feedbackText(t, feedback)}</Note> : null}
     </ServiceScreen>
   );
 }
 
 export function SaltedImageDemo({ colors, title, id }: ServiceProps) {
+  const t = useServiceText();
+  const codecLabel = (code: ImageCodec) => code === 'Hexadecimal' ? t('十六进制') : code;
   const routeCodec = imageCodecs.find(code => `${id} ${title}`.toLowerCase().includes(code.toLowerCase()));
   const [codec, setCodec] = useState<ImageCodec>(routeCodec ?? 'Base64');
   const [uri, setURI] = useState<string | null>(null);
   const [archive, setArchive] = useState('');
   const [restored, setRestored] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState<ServiceFeedback>('');
   const [busy, setBusy] = useState(false);
 
   async function choose() {
@@ -182,9 +193,9 @@ export function SaltedImageDemo({ colors, title, id }: ServiceProps) {
       setURI(png.uri);
       setArchive(encodeImage(bytes, codec));
       setRestored(null);
-      setFeedback(`编码完成 · ${bytes.length} B`);
+      setFeedback(['编码完成 · %@ B', bytes.length]);
     } catch (error) {
-      setFeedback(`编码失败：${errorText(error)}`);
+      setFeedback(['编码失败：%@', errorText(error)]);
     } finally {
       setBusy(false);
     }
@@ -197,9 +208,9 @@ export function SaltedImageDemo({ colors, title, id }: ServiceProps) {
       const file = new File(Paths.cache, `jobs-restored-${Date.now()}.png`);
       await file.write(bytes);
       setRestored(file.uri);
-      setFeedback(`图片往返成功：${bytes.length} B`);
+      setFeedback(['图片往返成功：%@ B', bytes.length]);
     } catch (error) {
-      setFeedback(`去盐或还原失败：${errorText(error)}`);
+      setFeedback(['去盐或还原失败：%@', errorText(error)]);
     }
   }
 
@@ -209,7 +220,7 @@ export function SaltedImageDemo({ colors, title, id }: ServiceProps) {
         <Actions>
           {imageCodecs.map(option => (
             <ServiceAction
-              colors={colors} title={option} key={option}
+              colors={colors} title={codecLabel(option)} key={option}
               selected={codec === option} variant={codec === option ? 'primary' : 'secondary'}
               onPress={() => {
                 setCodec(option);
@@ -224,22 +235,22 @@ export function SaltedImageDemo({ colors, title, id }: ServiceProps) {
         </Actions>
       )}
       <Actions>
-        <ServiceAction colors={colors} title="选取相册图片" onPress={() => void choose()} disabled={busy} />
-        <ServiceAction colors={colors} title="编码转译成图片" variant="secondary" onPress={restore} disabled={!archive || busy} />
+        <ServiceAction colors={colors} title={t('选取相册图片')} onPress={() => void choose()} disabled={busy} />
+        <ServiceAction colors={colors} title={t('编码转译成图片')} variant="secondary" onPress={restore} disabled={!archive || busy} />
       </Actions>
       {uri && (
         <View style={styles.imageRow}>
-          <Image accessibilityLabel="原始图片" source={{ uri }} resizeMode="contain" style={styles.thumbnail} />
+          <Image accessibilityLabel={t('原始图片')} source={{ uri }} resizeMode="contain" style={styles.thumbnail} />
           {restored ? (
-            <Image accessibilityLabel="已还原的图片" source={{ uri: restored }} resizeMode="contain" style={styles.thumbnail} />
+            <Image accessibilityLabel={t('已还原的图片')} source={{ uri: restored }} resizeMode="contain" style={styles.thumbnail} />
           ) : null}
         </View>
       )}
-      {feedback ? <Note colors={colors}>{feedback}</Note> : null}
+      {feedback ? <Note colors={colors}>{feedbackText(t, feedback)}</Note> : null}
       <Console
         colors={colors}
-        label={`${codec} 编码数据`}
-        value={archive ? archive.slice(0, 1000) + (archive.length > 1000 ? '\n\n……仅展示前 1000 个字符' : '') : '暂无编码数据'}
+        label={t('%@ 编码数据', codecLabel(codec))}
+        value={archive ? archive.slice(0, 1000) + (archive.length > 1000 ? '\n\n' + t('……仅展示前 1000 个字符') : '') : t('暂无编码数据')}
       />
     </ServiceScreen>
   );

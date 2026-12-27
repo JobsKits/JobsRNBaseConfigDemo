@@ -18,7 +18,11 @@
     "history": "历史",
     "status": "读取",
     "demo": "明文样例",
-    "retry": "重试"
+    "retry": "重试",
+    "unavailable": "请在集成 JobsMobileDB 的原生客户端中打开此示例。",
+    "failed": "数据库操作失败",
+    "verification": "数据库验证失败",
+    "offline": "离线消息"
   },
   "zh-Hant": {
     "account": "帳號",
@@ -39,7 +43,11 @@
     "history": "歷史",
     "status": "讀取",
     "demo": "明文範例",
-    "retry": "重試"
+    "retry": "重試",
+    "unavailable": "請在整合 JobsMobileDB 的原生用戶端中開啟此範例。",
+    "failed": "資料庫操作失敗",
+    "verification": "資料庫驗證失敗",
+    "offline": "離線訊息"
   },
   "en": {
     "account": "Account",
@@ -60,7 +68,11 @@
     "history": "History",
     "status": "Read",
     "demo": "Plaintext demo",
-    "retry": "Retry"
+    "retry": "Retry",
+    "unavailable": "Open this demo in a native app built with JobsMobileDB.",
+    "failed": "Database operation failed",
+    "verification": "Database verification failed",
+    "offline": "Offline"
   },
   "ja": {
     "account": "アカウント",
@@ -81,7 +93,11 @@
     "history": "履歴",
     "status": "読込",
     "demo": "平文デモ",
-    "retry": "再試行"
+    "retry": "再試行",
+    "unavailable": "JobsMobileDB を組み込んだネイティブアプリで開いてください。",
+    "failed": "データベース操作に失敗しました",
+    "verification": "データベース検証に失敗しました",
+    "offline": "オフラインメッセージ"
   },
   "fr": {
     "account": "Compte",
@@ -102,7 +118,11 @@
     "history": "Historique",
     "status": "Lecture",
     "demo": "Démo en clair",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "unavailable": "Ouvrez cette démo dans une application native intégrant JobsMobileDB.",
+    "failed": "Échec de l’opération sur la base",
+    "verification": "Échec de la vérification",
+    "offline": "Message hors ligne"
   },
   "es": {
     "account": "Cuenta",
@@ -123,7 +143,11 @@
     "history": "Historial",
     "status": "Lectura",
     "demo": "Demo sin cifrar",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "unavailable": "Abre esta demo en una aplicación nativa con JobsMobileDB.",
+    "failed": "Error de base de datos",
+    "verification": "Error de verificación",
+    "offline": "Mensaje sin conexión"
   },
   "de": {
     "account": "Konto",
@@ -144,7 +168,11 @@
     "history": "Verlauf",
     "status": "Lesen",
     "demo": "Klartext-Demo",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "unavailable": "Diese Demo in einer nativen App mit JobsMobileDB öffnen.",
+    "failed": "Datenbankvorgang fehlgeschlagen",
+    "verification": "Datenbankprüfung fehlgeschlagen",
+    "offline": "Offline-Nachricht"
   },
   "ru": {
     "account": "Аккаунт",
@@ -165,7 +193,11 @@
     "history": "История",
     "status": "Чтение",
     "demo": "Без шифрования",
-    "retry": "Повторить"
+    "retry": "Повторить",
+    "unavailable": "Откройте пример в нативном приложении с JobsMobileDB.",
+    "failed": "Ошибка операции с базой",
+    "verification": "Проверка базы не пройдена",
+    "offline": "Офлайн-сообщение"
   },
   "ko": {
     "account": "계정",
@@ -186,7 +218,11 @@
     "history": "기록",
     "status": "읽기",
     "demo": "평문 데모",
-    "retry": "다시 시도"
+    "retry": "다시 시도",
+    "unavailable": "JobsMobileDB가 포함된 네이티브 앱에서 여세요.",
+    "failed": "데이터베이스 작업 실패",
+    "verification": "데이터베이스 검증 실패",
+    "offline": "오프라인 메시지"
   },
   "tl": {
     "account": "Account",
@@ -207,7 +243,11 @@
     "history": "Kasaysayan",
     "status": "Basahin",
     "demo": "Hindi naka-encrypt",
-    "retry": "Ulitin"
+    "retry": "Ulitin",
+    "unavailable": "Buksan sa katutubong app na may JobsMobileDB.",
+    "failed": "Nabigo ang operasyon sa database",
+    "verification": "Nabigo ang pagsusuri sa database",
+    "offline": "Mensaheng offline"
   },
   "bo": {
     "account": "རྩིས་ཐོ།",
@@ -228,6 +268,10 @@
     "history": "ལོ་རྒྱུས།",
     "status": "ཀློག",
     "demo": "གསང་མེད་དཔེ་མཚོན།",
-    "retry": "བསྐྱར་ཚོད།"
+    "retry": "བསྐྱར་ཚོད།",
+    "unavailable": "JobsMobileDB བསྒར་བའི་མ་ལག་མཉེན་ཆས་ནང་ཁ་ཕྱེ་རོགས།",
+    "failed": "གཞི་གྲངས་མཛོད་ཀྱི་ལས་མ་འགྲུབ།",
+    "verification": "གཞི་གྲངས་མཛོད་ཞིབ་བཤེར་མ་འགྲུབ།",
+    "offline": "དྲ་མེད་འཕྲིན་ཡིག"
   }
 }

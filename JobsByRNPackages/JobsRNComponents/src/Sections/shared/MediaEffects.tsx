@@ -1,8 +1,10 @@
+import { componentText } from '../../componentText';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Action, Card, DemoPage, Label, type ColorsProps } from '../../Controls';
+import { Action, Card, DemoPage, Label, type ColorsProps } from '@jobs-rn/controls';
 
-function ClockFace({ colors, running, reset, reverse }: ColorsProps & { running: boolean; reset: number; reverse?: boolean }) {
+function ClockFace({ colors, locale, running, reset, reverse }: ColorsProps & { running: boolean; reset: number; reverse?: boolean }) {
+  const tr = componentText(locale);
   const angle = useRef(new Animated.Value(0)).current;
   const position = useRef(0);
   useEffect(() => {
@@ -46,23 +48,24 @@ function ClockFace({ colors, running, reset, reverse }: ColorsProps & { running:
         </Animated.View>
         <View style={[styles.hub, { backgroundColor: colors.accent }]} />
       </View>
-      <Label colors={colors} muted center>{reverse ? '逆时针 · 3 秒/周' : '默认顺时针 · 6 秒/周'}</Label>
+      <Label colors={colors} muted center>{reverse ? tr('逆时针 · 3 秒/周') : tr('默认顺时针 · 6 秒/周')}</Label>
     </View>
   );
 }
 
-export function ImageRotationDemo({ colors }: ColorsProps) {
+export function ImageRotationDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [running, setRunning] = useState(false);
   const [reset, setReset] = useState(0);
   return (
     <DemoPage colors={colors}>
       <View style={styles.clockRow}>
-        <ClockFace colors={colors} running={running} reset={reset} />
-        <ClockFace colors={colors} running={running} reset={reset} reverse />
+        <ClockFace locale={locale} colors={colors} running={running} reset={reset} />
+        <ClockFace locale={locale} colors={colors} running={running} reset={reset} reverse />
       </View>
-      <Action colors={colors} title="开始" disabled={running} onPress={() => setRunning(true)} />
-      <Action colors={colors} title="暂停" secondary disabled={!running} onPress={() => setRunning(false)} />
-      <Action colors={colors} title="重置" secondary onPress={() => { setRunning(false); setReset((old) => old + 1); }} />
+      <Action colors={colors} title={tr('开始')} disabled={running} onPress={() => setRunning(true)} />
+      <Action colors={colors} title={tr('暂停')} secondary disabled={!running} onPress={() => setRunning(false)} />
+      <Action colors={colors} title={tr('重置')} secondary onPress={() => { setRunning(false); setReset((old) => old + 1); }} />
     </DemoPage>
   );
 }
@@ -70,9 +73,10 @@ export function ImageRotationDemo({ colors }: ColorsProps) {
 const imageURL = 'https://picsum.photos/id/1039/800/540';
 const failureURL = 'https://picsum.photos/id/99999/800/540';
 
-function Preview({ uri, colors, onOpen, onHold, label }: ColorsProps & {
+function Preview({ uri, colors, locale, onOpen, onHold, label }: ColorsProps & {
   uri: string; onOpen: () => void; onHold: () => void; label: string;
 }) {
+  const tr = componentText(locale);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   return (
     <Card colors={colors}>
@@ -83,14 +87,15 @@ function Preview({ uri, colors, onOpen, onHold, label }: ColorsProps & {
           <Image style={StyleSheet.absoluteFill} source={{ uri }} resizeMode="cover"
             onLoad={() => setState('ready')} onError={() => setState('failed')} />
         )}
-        {state === 'failed' && <Label colors={colors} muted>图片加载失败</Label>}
+        {state === 'failed' && <Label colors={colors} muted>{tr('图片加载失败')}</Label>}
         {state === 'loading' && <ActivityIndicator color={colors.accent} />}
       </Pressable>
     </Card>
   );
 }
 
-export function ImageLoadingDemo({ colors }: ColorsProps) {
+export function ImageLoadingDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [bad, setBad] = useState(false);
   const [reload, setReload] = useState(0);
   const [open, setOpen] = useState(false);
@@ -98,21 +103,21 @@ export function ImageLoadingDemo({ colors }: ColorsProps) {
   const url = bad ? failureURL : imageURL;
   const checkCache = () => {
     Image.queryCache([url]).then((found) => {
-      setCache(found[url] ? '缓存：' + found[url] : '缓存未命中');
-    }).catch(() => setCache('无法获取缓存状态'));
+      setCache(found[url] ? tr('缓存：') + found[url] : tr('缓存未命中'));
+    }).catch(() => setCache(tr('无法获取缓存状态')));
   };
   return (
     <DemoPage colors={colors}>
       <View style={styles.actions}>
-        <Action colors={colors} title={bad ? '切可用 URL' : '切不可达 URL'} onPress={() => { setBad(!bad); setCache(''); }} />
-        <Action colors={colors} title="重载" secondary onPress={() => setReload((count) => count + 1)} />
+        <Action colors={colors} title={bad ? tr('切可用 URL') : tr('切不可达 URL')} onPress={() => { setBad(!bad); setCache(''); }} />
+        <Action colors={colors} title={tr('重载')} secondary onPress={() => setReload((count) => count + 1)} />
       </View>
       {!!cache && <Label colors={colors} muted>{cache}</Label>}
-      <Preview key={url + reload + '-image'} uri={url} label="远程图片 · 点击预览，长按查询缓存" colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
-      <Preview key={url + reload + '-button'} uri={url} label="按钮背景图 · 点击预览" colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
+      <Preview locale={locale} key={url + reload + '-image'} uri={url} label={tr('远程图片 · 点击预览，长按查询缓存')} colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
+      <Preview locale={locale} key={url + reload + '-button'} uri={url} label={tr('按钮背景图 · 点击预览')} colors={colors} onOpen={() => setOpen(true)} onHold={checkCache} />
       <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
         visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable accessibilityRole="button" accessibilityLabel="关闭图片预览" onPress={() => setOpen(false)} style={styles.backdrop}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr('关闭图片预览')} onPress={() => setOpen(false)} style={styles.backdrop}>
           <Image style={styles.fullImage} source={{ uri: url }} resizeMode="contain" />
         </Pressable>
       </Modal>

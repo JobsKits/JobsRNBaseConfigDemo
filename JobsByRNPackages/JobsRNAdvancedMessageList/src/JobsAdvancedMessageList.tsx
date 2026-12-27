@@ -6,8 +6,6 @@ import { SwipeRow } from './SwipeRow';
 
 type Overlay = { kind: 'context'; id: string } | { kind: 'delete'; ids: readonly string[] };
 
-const destructiveBackground = '#B82432';
-
 export function JobsAdvancedMessageList({ config, onClose }: {
   config: JobsAdvancedMessageListConfig;
   onClose?: () => void;
@@ -200,8 +198,8 @@ export function JobsAdvancedMessageList({ config, onClose }: {
         {editing && (
           <View style={[styles.bottom, { borderColor: colors.border, backgroundColor: colors.surface }]}>
             <Pressable accessibilityRole="button" disabled={!selected.size} testID="jobs.advancedMessages.deleteSelected"
-              onPress={() => openDelete([...selected])} style={[styles.delete, styles.bottomButton, { opacity: selected.size ? 1 : 0.45 }]}>
-              <Text style={styles.deleteLabel}>{strings.delete}</Text>
+              onPress={() => openDelete([...selected])} style={[styles.bottomButton, { backgroundColor: selected.size ? colors.danger : colors.border }]}>
+              <Text style={[styles.deleteLabel, { color: selected.size ? colors.accentText : colors.text }]}>{strings.delete}</Text>
             </Pressable>
             <Pressable accessibilityRole="button" style={styles.bottomButton}
               onPress={() => setSelected(allSelected ? new Set() : new Set(items.map(item => item.id)))}>
@@ -219,9 +217,9 @@ export function JobsAdvancedMessageList({ config, onClose }: {
               <>
                 <Text style={[styles.prompt, { color: colors.text }]}>{strings.deletePrompt(overlay.ids.length)}</Text>
                 <View style={styles.confirmActions}>
-                  <Pressable accessibilityRole="button" style={[styles.confirmButton, styles.delete]}
+                  <Pressable accessibilityRole="button" style={[styles.confirmButton, { backgroundColor: colors.danger }]}
                     testID="jobs.advancedMessages.confirmDelete" onPress={() => confirmDelete(overlay.ids)}>
-                    <Text style={styles.deleteLabel}>{strings.delete}</Text>
+                    <Text style={[styles.deleteLabel, { color: colors.accentText }]}>{strings.delete}</Text>
                   </Pressable>
                   <Pressable accessibilityRole="button" style={[styles.confirmButton, { backgroundColor: colors.raised }]}
                     testID="jobs.advancedMessages.cancelDelete" onPress={() => setOverlay(undefined)}>
@@ -287,6 +285,5 @@ const styles = StyleSheet.create({
   confirmActions: { flexDirection: 'row', gap: 8 },
   confirmButton: { flex: 1, minHeight: 48, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   contextAction: { minHeight: 48, flexDirection: 'row', gap: 10, alignItems: 'center', paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth },
-  delete: { backgroundColor: destructiveBackground },
-  deleteLabel: { color: '#FFF', fontWeight: '600' },
+  deleteLabel: { fontWeight: '600' },
 });

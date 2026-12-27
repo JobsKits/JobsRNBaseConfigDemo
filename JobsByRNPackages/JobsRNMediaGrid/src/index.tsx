@@ -25,7 +25,7 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
   editing?: boolean;
   onChange?: (items: MediaGridItem[]) => void;
 }) {
-  const { colors, t } = useEnvironment();
+  const { colors, t, notify } = useEnvironment();
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [source, setSource] = useState(false);
@@ -38,6 +38,7 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
   const boxes = useRef<LayoutRectangle[]>([]);
   const hold = useRef<Hold | null>(null);
   const alive = useRef(true);
+  const selection = useRef<symbol | null>(null);
   const shake = useRef(new Animated.Value(0)).current;
   const visible = items.slice(0, maximumItems);
   const edge = (width - 12) / 3;
@@ -55,6 +56,7 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
     const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
     return () => {
       alive.current = false;
+      selection.current = null;
       if (hold.current) clearTimeout(hold.current.timer);
       subscription.remove();
     };
@@ -73,6 +75,7 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
 
   useEffect(() => {
     if (!editing) {
+      selection.current = null;
       release();
       setSource(false);
     }
@@ -132,25 +135,42 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
   }
 
   async function pick(camera: boolean) {
+    if (!alive.current || !editing || selection.current) return;
     setSource(false);
+    const slots = maximumItems - visible.length;
+    if (slots <= 0) return;
+    // 离页或退出编辑后，旧的权限和选择结果不能影响下一次操作。
+    const request = Symbol();
+    selection.current = request;
     try {
-      const slots = maximumItems - visible.length;
-      if (slots <= 0) return;
+      if (camera) {
+        const { granted } = await Picker.requestCameraPermissionsAsync();
+        if (selection.current !== request) return;
+        if (!granted) {
+          notify(t('请在系统设置中允许相机访问。'));
+          return;
+        }
+      }
       const options: Picker.ImagePickerOptions = {
         mediaTypes: ['images', 'videos'],
         allowsMultipleSelection: !camera,
         selectionLimit: slots,
         quality: 1,
       };
-      if (camera && !(await Picker.requestCameraPermissionsAsync()).granted) return;
       const result = camera ? await Picker.launchCameraAsync(options) : await Picker.launchImageLibraryAsync(options);
-      if (result.canceled || !alive.current) return;
+      if (selection.current !== request || result.canceled) return;
+      if (!result.assets.length) {
+        notify(t('无法选择媒体'));
+        return;
+      }
       onChange?.([...visible, ...result.assets.slice(0, slots).map<MediaGridItem>(asset => ({
         id: 'local-' + (++nextID),
         ...(asset.type === 'video' ? { video: asset.uri } : { uri: asset.uri }),
       }))]);
-    } catch (error) {
-      console.warn(t('无法选择媒体'), error);
+    } catch {
+      if (selection.current === request) notify(t(camera ? '相机不可用' : '无法选择媒体'));
+    } finally {
+      if (selection.current === request) selection.current = null;
     }
   }
 
@@ -198,10 +218,13 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
       )}
       {drag && (
         <>
-          <View pointerEvents="none" style={[styles.bin, { top: binTop - origin.current.y, left: -origin.current.x }]}>
-            <Text style={styles.binLabel}>🗑︎ {t('拖动到此处进行删除')}</Text>
+          <View pointerEvents="none" style={[styles.bin, {
+            backgroundColor: colors.danger, top: binTop - origin.current.y, left: -origin.current.x,
+          }]}>
+            <Text style={[styles.binLabel, { color: colors.accentText }]}>🗑︎ {t('拖动到此处进行删除')}</Text>
           </View>
           {ghost && <View pointerEvents="none" style={[styles.ghost, {
+            backgroundColor: colors.surface,
             left: drag.x - origin.current.x - 31, top: drag.y - origin.current.y - 31,
           }]}><MediaImage item={ghost} /></View>}
         </>
@@ -212,7 +235,7 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
       {source && (
         <Modal supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
           transparent animationType="slide" onRequestClose={() => setSource(false)}>
-          <View style={styles.backdrop}>
+          <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
             <Pressable accessibilityLabel={t('取消')} style={StyleSheet.absoluteFill} onPress={() => setSource(false)} />
             <View style={[styles.sheet, { backgroundColor: colors.raised, paddingBottom: 12 + insets.bottom }]}>
               <Pressable style={styles.sheetAction} onPress={() => void pick(true)}><Text style={{ color: colors.text }}>{t('相机')}</Text></Pressable>
@@ -230,10 +253,10 @@ const styles = StyleSheet.create({
   grid: { width: '100%', maxWidth: 480, gap: 6, flexDirection: 'row', flexWrap: 'wrap', overflow: 'visible' },
   tile: { alignItems: 'center', justifyContent: 'center', borderRadius: 8, overflow: 'hidden' },
   badge: { position: 'absolute', right: 5, bottom: 5, padding: 5, borderRadius: 14, backgroundColor: '#142334ba' },
-  bin: { position: 'absolute', width: '130%', height: 60, backgroundColor: '#a71925', zIndex: 40, alignItems: 'center', justifyContent: 'center' },
-  binLabel: { color: '#FFFFFF', fontWeight: '600' },
-  ghost: { position: 'absolute', width: 62, height: 62, borderRadius: 8, backgroundColor: '#20314d', zIndex: 41, overflow: 'hidden' },
-  backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#0007' },
+  bin: { position: 'absolute', width: '130%', height: 60, zIndex: 40, alignItems: 'center', justifyContent: 'center' },
+  binLabel: { fontWeight: '600' },
+  ghost: { position: 'absolute', width: 62, height: 62, borderRadius: 8, zIndex: 41, overflow: 'hidden' },
+  backdrop: { flex: 1, justifyContent: 'flex-end' },
   sheet: { padding: 10, borderTopLeftRadius: 14, borderTopRightRadius: 14 },
   sheetAction: { minHeight: 45, alignItems: 'center', justifyContent: 'center' },
 });

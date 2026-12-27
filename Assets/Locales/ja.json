@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "同じネットワーク上の WebSocket デモサーバーに接続します。",
+    "NSPhotoLibraryUsageDescription": "デモで使用する写真や動画を選択します。",
+    "NSCameraUsageDescription": "デモで写真や動画を撮影します。",
+    "NSMicrophoneUsageDescription": "デモ用に音声や音声付き動画を録音・録画します。",
+    "NSMotionUsageDescription": "デモで端末の向きと動きを表示します。"
+  }
+}

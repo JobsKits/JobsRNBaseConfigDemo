@@ -17,12 +17,19 @@ export function supportsSocialDemo({ id }: { id: string }) {
   ].includes(id);
 }
 
-export function SocialDemo({ id, onOpenOrdinaryMessages }: { id: string; onOpenOrdinaryMessages?: () => void }) {
+type SocialDemoProps = {
+  id: string;
+  onOpenOrdinaryMessages?: () => void;
+  video?: number;
+  animation?: number;
+};
+
+export function SocialDemo({ id, onOpenOrdinaryMessages, video, animation }: SocialDemoProps) {
   switch (id) {
     case 'JobsMediaGridDemoVC':
-      return <MediaGridDemo />;
+      return <MediaGridDemo video={video} animation={animation} />;
     case 'JobsMediaGridMomentsDemoVC':
-      return <Moments texture={false} />;
+      return <Moments video={video} texture={false} />;
     case 'JobsAvatarHistoryDemoVC':
       return <AvatarHistory />;
     case 'MessageListDemoVC':
@@ -30,9 +37,9 @@ export function SocialDemo({ id, onOpenOrdinaryMessages }: { id: string; onOpenO
     case 'JobsSwiftCommentDemoVC':
       return <Comments />;
     case 'GKPhotoBrowserByUIKitDemoVC':
-      return <Moments texture={false} />;
+      return <Moments video={video} texture={false} />;
     case 'GKPhotoBrowserByTextureSwiftSupportDemoVC':
-      return <Moments texture />;
+      return <Moments video={video} texture />;
     default:
       return null;
   }

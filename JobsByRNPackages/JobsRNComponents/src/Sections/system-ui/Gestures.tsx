@@ -1,3 +1,4 @@
+import { componentText } from '../../componentText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CryptoDigestAlgorithm, digestStringAsync, randomUUID } from 'expo-crypto';
 import { useEffect, useRef, useState } from 'react';
@@ -9,7 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Action, DemoPage, Label, Segmented, styles, type ColorsProps } from '../../Controls';
+import { Action, DemoPage, Label, Segmented, styles, type ColorsProps } from '@jobs-rn/controls';
 
 type Point = { x: number; y: number };
 const patternKey = 'jobs.rn.gesture-unlock';
@@ -36,7 +37,8 @@ function segment(a: Point, b: Point, thickness: number) {
   };
 }
 
-export function GestureUnlockDemo({ colors }: ColorsProps) {
+export function GestureUnlockDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const { width, height } = useWindowDimensions();
   const size = Math.max(170, Math.min(340, width - 50, height - 180));
   const modeRef = useRef<GestureMode>('验证');
@@ -184,17 +186,17 @@ export function GestureUnlockDemo({ colors }: ColorsProps) {
     }
   }
 
-  const defaultHint = !loaded ? '正在读取本地手势…' : mode === '设置/重置'
-    ? '绘制新手势（至少 4 个点）'
-    : saved ? '请输入手势解锁' : '还没设置手势，先去“设置/重置”';
+  const defaultHint = !loaded ? tr('正在读取本地手势…') : mode === '设置/重置'
+    ? tr('绘制新手势（至少 4 个点）')
+    : saved ? tr('请输入手势解锁') : tr('还没设置手势，先去“设置/重置”');
 
   return (
     <View style={[styles.page, styles.body, { backgroundColor: colors.background }]}>
-      <Segmented colors={colors} options={gestureModes} value={mode} onChange={next => { if (!working) changeMode(next); }} />
-      <Label colors={colors} center live>{hint || defaultHint}</Label>
+      <Segmented colors={colors} t={tr} options={gestureModes} value={mode} onChange={next => { if (!working) changeMode(next); }} />
+      <Label colors={colors} center live>{hint ? tr(hint) : defaultHint}</Label>
       {visible && (
         <View
-          accessibilityLabel="九宫格手势画板"
+          accessibilityLabel={tr('九宫格手势画板')}
           testID="jobs.gesture.pattern.canvas"
           style={{ width: size, height: size, alignSelf: 'center' }}
           onStartShouldSetResponder={() => !working}
@@ -225,7 +227,7 @@ export function GestureUnlockDemo({ colors }: ColorsProps) {
       )}
       <Action
         colors={colors}
-        title="清除/重来"
+        title={tr('清除/重来')}
         disabled={working}
         onPress={() => { pending.current = null; setHint(''); clearPath(); }}
       />
@@ -233,7 +235,8 @@ export function GestureUnlockDemo({ colors }: ColorsProps) {
   );
 }
 
-export function DashboardDemo({ colors }: ColorsProps) {
+export function DashboardDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [progress, setProgress] = useState(44);
   const graphicSize = 260;
   const center = { x: graphicSize / 2, y: graphicSize / 2 };
@@ -283,7 +286,7 @@ export function DashboardDemo({ colors }: ColorsProps) {
       <View
         testID="jobs.dashboard.slider"
         accessibilityRole="adjustable"
-        accessibilityLabel="仪表盘进度"
+        accessibilityLabel={tr('仪表盘进度')}
         accessibilityValue={{ min: 0, max: 100, now: progress }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={event => setProgress(current => clamp(current + (event.nativeEvent.actionName === 'increment' ? 1 : -1)))}
@@ -302,17 +305,19 @@ export function DashboardDemo({ colors }: ColorsProps) {
   );
 }
 
-export function SlideUnlockDemo({ colors }: ColorsProps) {
+export function SlideUnlockDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [unlocked, setUnlocked] = useState(false);
   const [width, setWidth] = useState(0);
   const slide = useRef(new Animated.Value(0)).current;
-  const shimmer = useRef(new Animated.Value(0.5)).current;
+  // 最暗一帧仍要能读清浅色轨道上的提示。
+  const shimmer = useRef(new Animated.Value(0.72)).current;
   const dragStart = useRef(0);
 
   useEffect(() => {
     const breathe = Animated.loop(Animated.sequence([
       Animated.timing(shimmer, { toValue: 1, duration: 800, useNativeDriver: true }),
-      Animated.timing(shimmer, { toValue: 0.5, duration: 800, useNativeDriver: true }),
+      Animated.timing(shimmer, { toValue: 0.72, duration: 800, useNativeDriver: true }),
     ]));
     breathe.start();
     return () => { breathe.stop(); slide.stopAnimation(); };
@@ -339,7 +344,7 @@ export function SlideUnlockDemo({ colors }: ColorsProps) {
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel="滑动来解锁"
+        accessibilityLabel={tr('滑动来解锁')}
         accessibilityActions={[{ name: 'activate' }]}
         onAccessibilityAction={() => { slide.setValue(distance); setUnlocked(true); }}
         onLayout={event => setWidth(event.nativeEvent.layout.width)}
@@ -350,12 +355,12 @@ export function SlideUnlockDemo({ colors }: ColorsProps) {
         onResponderTerminate={reset}
         style={{ height: 56, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, borderRadius: 28, justifyContent: 'center', overflow: 'hidden' }}
       >
-        <Animated.Text style={{ color: colors.text, textAlign: 'center', opacity: shimmer }}>{unlocked ? '已解锁' : '滑动来解锁'}</Animated.Text>
+        <Animated.Text style={{ color: colors.text, textAlign: 'center', opacity: shimmer }}>{unlocked ? tr('已解锁') : tr('滑动来解锁')}</Animated.Text>
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 4, left: 4, height: 46, width: 46, borderRadius: 23, backgroundColor: colors.accent, justifyContent: 'center', alignItems: 'center', transform: [{ translateX: slide }] }}>
           <Text style={{ color: colors.accentText, fontSize: 25 }}>›</Text>
         </Animated.View>
       </View>
-      {unlocked && <Action colors={colors} title="重新锁定" secondary onPress={reset} />}
+      {unlocked && <Action colors={colors} title={tr('重新锁定')} secondary onPress={reset} />}
     </DemoPage>
   );
 }

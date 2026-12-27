@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "Connexion au serveur WebSocket de démonstration sur le réseau local.",
+    "NSPhotoLibraryUsageDescription": "Choisissez des photos et vidéos pour la démonstration.",
+    "NSCameraUsageDescription": "Prenez des photos et filmez pendant la démonstration.",
+    "NSMicrophoneUsageDescription": "Enregistrez du son et des vidéos sonores pour la démonstration.",
+    "NSMotionUsageDescription": "Affichez l’orientation et les mouvements de l’appareil."
+  }
+}

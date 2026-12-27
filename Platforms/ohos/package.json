@@ -12,7 +12,7 @@
   "scripts": {
     "start": "react-native start",
     "bundle:harmony": "react-native bundle-harmony --dev false",
-    "postinstall": "node Scripts/PrepareHvigor.mjs/PrepareHvigor.mjs"
+    "postinstall": "node Scripts/PrepareHvigor.mjs/PrepareHvigor.mjs && node ../../Scripts/Tools/Dependencies/graph.mjs --postinstall"
   },
   "dependencies": {
     "@react-native-oh/react-native-harmony": "0.86.1",

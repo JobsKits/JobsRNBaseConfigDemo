@@ -14,12 +14,16 @@ export function useLabText() {
   }, [locale, t]);
 }
 
-export function useLabLog(initial: string) {
+export type LabMessage = (t: ReturnType<typeof useLabText>) => string;
+
+// 保留事件参数，渲染时再翻译。异步回调即使跨过语言切换也沿用当前语言。
+export function useLabLog(initial: LabMessage) {
+  const t = useLabText();
   const [entries, setEntries] = useState(() => [initial]);
-  const record = useCallback((entry: string) => {
+  const record = useCallback((entry: LabMessage) => {
     setEntries(current => [entry, ...current].slice(0, 24));
   }, []);
-  return { entries, record };
+  return { entries: entries.map(entry => entry(t)), record };
 }
 
 export function Lab({ summary, actions, stage, entries, feedback }: {

@@ -1,9 +1,11 @@
+import { componentText } from '../../componentText';
+import { formatLocale } from '@jobs-rn/shell';
 import { getDocumentAsync } from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { read, utils } from 'xlsx';
-import { Action, Card, DemoPage, Label, Segmented, styles, type ColorsProps } from '../../Controls';
+import { Action, Card, DemoPage, Label, Segmented, styles, type ColorsProps } from '@jobs-rn/controls';
 
 type TextBehavior = 'scale' | 'singleLine' | 'twoLines' | 'scroll';
 type TableCell = { text: string; behavior?: TextBehavior };
@@ -55,7 +57,8 @@ const textBehaviors: Sheet = {
 
 const rowHeight = 44;
 
-export function FrozenTable({ colors, sheet }: ColorsProps & { sheet: Sheet }) {
+export function FrozenTable({ colors, locale, sheet }: ColorsProps & { sheet: Sheet }) {
+  const tr = componentText(locale);
   const headerScroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const headerTitles = sheet.columns.map(column => column.title);
   const startRows = [headerTitles, ...sheet.rows.slice(0, sheet.fixedRows)];
@@ -68,7 +71,8 @@ export function FrozenTable({ colors, sheet }: ColorsProps & { sheet: Sheet }) {
       <View key={row} style={{ flexDirection: 'row' }}>
         {columns.map((column, index) => {
           const value = values[columnOffset + index] ?? '';
-          const { text, behavior } = typeof value === 'string' ? { text: value, behavior: 'singleLine' } : value;
+          const { text: source, behavior } = typeof value === 'string' ? { text: value, behavior: 'singleLine' } : value;
+          const text = tr(source);
           const header = hasHeader && row === 0;
           const font = { color: colors.text, fontSize: 14, fontWeight: header ? '700' as const : '400' as const };
           return (
@@ -103,7 +107,7 @@ export function FrozenTable({ colors, sheet }: ColorsProps & { sheet: Sheet }) {
 
   return (
     <View style={{ gap: 8 }}>
-      <Label colors={colors} heading>{sheet.title}</Label>
+      <Label colors={colors} heading>{tr(sheet.title)}</Label>
       <View style={[tableStyle.table, { borderColor: colors.border, backgroundColor: colors.background }]}>
         <View style={tableStyle.band}>
           <View>{renderRows(startRows, 0, fixed, true, true)}</View>
@@ -129,17 +133,18 @@ export function FrozenTable({ colors, sheet }: ColorsProps & { sheet: Sheet }) {
   );
 }
 
-export function ExcelDemo({ colors }: ColorsProps) {
+export function ExcelDemo({ colors, locale }: ColorsProps) {
   return (
     <DemoPage colors={colors}>
-      <FrozenTable colors={colors} sheet={monthlySales} />
-      <FrozenTable colors={colors} sheet={serviceHealth} />
-      <FrozenTable colors={colors} sheet={textBehaviors} />
+      <FrozenTable locale={locale} colors={colors} sheet={monthlySales} />
+      <FrozenTable locale={locale} colors={colors} sheet={serviceHealth} />
+      <FrozenTable locale={locale} colors={colors} sheet={textBehaviors} />
     </DemoPage>
   );
 }
 
 type WorkbookSheet = { name: string; rows: string[][]; truncated: boolean };
+class WorkbookNotice extends Error {}
 const maxWorkbookBytes = 10 * 1024 * 1024;
 const maxSheetRows = 150;
 const maxSheetColumns = 24;
@@ -165,21 +170,23 @@ function parseWorkbook(bytes: Uint8Array): WorkbookSheet[] {
   });
 }
 
-function sampleSheet(): WorkbookSheet {
+function sampleSheet(locale?: string): WorkbookSheet {
   const now = Date.now();
+  const displayLocale = formatLocale(locale ?? 'zh-Hans');
   return {
     name: '本地示例',
     truncated: false,
     rows: [
       ['编号', '姓名', '得分', '更新时间', '标签'],
-      ['1', 'Jobs', '100', new Date(now).toLocaleString(), '🟩📊'],
-      ['2', 'Alice', '97.5', new Date(now - 3600_000).toLocaleString(), '📈'],
-      ['3', 'Bob', 'true', new Date(now - 86_400_000).toLocaleString(), '🧮'],
+      ['1', 'Jobs', '100', new Date(now).toLocaleString(displayLocale), '🟩📊'],
+      ['2', 'Alice', '97.5', new Date(now - 3600_000).toLocaleString(displayLocale), '📈'],
+      ['3', 'Bob', 'true', new Date(now - 86_400_000).toLocaleString(displayLocale), '🧮'],
     ],
   };
 }
 
-export function WorkbookDemo({ colors }: ColorsProps) {
+export function WorkbookDemo({ colors, locale }: ColorsProps) {
+  const tr = componentText(locale);
   const [imported, setImported] = useState<WorkbookSheet[]>([]);
   const [local, setLocal] = useState<WorkbookSheet | null>(null);
   const [selection, setSelection] = useState('');
@@ -192,7 +199,7 @@ export function WorkbookDemo({ colors }: ColorsProps) {
   const sheet = sheets.get(selection);
 
   function loadSample() {
-    const next = sampleSheet();
+    const next = sampleSheet(locale);
     setLocal(next);
     setSelection(next.name + ' · 本机');
     setError('');
@@ -207,17 +214,17 @@ export function WorkbookDemo({ colors }: ColorsProps) {
       const result = await getDocumentAsync({ type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', copyToCacheDirectory: true });
       if (result.canceled) return;
       const asset = result.assets[0];
-      if (!asset?.name.toLowerCase().endsWith('.xlsx')) throw new Error('请选择 .xlsx 文件。');
+      if (!asset?.name.toLowerCase().endsWith('.xlsx')) throw new WorkbookNotice(tr('请选择 .xlsx 文件。'));
       const file = new File(asset.uri);
-      if ((asset.size ?? file.size) > maxWorkbookBytes) throw new Error('请选择小于 10 MB 的工作簿。');
+      if ((asset.size ?? file.size) > maxWorkbookBytes) throw new WorkbookNotice(tr('请选择小于 10 MB 的工作簿。'));
       const content = await file.bytes();
       const next = parseWorkbook(content);
       const first = next[0];
-      if (!first) throw new Error('文件中没有工作表。');
+      if (!first) throw new WorkbookNotice(tr('文件中没有工作表。'));
       setImported(next);
       setSelection(first.name);
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : '无法读取 XLSX 文件');
+      setError(problem instanceof WorkbookNotice ? problem.message : tr('无法读取 XLSX 文件'));
     } finally {
       busy.current = false;
       setLoading(false);
@@ -227,33 +234,34 @@ export function WorkbookDemo({ colors }: ColorsProps) {
   return (
     <DemoPage colors={colors}>
       <View style={styles.row}>
-        <Action colors={colors} title="打开 .xlsx" onPress={() => { void open(); }} disabled={loading} />
-        <Action colors={colors} title="加载本地" secondary onPress={loadSample} disabled={loading} />
+        <Action colors={colors} title={tr('打开 .xlsx')} onPress={() => { void open(); }} disabled={loading} />
+        <Action colors={colors} title={tr('加载本地')} secondary onPress={loadSample} disabled={loading} />
       </View>
       {loading && <ActivityIndicator color={colors.accent} />}
       {!!error && <Label colors={colors} muted live>{error}</Label>}
-      {options.length > 1 && <Segmented colors={colors} options={options} value={selection} onChange={setSelection} />}
+      {options.length > 1 && <Segmented colors={colors} t={name => sheets.get(name) === local ? tr('本地示例') + ' ' + tr('· 本机') : name} options={options} value={selection} onChange={setSelection} />}
       {sheet?.rows.length ? (
-        <WorkbookRows colors={colors} sheet={sheet} />
+        <WorkbookRows locale={locale} isSample={sheet === local} colors={colors} sheet={sheet} />
       ) : (
         <Card colors={colors}>
-          <Label colors={colors} heading center>暂无数据</Label>
-          <Action colors={colors} title="点我填充示例数据" secondary onPress={loadSample} disabled={loading} />
+          <Label colors={colors} heading center>{tr('暂无数据')}</Label>
+          <Action colors={colors} title={tr('点我填充示例数据')} secondary onPress={loadSample} disabled={loading} />
         </Card>
       )}
     </DemoPage>
   );
 }
 
-function WorkbookRows({ colors, sheet }: ColorsProps & { sheet: WorkbookSheet }) {
+function WorkbookRows({ colors, locale, sheet, isSample }: ColorsProps & { sheet: WorkbookSheet; isSample: boolean }) {
+  const tr = componentText(locale);
   const first = sheet.rows[0] ?? [];
   const span = sheet.rows.reduce((width, row) => Math.max(width, row.length), first.length);
   const columns = Array.from({ length: span }, (_, index) => ({ title: first[index] || utils.encode_col(index), width: 112 }));
   const table: Sheet = { title: sheet.name, columns, rows: sheet.rows.slice(1), fixedColumns: 0, fixedRows: 0 };
   return (
     <>
-      {sheet.truncated && <Label colors={colors} muted>预览前 {maxSheetRows} 行、{maxSheetColumns} 列。</Label>}
-      <FrozenTable colors={colors} sheet={table} />
+      {sheet.truncated && <Label colors={colors} muted>{tr('预览前')} {maxSheetRows} {tr('行、')} {maxSheetColumns} {tr('列。')}</Label>}
+      <FrozenTable locale={isSample ? locale : undefined} colors={colors} sheet={table} />
     </>
   );
 }

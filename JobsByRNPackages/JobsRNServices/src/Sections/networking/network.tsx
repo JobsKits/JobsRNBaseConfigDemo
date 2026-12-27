@@ -1,3 +1,6 @@
+import { formatLocale, useEnvironment } from '@jobs-rn/shell';
+import { useServiceText, type ServiceText } from '../../localization';
+import { isWebSocketURL, withRequestTimeout } from '@jobs-rn/networking';
 import { useEffect, useRef, useState } from 'react';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
@@ -7,10 +10,13 @@ const lanEndpoint = 'ws://192.168.1.15:8765';
 type SocketState = '空闲' | '连接中…' | '已连接' | '断开中…' | '已断开' | '连接失败';
 
 export function WebSocketDemo({ colors }: ServiceProps) {
+  const { locale } = useEnvironment();
+  const t = useServiceText();
   const reference = useRef<WebSocket | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [address, setAddress] = useState(lanEndpoint);
-  const [draft, setDraft] = useState('Hello WebSocket');
+  const [customDraft, setDraft] = useState<string>();
+  const draft = customDraft ?? t('你好，WebSocket');
   const [state, setState] = useState<SocketState>('空闲');
   const [lines, setLines] = useState<string[]>([]);
   const active = state === '连接中…' || state === '已连接';
@@ -18,24 +24,24 @@ export function WebSocketDemo({ colors }: ServiceProps) {
   const message = draft.trim();
 
   function append(line: string) {
-    const time = new Date().toLocaleTimeString();
+    const time = new Date().toLocaleTimeString(formatLocale(locale));
     setLines(current => [...current.slice(-99), `[${time}] ${line}`]);
   }
 
   function change(stateValue: SocketState) {
     setState(stateValue);
-    append(`状态：${stateValue}`);
+    append(t('状态：%@', t(stateValue)));
   }
 
   function connect() {
     if (reference.current) return;
     const endpoint = address.trim();
-    if (!/^wss?:\/\/[^/?#\s@]+(?:[/?][^#\s]*)?$/i.test(endpoint)) {
+    if (!isWebSocketURL(endpoint)) {
       change('连接失败');
-      append('请输入有效的 ws:// 或 wss:// 地址。');
+      append(t('请输入有效的 ws:// 或 wss:// 地址。'));
       return;
     }
-    append(`开始连接：${endpoint}`);
+    append(t('开始连接：%@', endpoint));
     change('连接中…');
 
     try {
@@ -46,7 +52,7 @@ export function WebSocketDemo({ colors }: ServiceProps) {
         reference.current = null;
         client.close();
         change('连接失败');
-        append('连接超时，请确认局域网服务已启动。');
+        append(t('连接超时，请确认局域网服务已启动。'));
       }, 10_000);
       client.onopen = () => {
         if (reference.current !== client) return;
@@ -60,7 +66,7 @@ export function WebSocketDemo({ colors }: ServiceProps) {
         } else {
           const bytes = (event.data as { byteLength?: number; size?: number }).byteLength
             ?? (event.data as { size?: number }).size;
-          append(bytes === undefined ? '← 二进制数据' : `← 二进制数据：${bytes} bytes`);
+          append(bytes === undefined ? t('← 二进制数据') : t('← 二进制数据') + ' · ' + bytes + ' B');
         }
       };
       client.onerror = () => {
@@ -75,19 +81,19 @@ export function WebSocketDemo({ colors }: ServiceProps) {
         clearTimeout(timeout.current);
         reference.current = null;
         change('已断开');
-        if (event.code && event.code !== 1000) append(`断开代码：${event.code}`);
+        if (event.code && event.code !== 1000) append(t('断开代码：%@', event.code));
       };
     } catch (error) {
       reference.current = null;
       change('连接失败');
-      append(errorText(error));
+      append(t(errorText(error)));
     }
   }
 
   function disconnect() {
     const client = reference.current;
     if (!client) return;
-    append('主动断开连接');
+    append(t('主动断开连接'));
     change('断开中…');
     clearTimeout(timeout.current);
     timeout.current = setTimeout(() => {
@@ -105,7 +111,7 @@ export function WebSocketDemo({ colors }: ServiceProps) {
       client.send(message);
       append(`→ ${message}`);
     } catch (error) {
-      append(`发送失败：${errorText(error)}`);
+      append(t('发送失败：%@', t(errorText(error))));
     }
   }
 
@@ -118,12 +124,12 @@ export function WebSocketDemo({ colors }: ServiceProps) {
 
   return (
     <ServiceScreen colors={colors}>
-      <Field colors={colors} label="WebSocket 地址" value={address} editable={!busy}
+      <Field colors={colors} label={t('WebSocket 地址')} value={address} editable={!busy}
         testID="websocket-address" onChangeText={setAddress} autoCapitalize="none" autoCorrect={false} keyboardType="url" />
       <Field
         colors={colors}
-        label="发送内容"
-        placeholder="输入要发送的消息"
+        label={t('发送内容')}
+        placeholder={t('输入要发送的消息')}
         value={draft}
         testID="websocket-message"
         onChangeText={setDraft}
@@ -131,11 +137,11 @@ export function WebSocketDemo({ colors }: ServiceProps) {
         onSubmitEditing={send}
       />
       <Actions>
-        <ServiceAction colors={colors} title="连接" testID="websocket-connect" onPress={connect} disabled={busy} />
-        <ServiceAction colors={colors} title="断开" testID="websocket-disconnect" onPress={disconnect} disabled={!active} variant="danger" />
-        <ServiceAction colors={colors} title="发送" testID="websocket-send" onPress={send} disabled={state !== '已连接' || !message} variant="success" />
+        <ServiceAction colors={colors} title={t('连接')} testID="websocket-connect" onPress={connect} disabled={busy} />
+        <ServiceAction colors={colors} title={t('断开')} testID="websocket-disconnect" onPress={disconnect} disabled={!active} variant="danger" />
+        <ServiceAction colors={colors} title={t('发送')} testID="websocket-send" onPress={send} disabled={state !== '已连接' || !message} variant="success" />
       </Actions>
-      <Note colors={colors}>状态：{state}</Note>
+      <Note colors={colors}>{t('状态：%@', t(state))}</Note>
       <Console colors={colors} value={lines.join('\n')} />
     </ServiceScreen>
   );
@@ -189,6 +195,11 @@ const thirdPartyActions: [NetworkAction, ...NetworkAction[]] = [
 
 function chooseActions(title: string, id: string, source: unknown): [NetworkAction, ...NetworkAction[]] {
   const key = `${id} ${title} ${String(source ?? '')}`;
+  // 子路由不依赖标题语言，保留旧路由的标题匹配。
+  const routeIndex = ['requestAPI', 'uploadFile', 'concurrentRequests', 'downloadToLocal', 'generalRequest']
+    .findIndex(suffix => id === 'JobsNetworkingListDemoVC.' + suffix);
+  const routeAction = publicActions[routeIndex];
+  if (routeAction) return [routeAction];
   if (/Moya|Alamofire|AFDemoVC/i.test(key)) return thirdPartyActions;
   if (/猿题库|YTKNetwork/i.test(key)) {
     const action = ytkActions.find(item => id.endsWith(`.${item.method}`) || title === item.method);
@@ -209,18 +220,18 @@ async function saveDownload(bytes: Uint8Array, path: string) {
   const name = path.includes('/image/png') ? 'demo-image.png' : 'demo-download.bin';
   const destination = new File(Paths.cache, name);
   await destination.write(bytes);
-  return `${destination.uri}\n${bytes.byteLength} bytes`;
+  return `${destination.uri}\n${bytes.byteLength} B`;
 }
 
-async function runFixture(action: NetworkAction, input: string, simulateError: boolean): Promise<string> {
+async function runFixture(action: NetworkAction, input: string, simulateError: boolean, t: ServiceText): Promise<string> {
   if (simulateError) throw new Error('本地模拟返回 400 · 请求参数不完整');
   if (action.method === 'DOWNLOAD') {
     const file = new File(Paths.cache, 'download-demo.txt');
-    await file.write('这是 Jobs RN 本地文件下载 Demo。');
-    return `本地模拟 · 已保存\n${file.uri}\n${await file.text()}`;
+    await file.write(t('这是 Jobs RN 本地文件下载 Demo。'));
+    return `${t('本地模拟')} · ${t('已保存')}\n${file.uri}\n${await file.text()}`;
   }
   if (action.title === 'Stub: sampleData') {
-    return '本地模拟 · HTTP 200\n' + JSON.stringify({ login: 'apple', id: 1 }, null, 2);
+    return t('本地模拟') + ' · HTTP 200\n' + JSON.stringify({ login: 'apple', id: 1 }, null, 2);
   }
 
   let data: unknown;
@@ -248,12 +259,27 @@ async function runFixture(action: NetworkAction, input: string, simulateError: b
     }
   }
   const reply = { code: 0, message: 'ok', source: 'local', method: action.method, path: action.path, data };
-  return `本地模拟 · HTTP ${action.method === 'POST' ? '201' : '200'}\n${JSON.stringify(reply, null, 2)}`;
+  return `${t('本地模拟')} · HTTP ${action.method === 'POST' ? '201' : '200'}\n${JSON.stringify(reply, null, 2)}`;
 }
 
-async function runNetwork(action: NetworkAction, input: string, signal: AbortSignal): Promise<string> {
+type HTTPResult = string
+  | { kind: 'unsupported'; method: 'CONNECT' | 'TRACE' }
+  | { kind: 'cancelled' }
+  | { kind: 'failure'; detail: string; localized: boolean };
+
+function responseText(result: HTTPResult, t: ServiceText) {
+  // 仅应用提示随语言切换，响应正文和未归类的原生诊断保持原文。
+  if (typeof result === 'string') return result;
+  if (result.kind === 'cancelled') return t('请求已取消或超时。');
+  const reason = result.kind === 'unsupported'
+    ? t('%@ 超出本页 Fetch 传输能力。', result.method)
+    : result.localized ? t(result.detail) : result.detail;
+  return t('请求失败：%@', reason);
+}
+
+async function runNetwork(action: NetworkAction, input: string, signal: AbortSignal, t: ServiceText): Promise<HTTPResult> {
   if (action.method === 'CONNECT' || action.method === 'TRACE') {
-    throw new Error(`${action.method} 超出本页 Fetch 传输能力。`);
+    return { kind: 'unsupported', method: action.method };
   }
 
   const path = `${action.baseURL ?? echo}${action.path}`;
@@ -262,7 +288,7 @@ async function runNetwork(action: NetworkAction, input: string, signal: AbortSig
       [1, 2, 3].map(index => fetch(`${path}?index=${index}`, { signal })),
     );
     return (await Promise.all(responses.map(async (response, index) =>
-      `请求 ${index + 1} · HTTP ${response.status}\n${await response.text()}`,
+      `${t('请求 %@', index + 1)} · HTTP ${response.status}\n${await response.text()}`,
     ))).join('\n\n');
   }
 
@@ -291,7 +317,7 @@ async function runNetwork(action: NetworkAction, input: string, signal: AbortSig
   const responseTitle = `${prior}${method} ${path}\nHTTP ${response.status} ${response.statusText}`;
   if (response.ok && action.method === 'DOWNLOAD' && Platform.OS !== 'web') {
     const file = await saveDownload(new Uint8Array(await response.arrayBuffer()), action.path);
-    return `${responseTitle}\n已保存\n${file}`;
+    return `${responseTitle}\n${t('已保存')}\n${file}`;
   }
   if (method === 'HEAD') {
     const received: Record<string, string> = {};
@@ -302,10 +328,11 @@ async function runNetwork(action: NetworkAction, input: string, signal: AbortSig
 }
 
 export function HTTPDemo({ colors, title, id, source }: ServiceProps) {
+  const t = useServiceText();
   const actions = chooseActions(title, id, source);
   const [activeTitle, setActiveTitle] = useState(actions[0].title);
   const [input, setInput] = useState('{"name":"Jobs","client":"React Native"}');
-  const [result, setResult] = useState('');
+  const [result, setResult] = useState<HTTPResult>('');
   const [busy, setBusy] = useState(false);
   const connection = useRef<AbortController | null>(null);
   const current = actions.find(action => action.title === activeTitle) ?? actions[0];
@@ -321,18 +348,25 @@ export function HTTPDemo({ colors, title, id, source }: ServiceProps) {
     const controller = new AbortController();
     connection.current = controller;
     setBusy(true);
-    const timeout = setTimeout(() => controller.abort(), 12_000);
     try {
       const output = current.fixture
-        ? await runFixture(current, input, triggerError)
-        : await runNetwork(current, input, controller.signal);
+        ? await runFixture(current, input, triggerError, t)
+        : await withRequestTimeout(
+            signal => runNetwork(current, input, signal, t),
+            { signal: controller.signal },
+          );
       if (connection.current === controller) setResult(output);
     } catch (error) {
       if (connection.current === controller) {
-        setResult(controller.signal.aborted ? '请求已取消或超时。' : `请求失败：${errorText(error)}`);
+        if (controller.signal.aborted || (error instanceof Error && error.name === 'TimeoutError')) {
+          setResult({ kind: 'cancelled' });
+        } else {
+          const detail = errorText(error);
+          const raw = error instanceof Error ? error.message : String(error);
+          setResult({ kind: 'failure', detail, localized: triggerError || detail !== raw });
+        }
       }
     } finally {
-      clearTimeout(timeout);
       if (connection.current === controller) {
         connection.current = null;
         setBusy(false);
@@ -348,7 +382,7 @@ export function HTTPDemo({ colors, title, id, source }: ServiceProps) {
             <ServiceAction
               colors={colors}
               key={action.title}
-              title={action.title}
+              title={action.title === 'Stub: sampleData' ? t('本地模拟') + ' · sampleData' : t(action.title)}
               selected={action.title === current.title}
               variant={action.title === current.title ? 'primary' : 'secondary'}
               onPress={() => {
@@ -360,18 +394,18 @@ export function HTTPDemo({ colors, title, id, source }: ServiceProps) {
           ))}
         </Actions>
       )}
-      <Note colors={colors}>{current.method} {current.fixture ? '本地数据适配器' : current.baseURL ?? echo}{current.path}</Note>
+      <Note colors={colors}>{current.method} {current.fixture ? t('本地数据适配器') : current.baseURL ?? echo}{current.path}</Note>
       {['POST', 'PUT', 'PATCH', 'UPLOAD'].includes(current.method) && (
-        <Field colors={colors} label="请求参数" value={input} onChangeText={setInput} multiline autoCapitalize="none" />
+        <Field colors={colors} label={t('请求参数')} value={input} onChangeText={setInput} multiline autoCapitalize="none" />
       )}
       <Actions>
-        <ServiceAction colors={colors} title={busy ? '执行中…' : '发送请求'} onPress={() => void execute()} disabled={busy} />
+        <ServiceAction colors={colors} title={t(busy ? '执行中…' : '发送请求')} onPress={() => void execute()} disabled={busy} />
         {current.fixture ? (
-          <ServiceAction colors={colors} title="触发错误" variant="secondary" onPress={() => void execute(true)} disabled={busy} />
+          <ServiceAction colors={colors} title={t('触发错误')} variant="secondary" onPress={() => void execute(true)} disabled={busy} />
         ) : (
           <ServiceAction
             colors={colors}
-            title={busy ? '取消请求' : '清空日志'}
+            title={t(busy ? '取消请求' : '清空日志')}
             variant="secondary"
             onPress={() => {
               if (busy) connection.current?.abort();
@@ -380,7 +414,7 @@ export function HTTPDemo({ colors, title, id, source }: ServiceProps) {
           />
         )}
       </Actions>
-      <Console colors={colors} value={result} label="响应结果" />
+      <Console colors={colors} value={responseText(result, t)} label={t('响应结果')} />
     </ServiceScreen>
   );
 }

@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "連線至同一區域網路內的 WebSocket 示範服務。",
+    "NSPhotoLibraryUsageDescription": "從相簿選擇示範圖片和影片。",
+    "NSCameraUsageDescription": "在示範中使用相機拍照和錄影。",
+    "NSMicrophoneUsageDescription": "使用麥克風錄製示範音訊和影片。",
+    "NSMotionUsageDescription": "在示範中顯示裝置姿態與動作資料。"
+  }
+}

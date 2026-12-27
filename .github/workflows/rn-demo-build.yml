@@ -44,10 +44,8 @@ jobs:
       - name: Install locked dependencies and run the postinstall hook
         run: npm ci --no-audit --no-fund
 
-      - name: Check types and the demo catalog
-        run: |
-          npm run typecheck
-          npm run check:catalog
+      - name: Check workspace isolation, examples, behavior, types, routes and sites
+        run: npm run check
 
       - name: Bundle Android JavaScript and assets
         run: npm run bundle:android
@@ -105,7 +103,7 @@ jobs:
         run: |
           df -h .
           xcodebuild -workspace ios/JobsRNDemo.xcworkspace -scheme JobsRNDemo \
-            -configuration Release -destination 'generic/platform=iOS Simulator' \
+            -configuration Release -xcconfig Scripts/Tools/DeploymentTarget.xcconfig -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/ci-ios ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
             COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | tee "$RUNNER_TEMP/rn-ci-logs/xcodebuild.log"
 

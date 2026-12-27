@@ -24,7 +24,11 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
   if (normalized) {
     const contains = (value?: string) => value?.normalize('NFKC').toLocaleLowerCase().includes(normalized);
     function collect(item: CatalogEntry, inherited: boolean, nested: boolean) {
-      const matched = [item.title, translate(item.title), item.subtitle, item.swiftType, item.section, item.section && translate(item.section), ...(item.keywords ?? [])].some(contains);
+      const matched = [
+        item.title, translate(item.title), item.swiftType,
+        item.subtitle, item.subtitle && translateCatalogText(item.subtitle, locale),
+        item.section, item.section && translate(item.section), ...(item.keywords ?? []),
+      ].some(contains);
       if (inherited || matched) matches.push({ item, nested });
       item.children?.forEach((child) => collect(child, false, true));
     }
@@ -53,6 +57,7 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
       <View style={[styles.searchBox, { backgroundColor: colors.surface }]}>
         <Icon name="search-outline" color={colors.muted} size={18} />
         <TextInput
+          keyboardAppearance={colors.keyboardAppearance}
           testID="jobs-rn-search-input"
           accessibilityLabel={t('搜索 Demo')}
           autoFocus
@@ -79,12 +84,12 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           keyExtractor={({ item }) => item.id}
-          ListHeaderComponent={<Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.muted }]}>{matches.length} {t('个结果')}</Text>}
+          ListHeaderComponent={<Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.muted }]}>{matches.length} {locale === 'en' && matches.length === 1 ? 'result' : t('个结果')}</Text>}
           ListEmptyComponent={<Empty title={t('没有搜索结果')} />}
           renderItem={({ item: { item, nested } }) => (
             <ListRow
               title={translate(item.title)}
-              subtitle={nested && item.subtitle !== item.swiftType ? item.subtitle : undefined}
+              subtitle={nested && item.subtitle && item.subtitle !== item.swiftType ? translateCatalogText(item.subtitle, locale) : undefined}
               compact={!nested}
               search={query.trim()}
               leading={<CatalogIcon item={item} />}
@@ -163,7 +168,7 @@ export function Recent({ navigation }: NativeStackScreenProps<StackRoutes, 'Rece
       renderItem={({ item }) => (
         <ListRow
           title={splitTitle(translateCatalogText(item.title, locale))}
-          subtitle={item.subtitle}
+          subtitle={item.subtitle && translateCatalogText(item.subtitle, locale)}
           leading={<CatalogIcon item={item} />}
           onPress={() => navigation.push('Demo', { id: item.id })}
         />

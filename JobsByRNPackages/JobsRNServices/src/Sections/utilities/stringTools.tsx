@@ -1,13 +1,16 @@
+import { useServiceText } from '../../localization';
 import { useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
 import {
   Actions, Console, Field, Note, ServiceAction, ServiceScreen, errorText, type ServiceProps,
 } from '../../ui';
-import { compressString, decompressString } from '../../codecs';
+import { compressString, decompressString } from '@jobs-rn/codecs';
 
 export function CompressionDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [decompressing, switchOperation] = useState(false);
-  const [plain, setPlain] = useState('这是一个需要压缩的字符串');
+  const [customPlain, setPlain] = useState<string>();
+  const plain = customPlain ?? t('这是一个需要压缩的字符串');
   const [compressed, setCompressed] = useState('');
   const [mirrored, setMirrored] = useState('');
   const [toDecode, setToDecode] = useState('');
@@ -31,7 +34,7 @@ export function CompressionDemo({ colors }: ServiceProps) {
     } catch (error) {
       if (decompressing) setDecoded('');
       else setCompressed('');
-      setFailure(`${decompressing ? '解压' : '压缩'}失败：${errorText(error)}`);
+      setFailure(t(decompressing ? '解压失败：%@' : '压缩失败：%@', t(errorText(error))));
     }
   }
 
@@ -40,14 +43,14 @@ export function CompressionDemo({ colors }: ServiceProps) {
       <Actions>
         <ServiceAction
           colors={colors}
-          title="字符串压缩"
+          title={t('字符串压缩')}
           selected={!decompressing}
           variant={decompressing ? 'secondary' : 'primary'}
           onPress={() => { switchOperation(false); setFailure(''); }}
         />
         <ServiceAction
           colors={colors}
-          title="字符串解压"
+          title={t('字符串解压')}
           selected={decompressing}
           variant={decompressing ? 'primary' : 'secondary'}
           onPress={() => { switchOperation(true); setFailure(''); }}
@@ -55,7 +58,7 @@ export function CompressionDemo({ colors }: ServiceProps) {
       </Actions>
       <Field
         colors={colors}
-        label={decompressing ? '压缩后字符串' : '原始字符串'}
+        label={t(decompressing ? '压缩后字符串' : '原始字符串')}
         value={decompressing ? toDecode : plain}
         onChangeText={decompressing ? setToDecode : setPlain}
         autoCorrect={false}
@@ -64,29 +67,30 @@ export function CompressionDemo({ colors }: ServiceProps) {
       />
       <Field
         colors={colors}
-        label={decompressing ? '原始字符串' : '压缩后字符串'}
+        label={t(decompressing ? '原始字符串' : '压缩后字符串')}
         value={decompressing ? decoded : compressed}
         editable={false}
         multiline
       />
-      <Actions><ServiceAction colors={colors} title={decompressing ? '开始解压' : '开始压缩'} onPress={run} /></Actions>
+      <Actions><ServiceAction colors={colors} title={t(decompressing ? '开始解压' : '开始压缩')} onPress={run} /></Actions>
       {failure ? <Note colors={colors}>{failure}</Note> : null}
     </ServiceScreen>
   );
 }
 
-const copiedSample = '财神到，四季发财！！！！';
-
 export function ClipboardDemo({ colors }: ServiceProps) {
-  const [input, setInput] = useState('请粘贴！！！');
+  const t = useServiceText();
+  const copiedSample = t('财神到，四季发财！！！！');
+  const [customInput, setInput] = useState<string>();
+  const input = customInput ?? t('请粘贴！！！');
   const [feedback, setFeedback] = useState('');
 
   async function copy() {
     try {
       await Clipboard.setStringAsync(copiedSample);
-      setFeedback('已复制，请在下方文本框长按粘贴');
+      setFeedback(t('已复制，请在下方文本框长按粘贴'));
     } catch (error) {
-      setFeedback(`复制失败：${errorText(error)}`);
+      setFeedback(t('复制失败') + ' · ' + t(errorText(error)));
     }
   }
 
@@ -95,14 +99,14 @@ export function ClipboardDemo({ colors }: ServiceProps) {
       <Actions>
         <ServiceAction
           colors={colors}
-          title={`请点击复制：${copiedSample}`}
+          title={t('请点击复制：%@', copiedSample)}
           onPress={() => void copy()}
           onLongPress={() => void copy()}
           variant="secondary"
         />
       </Actions>
-      <Field colors={colors} label="粘贴内容" value={input} onChangeText={setInput} multiline />
-      {feedback ? <Console colors={colors} label="剪贴板提示" value={feedback} /> : null}
+      <Field colors={colors} label={t('粘贴内容')} value={input} onChangeText={setInput} multiline />
+      {feedback ? <Console colors={colors} label={t('剪贴板提示')} value={feedback} /> : null}
     </ServiceScreen>
   );
 }

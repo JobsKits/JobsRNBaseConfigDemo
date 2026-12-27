@@ -2,6 +2,14 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 type DatabaseKind = 'coredata' | 'fmdb' | 'realm' | 'wcdb' | 'objectbox';
 export type User = { id: number; name: string; age: number };
+// 保留可检索的 SQLite 诊断码，提示正文由当前语言在显示时解析。
+export function databaseIssue(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  const code = message.match(/\bSQLITE_[A-Z_]+\b/)?.[0];
+  return (t: (key: string) => string) =>
+    t('数据库暂不可用，请重试。') + (code ? ' · ' + code : '');
+}
+
 const connections = new Map<DatabaseKind, Promise<SQLiteDatabase>>();
 
 export function openDatabase(kind: DatabaseKind): Promise<SQLiteDatabase> {

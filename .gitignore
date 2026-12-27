@@ -22,6 +22,7 @@ android/
 /.agents/skills/jobs-git-repository/
 /.agents/skills/jobs-markdown-docs/
 /.agents/skills/jobs-macos-shell/
+/.agents/skills/jobs-javascript-typescript/
 /.agents/skills/jobs-gui/
 /.agents/skills/jobs-podspec/
 

@@ -60,6 +60,7 @@ export function Demo({ route, navigation }: NativeStackScreenProps<StackRoutes, 
         trailing={(
           <Pressable
             accessibilityRole="button"
+            testID="jobs-rn-demo-theme"
             accessibilityLabel={t('主题切换')}
             accessibilityState={{ expanded: menu }}
             onPress={() => setMenu(open => !open)}
@@ -81,7 +82,7 @@ export function Demo({ route, navigation }: NativeStackScreenProps<StackRoutes, 
                 key={child.id}
                 title={splitTitle(translateCatalogText(child.title, locale))}
                 leading={<CatalogIcon item={child} />}
-                subtitle={child.subtitle !== child.swiftType ? child.subtitle : undefined}
+                subtitle={child.subtitle && child.subtitle !== child.swiftType ? translateCatalogText(child.subtitle, locale) : undefined}
                 onPress={() => navigation.push('Demo', { id: child.id })}
                 testID={'demo-' + child.id}
               />
@@ -89,13 +90,15 @@ export function Demo({ route, navigation }: NativeStackScreenProps<StackRoutes, 
           </ScrollView>
         ) : hasContainer ? <ContainerDemo id={item.id} onOpenDemo={(id) => navigation.push("Demo", { id })} />
           : supportsSocialDemo(props) ? <SocialDemo id={item.id}
+            video={require('../Assets/welcome.mp4')}
+            animation={require('../Assets/splash.gif')}
             onOpenOrdinaryMessages={item.id === 'MessageListDemoVC' && !isOrdinaryMessages
               ? () => navigation.push('Demo', { id: item.id, ordinaryMessages: true })
               : undefined} />
             : supportsFormDemo(props) ? <FormDemo id={item.id} />
-              : hasService ? <ServiceDemo {...props} />
-            : hasComponent ? <ComponentDemo {...props} />
-              : <Empty title={t('此 Demo 待移植')} subtitle={item.swiftType ?? item.subtitle} />}
+              : hasService ? <ServiceDemo {...props} coreDataIcon={require('../Assets/CatalogIcons/core-data.png')} />
+            : hasComponent ? <ComponentDemo {...props} locale={locale} t={t} />
+              : <Empty title={t('此 Demo 待移植')} subtitle={item.swiftType ?? (item.subtitle && translateCatalogText(item.subtitle, locale))} />}
         {menu && <Pressable accessibilityLabel={t('关闭')} style={[StyleSheet.absoluteFill, { zIndex: 20 }]} onPress={() => setMenu(false)} />}
         <Panel open={menu} anchor={{ top: 0, right: 15, width: Math.min(width - 30, 200) }} height={146}>
           <ThemeOptions onSelect={() => setMenu(false)} />

@@ -1,5 +1,5 @@
 import { useEnvironment } from '@jobs-rn/shell';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SystemSymbol } from './CatalogIcon';
@@ -14,9 +14,10 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
 }) {
   const { colors, t } = useEnvironment();
   const insets = useSafeAreaInsets();
+  const [backWidth, setBackWidth] = useState(58);
   return (
     <View style={{ paddingTop: insets.top, backgroundColor: colors.background }}>
-      <View style={styles.bar}>
+      <View style={[styles.bar, { paddingHorizontal: Math.max(76, backWidth + 18) }]}>
         <View style={styles.titleBlock}>
           <Text
             accessibilityRole="header"
@@ -31,6 +32,7 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
           accessibilityRole="button"
           accessibilityLabel={t('返回')}
           testID={backTestID}
+          onLayout={event => setBackWidth(Math.ceil(event.nativeEvent.layout.width))}
           onPress={onBack}
           style={({ pressed }) => [styles.back, pressed && styles.pressed]}
         >
@@ -45,13 +47,13 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
 }
 
 const styles = StyleSheet.create({
-  bar: { height: 44, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 76 },
+  bar: { height: 44, justifyContent: 'center', alignItems: 'center' },
   titleBlock: { maxWidth: '100%', alignItems: 'center' },
   title: { maxWidth: '100%', fontSize: 17, fontWeight: '600', textAlign: 'center' },
   subtitle: { maxWidth: '100%', fontSize: 11, textAlign: 'center' },
   back: { position: 'absolute', left: 12, height: 44, maxWidth: 92, flexDirection: 'row', alignItems: 'center', gap: 3 },
   backLabel: { fontSize: 15, flexShrink: 1 },
   trailing: { position: 'absolute', right: 16, minWidth: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  pressed: { opacity: 0.45 },
+  pressed: { transform: [{ scale: 0.97 }] },
   separator: { height: StyleSheet.hairlineWidth },
 });

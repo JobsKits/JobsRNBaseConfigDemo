@@ -5,31 +5,33 @@ import {
   ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import type { SQLiteDatabase } from 'expo-sqlite';
-import { openDatabase, type User } from '../../database';
-import { errorText, type ServiceProps } from '../../ui';
+import { databaseIssue, openDatabase, type User } from '../../database';
+import type { ServiceProps } from '../../ui';
+import { useServiceText } from '../../localization';
 
 type Form = { id?: number; name: string; age: string };
 
 const help = '点击记录编辑姓名与年龄，左滑删除。所有操作立即保存，重启后仍可读取。';
-const coreDataIcon = require('../../../../../Assets/CatalogIcons/core-data.png');
 
-export function DatabaseUsersDemo({ id }: ServiceProps) {
-  const { colors, t } = useEnvironment();
+export function DatabaseUsersDemo({ id, coreDataIcon }: ServiceProps) {
+  const { colors, t, dark } = useEnvironment();
   const kind = id === 'FMDBDemoVC' ? 'fmdb' : id === 'JobsRealmDemoVC' ? 'realm' : 'coredata';
   const isCoreData = kind === 'coredata';
   const [rows, setRows] = useState<User[]>([]);
   const [form, setForm] = useState<Form | null>(null);
   const [openRow, setOpenRow] = useState<number>();
-  const [error, setError] = useState<string>();
+  const [issue, setError] = useState<ReturnType<typeof databaseIssue>>();
+  const serviceText = useServiceText();
+  const error = issue?.(serviceText);
   const [busy, setBusy] = useState(true);
   const [ready, setReady] = useState(false);
   const mounted = useRef(false);
   const pending = useRef(false);
-  const translate = useRef(t);
+  const translate = useRef(serviceText);
 
   useEffect(() => {
-    translate.current = t;
-  }, [t]);
+    translate.current = serviceText;
+  }, [serviceText]);
 
   const perform = useCallback(async (mutation?: (db: SQLiteDatabase) => Promise<unknown>) => {
     if (pending.current) return;
@@ -48,11 +50,11 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
       }
     } catch (failure) {
       if (mounted.current) {
-        const message = errorText(failure);
+        const message = databaseIssue(failure);
         if (mutation) {
-          Alert.alert(translate.current('数据库操作失败'), message, [{ text: translate.current('确定') }]);
+          Alert.alert(translate.current('数据库操作失败'), message(translate.current), [{ text: translate.current('确定') }]);
         } else {
-          setError(message);
+          setError(() => message);
           setReady(false);
         }
       }
@@ -126,7 +128,10 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
         style={styles.page}
         contentContainerStyle={styles.listContent}
         keyExtractor={user => String(user.id)}
-        refreshControl={<RefreshControl refreshing={busy} onRefresh={() => void perform()} tintColor={colors.accent} />}
+        refreshControl={(
+          <RefreshControl refreshing={busy} onRefresh={() => void perform()} tintColor={colors.accent}
+            colors={[colors.accent]} progressBackgroundColor={colors.surface} />
+        )}
         onScrollBeginDrag={() => setOpenRow(undefined)}
         ListHeaderComponent={isCoreData ? <Text style={[styles.tableHeader, { color: colors.muted }]}>{count}</Text> : undefined}
         ListEmptyComponent={busy ? undefined : (
@@ -137,7 +142,7 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
             onPress={isCoreData && !error ? add : () => void perform()}
             style={styles.empty}
           >
-            {isCoreData
+            {isCoreData && coreDataIcon
               ? <Image source={coreDataIcon} style={[styles.coreDataIcon, { tintColor: colors.text }]} resizeMode="contain" />
               : <Icon name="file-tray-outline" size={28} color={colors.accent} />}
             <Text style={[styles.emptyTitle, { color: isCoreData ? colors.text : colors.accent }]}>
@@ -181,6 +186,8 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
                 textContentType="name"
                 accessibilityLabel={t('姓名')}
                 placeholder={t('姓名')}
+                keyboardAppearance={dark ? 'dark' : 'light'}
+                selectionColor={colors.accent}
                 placeholderTextColor={colors.muted}
                 style={[styles.input, { color: colors.text, backgroundColor: colors.background, borderColor: colors.border }]}
                 value={form?.name ?? ''}
@@ -189,6 +196,8 @@ export function DatabaseUsersDemo({ id }: ServiceProps) {
               <TextInput
                 accessibilityLabel={t('年龄')}
                 placeholder={t('年龄')}
+                keyboardAppearance={dark ? 'dark' : 'light'}
+                selectionColor={colors.accent}
                 placeholderTextColor={colors.muted}
                 keyboardType="number-pad"
                 style={[styles.input, { color: colors.text, backgroundColor: colors.background, borderColor: colors.border }]}
@@ -221,9 +230,11 @@ function DatabaseButton({ kind, title, testID, disabled, onPress }: {
   onPress: () => void;
 }) {
   const { colors } = useEnvironment();
-  const backdrop = kind === 'add' ? '#124D4B' : kind === 'query' ? '#173D65' : colors.groupedCard;
-  const gradient = kind === 'add' ? 'linear-gradient(104deg, #124D4B, #17665F)'
-    : kind === 'query' ? 'linear-gradient(104deg, #173D65, #215A88)' : undefined;
+  const filled = kind !== 'clear' && !disabled;
+  const backdrop = disabled ? colors.surface : kind === 'add' ? colors.success
+    : kind === 'query' ? colors.databaseAction : colors.groupedCard;
+  const foreground = disabled ? colors.muted : filled ? colors.accentText : colors.danger;
+  const gradient = filled ? `linear-gradient(104deg, ${backdrop}, ${colors.accent})` : undefined;
   return (
     <Pressable
       accessibilityRole="button"
@@ -233,11 +244,11 @@ function DatabaseButton({ kind, title, testID, disabled, onPress }: {
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: backdrop, backgroundImage: gradient, opacity: disabled ? 0.5 : pressed ? 0.75 : 1 },
+        { backgroundColor: backdrop, backgroundImage: gradient, transform: [{ scale: pressed ? 0.98 : 1 }] },
       ]}
     >
-      {kind !== 'clear' && <Icon name={kind === 'add' ? 'person-add-outline' : 'search-outline'} size={19} color="#FFFFFF" />}
-      <Text style={{ color: kind === 'clear' ? colors.danger : '#FFFFFF', fontSize: 17, textAlign: 'center', flexShrink: 1 }}>{title}</Text>
+      {kind !== 'clear' && <Icon name={kind === 'add' ? 'person-add-outline' : 'search-outline'} size={19} color={foreground} />}
+      <Text style={{ color: foreground, fontSize: 17, textAlign: 'center', flexShrink: 1 }}>{title}</Text>
     </Pressable>
   );
 }

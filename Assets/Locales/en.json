@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "Connect to the WebSocket demo server on your local network.",
+    "NSPhotoLibraryUsageDescription": "Choose photos and videos for the demo.",
+    "NSCameraUsageDescription": "Take photos and videos in the demo.",
+    "NSMicrophoneUsageDescription": "Record audio and video with sound for the demo.",
+    "NSMotionUsageDescription": "Display device orientation and motion data in the demo."
+  }
+}

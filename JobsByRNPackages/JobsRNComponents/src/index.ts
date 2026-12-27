@@ -1,5 +1,5 @@
 import { createElement, type ComponentType } from 'react';
-import type { ComponentDemoProps, ComponentRoute, ColorsProps } from './Controls';
+import type { ComponentDemoProps, ComponentRoute, ColorsProps } from '@jobs-rn/controls';
 import { portableScreens } from './portableScreens';
 import { BrowserDemo, CoreTextDemo, LiveCommentDemo, PromiseDemo, RichTextDemo, TextRepresentationDemo, TraitsDemo } from './Sections/shared/ContentLabs';
 import { extraUIKitRoutes } from './Sections/shared/ExtraUIKit';
@@ -9,8 +9,8 @@ import { NumberStepperDemo, PickerDemo, SearcherDemo, TextFieldDemo, TextViewDem
 import { CalendarDemo, ContextMenuDemo, DouyinDemo, FoldTableDemo, MarqueeDemo, RefreshDemo } from './Sections/system-ui/Lists';
 import { AlertsDemo, DropdownDemo, EntryKitDemo, PresentationDemo } from './Sections/navigation/Overlays';
 
-export type { ComponentDemoProps, ComponentRoute, DemoColors } from './Controls';
-export { Action, Card, DemoPage, Field, Label, Segmented, Step } from './Controls';
+export type { ComponentDemoProps, ComponentRoute, DemoColors } from '@jobs-rn/controls';
+export { Action, Card, DemoPage, Field, Label, Segmented, Step } from '@jobs-rn/controls';
 
 const screens: Readonly<Record<string, ComponentType<ColorsProps>>> = {
   ...extraUIKitRoutes,
@@ -30,16 +30,16 @@ const screens: Readonly<Record<string, ComponentType<ColorsProps>>> = {
   JobsContextMenuDemoVC: ContextMenuDemo,
   JobsDouyinRefreshDemoVC: DouyinDemo,
   JobsMarqueeDemoVC: MarqueeDemo,
-  JobsSideDrawerDemoVC: ({ colors }) => createElement(PresentationDemo, { colors, variant: 'drawer' }),
+  JobsSideDrawerDemoVC: props => createElement(PresentationDemo, { ...props, variant: 'drawer' }),
   JobsSwiftExcelDemoVC: ExcelDemo,
   JobsSwiftCalendarDemoVC: CalendarDemo,
   JobsSwiftNumberStepperDemoVC: NumberStepperDemo,
   JobsSwiftSearcherDemoVC: SearcherDemo,
   JobsSwiftRefresherDemoVC: RefreshDemo,
-  JobsViewPushDemoVC: ({ colors }) => createElement(PresentationDemo, { colors, variant: 'viewPush' }),
-  LunarDemoVC: ({ colors }) => createElement(CalendarDemo, { colors, lunar: true }),
-  SafetyPresentDemoVC: ({ colors }) => createElement(PresentationDemo, { colors, variant: 'present' }),
-  SafetyPushDemoVC: ({ colors }) => createElement(PresentationDemo, { colors, variant: 'push' }),
+  JobsViewPushDemoVC: props => createElement(PresentationDemo, { ...props, variant: 'viewPush' }),
+  LunarDemoVC: props => createElement(CalendarDemo, { ...props, lunar: true }),
+  SafetyPresentDemoVC: props => createElement(PresentationDemo, { ...props, variant: 'present' }),
+  SafetyPushDemoVC: props => createElement(PresentationDemo, { ...props, variant: 'push' }),
   SlideToUnlockDemoVC: SlideUnlockDemo,
   SwiftEntryKitDemoVC: EntryKitDemo,
   UIAlertDemoVC: AlertsDemo,
@@ -61,7 +61,7 @@ export function supportsComponentDemo(route: ComponentRoute) {
 
 export function ComponentDemo(props: ComponentDemoProps) {
   const Screen = resolve(props);
-  return Screen ? createElement(Screen, { colors: props.colors }) : null;
+  return Screen ? createElement(Screen, { colors: props.colors, locale: props.locale, t: props.t }) : null;
 }
 
-export { JobsAuthDoor, type JobsAuthError, type JobsAuthMode, type JobsAuthSubmit, type JobsAuthSuggestion } from './AuthDoor';
+export { JobsAuthDoor, type JobsAuthError, type JobsAuthMode, type JobsAuthSubmit, type JobsAuthSuggestion } from '@jobs-rn/auth-door';

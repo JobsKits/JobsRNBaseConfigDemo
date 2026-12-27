@@ -28,7 +28,16 @@ function encodeBits(bytes: Uint8Array, alphabet: string, bitWidth: number, paddi
 }
 
 function decodeBits(input: string, alphabet: string, bitWidth: number): Uint8Array {
-  const text = input.replace(/=+$/, '');
+  const paddingStart = input.indexOf('=');
+  const text = paddingStart < 0 ? input : input.slice(0, paddingStart);
+  if (paddingStart >= 0) {
+    // 兼容省略填充的归档。显式填充必须补齐且仅补齐当前编码组。
+    const group = bitWidth === 5 ? 8 : 4;
+    const paddedLength = Math.ceil(text.length / group) * group;
+    if (input.length !== paddedLength || !/^=+$/.test(input.slice(paddingStart))) {
+      throw new Error('编码填充无效');
+    }
+  }
   const output = new Uint8Array(Math.floor(text.length * bitWidth / 8));
   let buffer = 0;
   let bits = 0;
@@ -123,7 +132,7 @@ export function decodeImage(archive: string, codec: ImageCodec): Uint8Array {
   switch (codec) {
     case 'Hexadecimal':
     case 'Base16': {
-      if (!/^([\dA-F]{2})+$/i.test(encoded)) throw new Error('十六进制编码无效');
+      if (encoded.length % 2 || /[^\dA-F]/i.test(encoded)) throw new Error('十六进制编码无效');
       const bytes = encoded.match(/../g) ?? [];
       return Uint8Array.from(bytes, byte => Number.parseInt(byte, 16));
     }
@@ -269,7 +278,9 @@ function pngChunk(type: string, data: Uint8Array): Uint8Array {
 
 export function encodePNG(width: number, height: number, rgba: Uint8Array): Uint8Array {
   const stride = width * 4;
-  if (width < 1 || height < 1 || stride * height !== rgba.length) throw new Error('无效的 RGBA 图像');
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || stride * height !== rgba.length) {
+    throw new Error('无效的 RGBA 图像');
+  }
   const header = new Uint8Array(13);
   const headerView = new DataView(header.buffer);
   headerView.setUint32(0, width);

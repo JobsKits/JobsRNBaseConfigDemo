@@ -1,7 +1,9 @@
+import { useEnvironment } from '@jobs-rn/shell';
+import { useServiceText } from './localization';
 import type { PropsWithChildren } from 'react';
 import {
   KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-  type RefreshControlProps, type TextInputProps,
+  type ImageSourcePropType, type RefreshControlProps, type TextInputProps,
 } from 'react-native';
 import type { ReactElement } from 'react';
 
@@ -24,7 +26,7 @@ export type ServiceRoute = {
   source?: unknown;
 };
 
-export type ServiceProps = ServiceRoute & { colors: DemoColors };
+export type ServiceProps = ServiceRoute & { colors: DemoColors; coreDataIcon?: ImageSourcePropType };
 type WithColors = { colors: DemoColors };
 
 export function ServiceScreen({ children, colors, refreshControl }: PropsWithChildren<WithColors & {
@@ -99,11 +101,14 @@ export function Actions({ children }: PropsWithChildren) {
 export function Field({
   colors, label, ...props
 }: WithColors & TextInputProps & { label: string }) {
+  const { dark } = useEnvironment();
   return (
     <View style={styles.field}>
       <Caption colors={colors}>{label}</Caption>
       <TextInput
         accessibilityLabel={label}
+        keyboardAppearance={dark ? 'dark' : 'light'}
+        selectionColor={colors.accent}
         placeholderTextColor={colors.muted}
         style={[
           styles.input,
@@ -116,10 +121,11 @@ export function Field({
   );
 }
 
-export function Console({ colors, value, label = '运行日志' }: WithColors & { value: string; label?: string }) {
+export function Console({ colors, value, label }: WithColors & { value: string; label?: string }) {
+  const t = useServiceText();
   return (
     <View style={styles.field}>
-      <Caption colors={colors}>{label}</Caption>
+      <Caption colors={colors}>{label ?? t('运行日志')}</Caption>
       <Text
         selectable
         accessibilityLiveRegion="polite"
@@ -128,14 +134,26 @@ export function Console({ colors, value, label = '运行日志' }: WithColors & 
           { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border },
         ]}
       >
-        {value || '等待操作'}
+        {value || t('等待操作')}
       </Text>
     </View>
   );
 }
 
 export function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  const message = error instanceof Error ? error.message : String(error);
+  if (error instanceof SyntaxError) return 'JSON 格式无效';
+  if (/^(?:Network request failed|Failed to fetch|NetworkError)/i.test(message)) return '网络连接失败';
+  if (/validatePath|Paths.document|ExpoFileSystem|FileSystem(File|Directory)/.test(message)) {
+    return '此环境不支持本地文件操作。';
+  }
+  if (/not (?:available|supported|implemented) on|not supported by|unavailable on/i.test(message)) {
+    return '当前设备不支持此操作。';
+  }
+  if (/permission denied|permissions? (?:not granted|denied)|notallowederror|user denied/i.test(message)) {
+    return '没有操作权限。';
+  }
+  return message;
 }
 
 const styles = StyleSheet.create({
@@ -150,7 +168,7 @@ const styles = StyleSheet.create({
   },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   actionText: { fontWeight: '600', fontSize: 15, textAlign: 'center' },
-  pressed: { opacity: 0.8 },
+  pressed: { transform: [{ scale: 0.97 }] },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 9, fontSize: 16 },
   multiline: { minHeight: 116, textAlignVertical: 'top' },
   console: {

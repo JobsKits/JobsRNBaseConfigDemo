@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#076884;--light:#75dced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@jobs-rn/media-grid</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../../官网/Detail.css">
+<script defer src="../../官网/Three.js"></script>
+<script defer src="../../官网/Reader.js"></script>
+<script defer src="../../官网/Scene.js"></script>
+<script defer src="../../官网/SourceLinks.js"></script>
+<script defer src="../../官网/LanguageData.js"></script>
+<script defer src="../../官网/Language.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>@jobs-rn/media-grid</strong></a>
+<nav aria-label="页内导航"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<article class="hero">
+<div><div class="kicker">React Native　/　JobsRNMediaGrid</div>
+<h1>媒体九宫格</h1><div class="pkg">@jobs-rn/media-grid</div>
+<div class="intro"><p>在「基础功能与导航容器」中分别打开「九宫格」和「朋友圈」，可比较编辑与只读模式。两个 Demo 由宿主传入 <code>Assets/welcome.mp4</code> 中的本地开屏视频。</p></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../官网/index.html" target="_blank" rel="noopener noreferrer">查看组件目录 ↗</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;grid&quot;,&quot;topic&quot;:&quot;预览与移除媒体&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;混选&quot;,&quot;result&quot;:&quot;图片与视频共 9 项&quot;,&quot;action&quot;:&quot;移除末项&quot;},{&quot;display&quot;:&quot;已移除&quot;,&quot;result&quot;:&quot;onChange 收到 8 项&quot;,&quot;action&quot;:&quot;补回图片&quot;},{&quot;display&quot;:&quot;图片&quot;,&quot;result&quot;:&quot;已恢复 9 张图片&quot;,&quot;action&quot;:&quot;换回混选&quot;}]}" data-color="#076884">
+<figcaption class="caption">预览与移除媒体 <span>离线交互模拟</span></figcaption>
+<div class="model"><div class="fallback">混选</div>
+<canvas tabindex="0" aria-label="预览与移除媒体，点按或拖动、方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">图片与视频共 9 项</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">移除末项</button></div></div>
+</figure></article>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>0.88.1</strong>宿主 React Native</div><div><strong>16.4</strong>宿主最低 iOS</div><div><strong>API 24</strong>宿主最低 Android</div><div><strong>6</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b><span>私有包 <code>@jobs-rn/media-grid</code>，版本 <code>1.0.0</code>。宿主使用 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> <code>^22.13.0 || ^24.3.0 || &gt;=26.0.0</code>、<a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer"><strong>React Native</strong></a> <code>0.88.1</code> 与 <a href="https://expo.dev/" target="_blank" rel="noopener noreferrer"><strong>Expo</strong></a> <code>~58.1.0</code>，移动端最低目标为 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> 16.4 和 <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer"><strong>Android</strong></a> API 24。在 <code>SafeAreaProvider</code> 和 <code>PreferencesProvider</code> 下使用。相机与相册使用 <code>expo-image-picker</code>，需宿主配置相应权限。视频使用 <code>expo-video</code>。</span></p>
+<div class="dependencies"><b>清单依赖</b><div><div class="dep-group owned"><span class="dep-label">自建 · 官网</span><div class="dep-links"><a class="dependency" href="../../JobsRNShell/官网/index.html" target="_blank" rel="noopener noreferrer">@jobs-rn/shell 1.0.0</a></div></div><div class="dep-group external"><span class="dep-label">外援 · GitHub</span><div class="dep-links"><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-image-picker ~58.0.10</a><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-video ~58.0.14</a><a class="dependency" href="https://github.com/facebook/react" target="_blank" rel="noopener noreferrer">react 19.3.0</a><a class="dependency" href="https://github.com/facebook/react-native" target="_blank" rel="noopener noreferrer">react-native 0.88.1</a><a class="dependency" href="https://github.com/AppAndFlow/react-native-safe-area-context" target="_blank" rel="noopener noreferrer">react-native-safe-area-context ~5.11.1</a></div></div></div></div>
+<p id="storage"><b>数据库与版本</b><span>添加后的资源 URI 由系统选择器提供，需要持久化时由宿主复制并管理。Demo 数据只保留在当前页面。</span></p></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>公开接口</h3><ul><li><code>MediaGridItem</code> 的 <code>id</code> 支持数字或字符串，图像可传 <code>image</code> 或 <code>uri</code>，视频传 <code>video</code>，可同时提供图片封面。<code>editing</code> 默认关闭。包沿用 <code>@jobs-rn/shell</code> 的语言和主题，自带照片来源菜单。</li><li>三列最多 <code>maximumItems</code>（9 项）。编辑模式末尾显示添加格，长按振动后拖动换位或移入删除区。删除直接更新列表。只读模式点按或长按打开黑底横滑预览，支持图片双指缩放、上下拖动退出、页码指示和视频默认静音。</li><li>点「相机」时才请求授权。拒绝后提示到系统设置允许访问，选择器异常时按宿主语言提示。重复点按只启动一次选择。取消选择保留原列表，退出编辑或离页后忽略尚未返回的授权和选择结果。</li><li>打开来源菜单或拖动媒体时切换主题，遮罩、菜单、拖动缩略图底色和删除区同步更新，保留菜单与拖动状态。全屏预览保持黑底，叠在媒体上的播放标记保持白色。</li></ul><h3>宿主调用</h3><p>调用方见<a href="../../JobsRNSocial/src/Sections/basic-navigation/MediaGridDemo.tsx" target="_blank" rel="noopener noreferrer">九宫格 Demo</a>、<a href="../../JobsRNSocial/src/Sections/basic-navigation/Moments.tsx" target="_blank" rel="noopener noreferrer">朋友圈</a>。</p></div><div><h3>接入与调用</h3><p>在工程根目录执行 <code>npm ci</code>，从应用源码按包名导入。编辑结果需要宿主通过 <code>onChange</code> 回写。</p>
+<div class="code"><details open><summary>tsx</summary><pre><code>import { JobsMediaGrid, type MediaGridItem } from '@jobs-rn/media-grid';
+import { useState } from 'react';
+
+export function Editor() {
+  const [items, setItems] = useState&lt;MediaGridItem[]&gt;([]);
+  return &lt;JobsMediaGrid items={items} editing onChange={setItems} /&gt;;
+}</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+</div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="宿主媒体数组与主题 → JobsMediaGrid → 编辑手势与画廊 → 相机授权、系统选择器和视频播放器" viewBox="0 0 308 266"><g transform="translate(154,25)">
+
+      <rect x="-152" y="-23" width="304" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">宿主媒体数组与主题</text></g><g transform="translate(154,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-152" y="-23" width="304" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">JobsMediaGrid</text></g><g transform="translate(154,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-152" y="-23" width="304" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">编辑手势与画廊</text></g><g transform="translate(154,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-152" y="-23" width="304" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">相机授权、系统选择器和视频播放器</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;宿主媒体数组与主题&quot;] --&gt; B[&quot;JobsMediaGrid&quot;]
+    B --&gt; C[&quot;编辑手势与画廊&quot;]
+    C --&gt; D[&quot;相机授权、系统选择器和视频播放器&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>调用流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="调用流程，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="选择添加或拖动删除 → 检查剩余数量、授权和选择结果或删除落点 → 有效编辑才触发 onChange → 宿主回写数组" viewBox="0 0 359 266"><g transform="translate(179.5,25)">
+
+      <rect x="-177.5" y="-23" width="355" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">选择添加或拖动删除</text></g><g transform="translate(179.5,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-177.5" y="-23" width="355" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">检查剩余数量、授权和选择结果或删除落点</text></g><g transform="translate(179.5,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-177.5" y="-23" width="355" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">有效编辑才触发 onChange</text></g><g transform="translate(179.5,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-177.5" y="-23" width="355" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">宿主回写数组</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    A[&quot;选择添加或拖动删除&quot;] --&gt; B[&quot;检查剩余数量、授权和选择结果或删除落点&quot;]
+    B --&gt; C[&quot;有效编辑才触发 onChange&quot;]
+    C --&gt; D[&quot;宿主回写数组&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>工程接入评估</strong><div class="total">78<small> / 100</small></div><div class="rubric">2026-12-27 按本仓 1.0.0 源码与接入条件评估，运行结果另见<a href="../../../.项目相关报告/RN App 骨架资产盘点.md" target="_blank" rel="noopener noreferrer">资产盘点</a>。</div></div>
+<div><div class="row"><strong>接口</strong><span class="points">25 / 25</span><div>媒体类型区分 URI、图片和视频，编辑结果有明确回调。</div></div><div class="row"><strong>接入</strong><span class="points">20 / 20</span><div>九宫格 Demo按包名使用公开入口，示例与入参同源。</div></div><div class="row"><strong>维护</strong><span class="points">15 / 15</span><div>包清单、用法、架构图、流程图和验收步骤齐备。</div></div><div class="row"><strong>复用条件</strong><span class="points">18 / 25</span><div><mark>媒体输入和编辑回调独立，受九项上限、原生权限与临时路径生命周期限制。</mark></div></div><div class="row"><strong>真机证据</strong><span class="points">0 / 15</span><div><mark>待验。在第九项添加视频，测试拖动换位、删除、切回只读、静音播放与退出。</mark></div></div></div></div>
+<div class="validation"><h3>验收</h3><p>在根目录核对本包与官网，依赖解析失败时先检查工作区软链接、锁文件及宿主版本。</p>
+<div class="code"><details open><summary>shell</summary><pre><code>npm run check:packages -- @jobs-rn/media-grid
+npm run test:packages
+npm run check:sites</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+<p>2026-12-27 在 <a href="https://www.apple.com/macos/" target="_blank" rel="noopener noreferrer"><strong>MacOS</strong></a> 27.3.1 arm64、<a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> 26.15.1 运行<a href="../../../Tests/runtime-ui.test.mjs" target="_blank" rel="noopener noreferrer">本包用例</a>，4 项通过，失败与跳过均为 0。覆盖九项显示与新增上限、来源菜单和第九项视频拖动时的浅色 → 深色 → 浅色切换、松手删除、11 种语言的相机拒绝提示、取消重试、重复点按、空结果、异常和离页回调。原生视图、授权、选择器、长按计时和画廊由测试替身提供。包类型检查及独立接入示例编译通过。</p>
+<p>包内可运行 <code>npm run typecheck</code>。源码或依赖变化后，在目标设备复测以下场景，单独记录平台、失败与跳过项。在第九项添加视频，测试拖动换位、删除、切回只读、静音播放与退出。</p></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>@jobs-rn/media-grid · 1.0.0</span><span>Three.js r180 · Mermaid</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+</body></html>

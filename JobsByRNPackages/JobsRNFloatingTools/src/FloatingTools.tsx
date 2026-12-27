@@ -1,22 +1,31 @@
-import { useEnvironment } from '@jobs-rn/shell';
 import { useAudioPlayer } from 'expo-audio';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Easing, type GestureResponderEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { actionInset, actionSize, clockDragPosition, clockFrame, clockGesture, nearestDock, type ClockDock, type ClockPress } from './clockGesture';
 
-const tapSound = require('../Assets/fuse-press.wav') as number;
-const clockHoldMs = 450;
-const clockDragDistance = 8;
+const defaultColors = {
+  floatingClock: '#1565C0', floatingJump: '#AA129C', floatingTimer: '#AC4900', accentText: '#FFFFFF',
+};
 
-export function FloatingTools({ active, interactive, showClock, top, bottom, onClock, onBounce }: {
+export type FloatingToolsProps = {
+  colors?: typeof defaultColors;
+  tapSound: number;
+  t: (key: string) => string;
+  onHideClock: () => void;
   active: boolean;
   interactive: boolean;
   showClock: boolean;
   top: number;
   bottom: number;
+  clockBottom?: number;
   onClock: () => void;
+  onClockHeightChange?: (height: number) => void;
   onBounce: (selected: boolean) => void;
-}) {
-  const { t, update } = useEnvironment();
+};
+
+export function FloatingTools({
+  colors = defaultColors, active, interactive, showClock, top, bottom, clockBottom = bottom, onClock, onClockHeightChange, onHideClock, onBounce, tapSound, t,
+}: FloatingToolsProps) {
   const [clock, setClock] = useState(new Date());
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
@@ -25,16 +34,15 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   const [foreground, setForeground] = useState(AppState.currentState === 'active');
   const [bounds, setBounds] = useState({ width: 0, height: 0 });
   const [clockSize, setClockSize] = useState({ width: 0, height: 0 });
-  const [clockOrigin, setClockOrigin] = useState<{ right: boolean; y: number }>();
-  const clockPress = useRef<{
-    x: number; y: number; start: number; dragging: boolean;
-  } | undefined>(undefined);
+  const [clockOrigin, setClockOrigin] = useState<ClockDock>();
+  const clockPress = useRef<ClockPress | undefined>(undefined);
   const offset = useRef(new Animated.ValueXY()).current;
-  const minX = 12;
-  const maxX = Math.max(minX, bounds.width - clockSize.width - 12);
-  const maxY = Math.max(0, bounds.height - bottom - clockSize.height);
-  const clockX = clockOrigin ? (clockOrigin.right ? maxX : minX) : Math.min(maxX, 15);
-  const clockY = Math.min(maxY, Math.max(0, clockOrigin?.y ?? top));
+  const area = { width: bounds.width, height: Math.max(0, bounds.height - clockBottom) };
+  const { left: clockX, top: clockY, maxX, maxY } = clockFrame(clockSize, area, top, clockOrigin, bottom - clockBottom);
+
+  useEffect(() => {
+    onClockHeightChange?.(active && showClock && !clockOrigin ? clockSize.height : 0);
+  }, [active, showClock, clockOrigin, clockSize.height, onClockHeightChange]);
 
   function cancelClockPress() {
     clockPress.current = undefined;
@@ -44,23 +52,19 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   function handleClockPress({ nativeEvent }: GestureResponderEvent, released: boolean) {
     const press = clockPress.current;
     if (!press) return;
-    const dx = nativeEvent.pageX - press.x;
-    const dy = nativeEvent.pageY - press.y;
-    const held = nativeEvent.timestamp - press.start >= clockHoldMs;
-    if (!press.dragging && Math.hypot(dx, dy) > clockDragDistance) {
-      if (!held) return cancelClockPress();
+    const action = clockGesture(press, nativeEvent);
+    if (action.kind === 'cancel') return cancelClockPress();
+    if (action.kind === 'drag') {
       press.dragging = true;
-    }
-    const x = Math.max(minX, Math.min(clockX + dx, maxX));
-    const y = Math.max(0, Math.min(clockY + dy, maxY));
-    if (!released) {
-      if (press.dragging) offset.setValue({ x: x - clockX, y: y - clockY });
+      const { left, top } = clockDragPosition(clockX + action.dx, clockY + action.dy, maxX, maxY);
+      if (!released) return offset.setValue({ x: left - clockX, y: top - clockY });
+      cancelClockPress();
+      setClockOrigin(nearestDock(left, top, clockSize, area));
       return;
     }
-
+    if (!released) return;
     cancelClockPress();
-    if (press.dragging) setClockOrigin({ right: x >= (minX + maxX) / 2, y });
-    else if (held) update({ showClock: false });
+    if (action.kind === 'hide') onHideClock();
     else onClock();
   }
 
@@ -69,7 +73,7 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   }, [active, interactive, showClock, foreground]);
   useEffect(() => {
     cancelClockPress();
-  }, [bounds.width, bounds.height]);
+  }, [bounds.width, bounds.height, bottom, clockBottom, clockSize.width, clockSize.height, top]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => setForeground(state === 'active'));
     return () => sub.remove();
@@ -102,10 +106,10 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
       {active && showClock && bounds.height > 0 && (
         <Animated.View style={{
           position: 'absolute', top: clockY, left: clockX, transform: offset.getTranslateTransform(),
-          maxWidth: Math.max(115, bounds.width - 30),
+          maxWidth: Math.max(0, bounds.width - 30),
         }}>
           <View
-            accessible accessibilityRole="button" accessibilityLabel={t('当前时间')} testID="floating-clock" style={styles.clock}
+            accessible accessibilityRole="button" accessibilityLabel={t('当前时间')} testID="floating-clock" style={[styles.clock, { backgroundColor: colors.floatingClock }]}
             accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={onClock}
             onLayout={({ nativeEvent }) => setClockSize(nativeEvent.layout)}
             onStartShouldSetResponder={() => true}
@@ -115,21 +119,22 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
             onResponderStart={({ nativeEvent }) => { if (nativeEvent.touches.length > 1) cancelClockPress(); }}
             onResponderMove={(event) => handleClockPress(event, false)}
             onResponderRelease={(event) => handleClockPress(event, true)}
+            onResponderTerminationRequest={() => !clockPress.current}
             onResponderTerminate={cancelClockPress}
           >
-            <Text style={styles.clockTitle}>{t('当前时间')}</Text>
-            <Text style={styles.clockValue}>{clock.toLocaleTimeString('en-GB', { hour12: false })}</Text>
+            <Text style={[styles.clockTitle, { color: colors.accentText }]}>{t('当前时间')}</Text>
+            <Text style={[styles.clockValue, { color: colors.accentText }]}>{clock.toLocaleTimeString('en-GB', { hour12: false })}</Text>
           </View>
         </Animated.View>
       )}
       {active && <>
-      <FuseButton bottom={bottom} active={foreground && interactive} onTap={() => {
+      <FuseButton colors={colors} bottom={bottom} active={foreground && interactive} tapSound={tapSound} t={t} onTap={() => {
         selected.current = !selected.current;
         onBounce(selected.current);
       }} />
-      <Animated.View style={[styles.position, { right: 10, bottom, transform: [{ rotate: rotation.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t(running ? '暂停计时' : '继续计时')} onPress={() => setRunning(!running)} style={[styles.round, styles.spin]}>
-          <Text style={styles.roundText}>{seconds}</Text>
+      <Animated.View style={[styles.position, { right: actionInset, bottom, transform: [{ rotate: rotation.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }]}>
+        <Pressable testID="floating-timer" accessibilityRole="button" accessibilityLabel={t(running ? '暂停计时' : '继续计时')} onPress={() => setRunning(!running)} style={[styles.round, { backgroundColor: colors.floatingTimer }]}>
+          <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.roundText, { color: colors.accentText }]}>{seconds}</Text>
         </Pressable>
       </Animated.View>
       </>}
@@ -137,8 +142,9 @@ export function FloatingTools({ active, interactive, showClock, top, bottom, onC
   );
 }
 
-function FuseButton({ bottom, active, onTap }: { bottom: number; active: boolean; onTap: () => void }) {
-  const { t } = useEnvironment();
+type FuseButtonProps = Pick<FloatingToolsProps, 'colors' | 'bottom' | 'active' | 'tapSound' | 't'> & { onTap: () => void };
+
+function FuseButton({ colors = defaultColors, bottom, active, onTap, tapSound, t }: FuseButtonProps) {
   const audio = useAudioPlayer(tapSound);
   const holding = useRef(false);
   const scale = useRef(new Animated.Value(1)).current;
@@ -174,57 +180,55 @@ function FuseButton({ bottom, active, onTap }: { bottom: number; active: boolean
   };
 
   return (
-    <Animated.View style={[styles.position, { left: 15, bottom, transform: [{ scale }] }]}>
+    <Animated.View style={[styles.position, { left: actionInset, bottom, transform: [{ scale }] }]}>
       <Pressable accessibilityRole="button" accessibilityLabel={t('弹跳按钮')}
         delayLongPress={800} testID="floating-fuse" disabled={!active}
         onLongPress={ignite} onPressOut={extinguish} onPress={() => {
           void audio.seekTo(0).then(() => audio.play()).catch(() => {});
           onTap();
         }}
-        style={[styles.round, styles.bounce]}>
-        <Text style={styles.roundText}>{t('按')}</Text>
-        <FuseRing progress={progress} opacity={opacity} />
+        style={[styles.round, { backgroundColor: colors.floatingJump }]}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.roundText, { color: colors.accentText }]}>{t('按')}</Text>
+        <FuseRing color={colors.accentText} progress={progress} opacity={opacity} />
       </Pressable>
     </Animated.View>
   );
 }
 
-function FuseRing({ progress, opacity }: { progress: Animated.Value; opacity: Animated.Value }) {
+function FuseRing({ color, progress, opacity }: { color: string; progress: Animated.Value; opacity: Animated.Value }) {
   const rotation = (inputRange: number[], end: string) => ({
     rotate: progress.interpolate({ inputRange, outputRange: ['0deg', end], extrapolate: 'clamp' }),
   });
   return (
     <Animated.View pointerEvents="none" style={[styles.ring, { opacity }]}>
-      <View style={[styles.ringStroke, styles.ringTrack]} />
+      <View style={[styles.ringStroke, { borderColor: color }, styles.ringTrack]} />
       <View style={[styles.halfRing, styles.rightHalf]}>
         <Animated.View style={[styles.ringRotor, styles.rightRotor, { transform: [rotation([0, 0.5], '180deg')] }]}>
-          <View style={[styles.halfRing, styles.leftHalf]}><View style={[styles.ringStroke, styles.leftStroke]} /></View>
+          <View style={[styles.halfRing, styles.leftHalf]}><View style={[styles.ringStroke, { borderColor: color }, styles.leftStroke]} /></View>
         </Animated.View>
       </View>
       <View style={[styles.halfRing, styles.leftHalf]}>
         <Animated.View style={[styles.ringRotor, { transform: [rotation([0.5, 1], '180deg')] }]}>
-          <View style={[styles.halfRing, styles.rightHalf]}><View style={[styles.ringStroke, styles.rightStroke]} /></View>
+          <View style={[styles.halfRing, styles.rightHalf]}><View style={[styles.ringStroke, { borderColor: color }, styles.rightStroke]} /></View>
         </Animated.View>
       </View>
       <Animated.View style={[styles.ringRotor, { transform: [rotation([0, 1], '360deg')] }]}>
-        <View style={styles.ringCap} />
+        <View style={[styles.ringCap, { backgroundColor: color }]} />
       </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  clock: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 10, alignItems: 'center', backgroundColor: '#1565C0' },
-  clockTitle: { color: 'white', fontSize: 16 },
-  clockValue: { color: 'white', fontSize: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  clock: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, alignItems: 'center' },
+  clockTitle: { fontSize: 18, fontWeight: '700', textAlign: 'center' },
+  clockValue: { fontSize: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
   position: { position: 'absolute' },
-  round: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center' },
-  bounce: { backgroundColor: '#D60ADB' },
-  spin: { backgroundColor: '#FF8900' },
-  roundText: { color: 'white', fontSize: 17 },
+  round: { width: actionSize, height: actionSize, borderRadius: actionSize / 2, alignItems: 'center', justifyContent: 'center' },
+  roundText: { fontSize: 17 },
   ring: { position: 'absolute', left: 1, top: 1, width: 48, height: 48 },
-  ringStroke: { position: 'absolute', width: 48, height: 48, borderRadius: 24, borderWidth: 4, borderColor: '#FFFFFF' },
-  ringTrack: { borderColor: '#FFFFFF38' },
+  ringStroke: { position: 'absolute', width: 48, height: 48, borderRadius: 24, borderWidth: 4 },
+  ringTrack: { opacity: 0.22 },
   halfRing: { position: 'absolute', width: 24, height: 48, top: 0, overflow: 'hidden' },
   leftHalf: { left: 0 },
   rightHalf: { left: 24 },
@@ -232,5 +236,5 @@ const styles = StyleSheet.create({
   rightRotor: { left: -24 },
   leftStroke: { left: 0 },
   rightStroke: { left: -24 },
-  ringCap: { position: 'absolute', top: 0, left: 22, width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFFFF' },
+  ringCap: { position: 'absolute', top: 0, left: 22, width: 4, height: 4, borderRadius: 2 },
 });

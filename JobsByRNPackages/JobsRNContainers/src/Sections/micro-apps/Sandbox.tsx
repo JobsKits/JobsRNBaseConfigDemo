@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useEnvironment } from '@jobs-rn/shell';
-import { Lab, LabAction, LabStageText, useLabLog, useLabText } from '../../lab';
+import { formatLocale, useEnvironment } from '@jobs-rn/shell';
+import { type LabMessage, Lab, LabAction, LabStageText, useLabLog, useLabText } from '../../lab';
 import { DraftStore } from '../../storage';
 
 type Module = 'module-a' | 'module-b';
@@ -12,7 +12,7 @@ export function Sandbox() {
   const sequence = useRef(0);
   const { locale } = useEnvironment();
   const t = useLabText();
-  const { entries, record } = useLabLog(t('当前目录'));
+  const { entries, record } = useLabLog(t => t('当前目录'));
   const next = active === 'module-a' ? 'module-b' : 'module-a';
 
   useEffect(() => {
@@ -21,21 +21,21 @@ export function Sandbox() {
       setDirectory(store.uri);
       setDraft(store.read());
     } catch (error) {
-      record(String(error));
+      record(t => t(error instanceof Error ? error.message : String(error)));
     }
   }, [record]);
 
-  const perform = (namespace: Module, action: (store: DraftStore) => string) => {
+  const perform = (namespace: Module, action: (store: DraftStore) => LabMessage) => {
     try {
       const store = new DraftStore(namespace);
       const message = action(store);
       const current = store.read();
       setDirectory(store.uri);
       setDraft(current);
-      record(`${message}\n${namespace}：${current ?? t('暂无草稿，点击写入后重新读取。')}`);
+      record(t => `${message(t)}\n${namespace}：${current ?? t('暂无草稿，点击写入后重新读取。')}`);
       return true;
     } catch (error) {
-      record(t(error instanceof Error ? error.message : String(error)));
+      record(t => t(error instanceof Error ? error.message : String(error)));
       return false;
     }
   };
@@ -48,24 +48,27 @@ export function Sandbox() {
       actions={
         <>
           <LabAction title={t('切换到 %@', next)} testID="lab.sandboxSwitch" onPress={() => {
-            if (perform(next, () => t('当前目录'))) setActive(next);
+            if (perform(next, () => t => t('当前目录'))) setActive(next);
           }} />
           <LabAction title={t('写入当前模块草稿')} testID="lab.sandboxWrite" onPress={() => {
             perform(active, store => {
               sequence.current += 1;
-              const date = new Date().toLocaleString(locale);
+              const date = new Date().toLocaleString(formatLocale(locale));
               store.write(t('%@ 的草稿 #%d，保存于 %@', active, sequence.current, date));
-              return t('写入成功：%@ / draft.txt', active);
+              return t => t('写入成功：%@ / draft.txt', active);
             });
           }} />
-          <LabAction title={t('重新读取当前模块')} testID="lab.sandboxRead" onPress={() => perform(active, () => t('当前目录'))} />
+          <LabAction title={t('重新读取当前模块')} testID="lab.sandboxRead" onPress={() => perform(active, () => t => t('当前目录'))} />
           <LabAction title={t('测试拒绝：../module-b/draft.txt')} testID="lab.sandboxEscape" onPress={() => {
-            perform(active, store => store.read('../module-b/draft.txt') ?? '');
+            perform(active, store => {
+              const value = store.read('../module-b/draft.txt');
+              return () => value ?? '';
+            });
           }} />
           <LabAction title={t('清空当前模块草稿')} testID="lab.sandboxReset" onPress={() => {
             perform(active, store => {
               store.reset();
-              return t('已清空 %@，其它模块不受影响。', active);
+              return t => t('已清空 %@，其它模块不受影响。', active);
             });
           }} />
         </>

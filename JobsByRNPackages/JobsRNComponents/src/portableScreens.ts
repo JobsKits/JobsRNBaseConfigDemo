@@ -1,5 +1,5 @@
 import { createElement, type ComponentType } from 'react';
-import type { ColorsProps } from './Controls';
+import type { ColorsProps } from '@jobs-rn/controls';
 import { AnimatedNumbersDemo, MultiTimerDemo, TimerManagerDemo, WorkerDemo } from './Sections/timers/AdvancedTimers';
 import { CardStackDemo, DockingDemo, LikeDemo, WalletDemo } from './Sections/visual-effects/Effects';
 import { ImageLoadingDemo, ImageRotationDemo } from './Sections/shared/MediaEffects';
@@ -12,7 +12,7 @@ import { ClockDemo, CountdownDemo, FuseDemo, ProgressDemo, TimerDemo } from './S
 export const portableScreens: Readonly<Record<string, ComponentType<ColorsProps>>> = {
   JobsImageRotationDemoVC: ImageRotationDemo,
   PicLoadDemoVC: ImageLoadingDemo,
-  AnimatedButtonNumberDemoVC: ({ colors }) => createElement(AnimatedNumbersDemo, { colors, button: true }),
+  AnimatedButtonNumberDemoVC: props => createElement(AnimatedNumbersDemo, { ...props, button: true }),
   AnimationEffectLabelDemoVC: AnimatedNumbersDemo,
   ClockDemoVC: ClockDemo,
   JobsButtonDemoVC: ButtonLayoutDemo,
@@ -27,7 +27,7 @@ export const portableScreens: Readonly<Record<string, ComponentType<ColorsProps>
   JobsLabelRotationDemoVC: LabelRotationDemo,
   JobsLongPressLikeDemoVC: LikeDemo,
   JobsMultiTimerTableDemoVC: MultiTimerDemo,
-  JobsProgressDemoVC: ({ colors }) => createElement(ProgressDemo, { colors, custom: true }),
+  JobsProgressDemoVC: props => createElement(ProgressDemo, { ...props, custom: true }),
   JobsSwiftGraphicCaptchaDemoVC: GraphicCaptchaDemo,
   JobsSysProgressDemoVC: ProgressDemo,
   JobsTimerMgrDemoVC: TimerManagerDemo,

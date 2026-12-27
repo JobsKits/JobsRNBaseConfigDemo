@@ -120,7 +120,9 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
           style={({ pressed }) => [styles.drawerRow, pressed && { backgroundColor: colors.surface }]}
         >
           <SystemSymbol name={symbol} fallback={fallback} size={24} color={colors.drawerIcon} />
-          <Text style={[styles.drawerRowTitle, { color: colors.text }]}>{t(title)}</Text>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} ellipsizeMode="tail" style={[styles.drawerRowTitle, { color: colors.text }]}>
+            {t(title)}
+          </Text>
           <SystemSymbol name="chevron.right" fallback="chevron-forward" size={13} color={colors.disclosure} />
         </Pressable>
       ))}
@@ -143,5 +145,5 @@ const styles = StyleSheet.create({
   drawerIcon: { width: 52, height: 52, borderRadius: 12 },
   drawerDate: { maxWidth: '100%', fontSize: 12, fontVariant: ['tabular-nums'], textAlign: 'center' },
   drawerRow: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8, gap: 16 },
-  drawerRowTitle: { flex: 1, fontSize: 15 },
+  drawerRowTitle: { flex: 1, minWidth: 0, fontSize: 15 },
 });

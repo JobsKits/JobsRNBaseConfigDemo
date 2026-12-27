@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "Подключение к тестовому серверу WebSocket в локальной сети.",
+    "NSPhotoLibraryUsageDescription": "Выбор фото и видео для демонстрации.",
+    "NSCameraUsageDescription": "Съёмка фото и видео для демонстрации.",
+    "NSMicrophoneUsageDescription": "Запись звука и видео со звуком для демонстрации.",
+    "NSMotionUsageDescription": "Отображение положения и движения устройства."
+  }
+}

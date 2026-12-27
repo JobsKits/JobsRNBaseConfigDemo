@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Action, type DemoColors } from './Controls';
+import { Action, type DemoColors } from '@jobs-rn/controls';
 
 export type JobsAuthMode = 'login' | 'register' | 'recovery';
 export type JobsAuthSubmit = { mode: JobsAuthMode; account: string; password: string; remember: boolean };
@@ -60,6 +60,7 @@ function Input({ colors, t, name, label, text, onChange, error, secret, disabled
           backgroundColor: colors.background, transform: [{ translateX: shake }] },
       ]}>
         <TextInput
+          keyboardAppearance={colors.keyboardAppearance}
           testID={`jobs.auth.${name}`}
           accessibilityLabel={label}
           placeholder={label}
@@ -93,10 +94,10 @@ function Input({ colors, t, name, label, text, onChange, error, secret, disabled
 }
 
 export function JobsAuthDoor({
-  colors, t, variant = '1', suggestions = [], minimumPasswordLength = 4, onRememberChange, onModeFeedback, submit,
+  colors, t = value => value, variant = '1', suggestions = [], minimumPasswordLength = 4, onRememberChange, onModeFeedback, submit,
 }: {
   colors: DemoColors;
-  t: Translate;
+  t?: Translate;
   variant?: '1' | '2';
   suggestions?: readonly JobsAuthSuggestion[];
   minimumPasswordLength?: number;

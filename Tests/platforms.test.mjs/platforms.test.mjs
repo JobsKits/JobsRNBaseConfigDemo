@@ -42,6 +42,10 @@ for (const [key, platform, adapter, nativeFile] of targets) {
     const files = [...graph.dependencies.keys()];
     assert(files.includes(path.join(root, 'Platforms/shared/App.tsx')));
     assert(files.includes(path.join(root, 'JobsByRNPackages/JobsRNComponents/src/portableScreens.ts')));
+    assert(files.includes(path.join(root, 'JobsByRNPackages/JobsRNShell/src/locale.ts')));
+    assert(!files.includes(path.join(root, 'JobsByRNPackages/JobsRNShell/src/preferences.tsx')));
+    assert(files.includes(path.join(root, 'JobsByRNPackages/JobsRNControls/src/index.tsx')));
+    assert(files.includes(path.join(root, 'JobsByRNPackages/JobsRNTimers/src/index.ts')));
     assert(files.includes(path.join(modules, 'react/index.js')));
     assert(files.some(file => path.dirname(file) === path.join(modules, adapter)
         && /^index(\.[^.]+)?\.js$/.test(path.basename(file))));

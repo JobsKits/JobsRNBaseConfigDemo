@@ -19,6 +19,10 @@ export type DemoColors = {
   accentText: string;
   danger: string;
   success: string;
+  highlight?: string;
+  highlightText?: string;
+  overlay?: string;
+  keyboardAppearance?: TextInputProps['keyboardAppearance'];
 };
 
 export type ComponentRoute = {
@@ -28,8 +32,8 @@ export type ComponentRoute = {
   source?: string;
 };
 
-export type ComponentDemoProps = ComponentRoute & { colors: DemoColors };
-export type ColorsProps = { colors: DemoColors };
+export type ColorsProps = { colors: DemoColors; locale?: string; t?: (value: string) => string };
+export type ComponentDemoProps = ComponentRoute & ColorsProps;
 
 export const styles = StyleSheet.create({
   page: { flex: 1 },
@@ -79,6 +83,7 @@ export function Field({ colors, style, ...props }: TextInputProps & ColorsProps)
   return (
     <TextInput
       style={[styles.field, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }, style]}
+      keyboardAppearance={colors.keyboardAppearance}
       selectionColor={colors.accent}
       placeholderTextColor={colors.muted}
       {...props}
@@ -97,8 +102,10 @@ type ButtonProps = ColorsProps & {
 };
 
 export function Action({ colors, title, onPress, onLongPress, disabled, secondary, selected, testID }: ButtonProps) {
-  const fill = secondary && !selected ? colors.surface : colors.accent;
-  const foreground = secondary && !selected ? colors.accent : colors.accentText;
+  const outlined = secondary && !selected;
+  const tint = disabled ? colors.muted : colors.accent;
+  const fill = outlined ? colors.surface : tint;
+  const foreground = outlined ? tint : colors.accentText;
   return (
     <Pressable
       testID={testID}
@@ -110,8 +117,8 @@ export function Action({ colors, title, onPress, onLongPress, disabled, secondar
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: fill, borderColor: colors.border },
-        secondary && !selected && { borderWidth: StyleSheet.hairlineWidth },
-        (pressed || disabled) && { opacity: disabled ? 0.55 : 0.78 },
+        outlined && { borderWidth: StyleSheet.hairlineWidth },
+        pressed && !disabled && { transform: [{ scale: 0.97 }] },
       ]}
     >
       <Text style={{ color: foreground, textAlign: 'center', fontSize: 15, fontWeight: '600' }}>{title}</Text>
@@ -119,7 +126,7 @@ export function Action({ colors, title, onPress, onLongPress, disabled, secondar
   );
 }
 
-export function Segmented<T extends string>({ colors, options, value, onChange }: ColorsProps & {
+export function Segmented<T extends string>({ colors, t, options, value, onChange }: ColorsProps & {
   options: readonly T[];
   value: T;
   onChange: (option: T) => void;
@@ -136,7 +143,7 @@ export function Segmented<T extends string>({ colors, options, value, onChange }
             onPress={() => onChange(option)}
             style={[styles.button, { flexGrow: 1, backgroundColor: selected ? colors.accent : colors.surface }]}
           >
-            <Text style={{ color: selected ? colors.accentText : colors.text, fontWeight: '500', textAlign: 'center' }}>{option}</Text>
+            <Text style={{ color: selected ? colors.accentText : colors.text, fontWeight: '500', textAlign: 'center' }}>{t ? t(option) : option}</Text>
           </Pressable>
         );
       })}

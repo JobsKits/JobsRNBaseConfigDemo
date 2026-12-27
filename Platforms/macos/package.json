@@ -7,6 +7,7 @@
     "node": ">=20.19.4"
   },
   "scripts": {
+    "postinstall": "node ../../Scripts/Tools/Dependencies/graph.mjs --postinstall",
     "start": "react-native start",
     "macos": "react-native run-macos",
     "pods": "pod install --project-directory=macos"

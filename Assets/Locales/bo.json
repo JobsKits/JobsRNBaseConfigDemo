@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "ཉེ་འཁོར་དྲ་རྒྱའི་ WebSocket དཔེ་སྟོན་ཞབས་ཞུ་འཕྲུལ་ཆས་ལ་སྦྲེལ།",
+    "NSPhotoLibraryUsageDescription": "དཔེ་སྟོན་ལ་མཁོ་བའི་པར་དང་བརྙན་ཐུང་འདེམས།",
+    "NSCameraUsageDescription": "དཔེ་སྟོན་ནང་པར་དང་བརྙན་ཐུང་ལེན།",
+    "NSMicrophoneUsageDescription": "དཔེ་སྟོན་ལ་སྒྲ་དང་སྒྲ་ལྡན་བརྙན་ཐུང་ཕབ་ལེན་བྱེད།",
+    "NSMotionUsageDescription": "དཔེ་སྟོན་ནང་སྒྲིག་ཆས་ཀྱི་ཁ་ཕྱོགས་དང་འགུལ་སྐྱོད་མངོན།"
+  }
+}

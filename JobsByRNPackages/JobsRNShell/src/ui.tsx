@@ -249,7 +249,7 @@ export function Panel({ open, anchor, height, children }: {
 
 const styles = StyleSheet.create({
   header: { minHeight: 62, paddingVertical: 6, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', columnGap: 6 },
-  compactHeader: { minHeight: 54, paddingVertical: 2 },
+  compactHeader: { minHeight: 44, paddingVertical: 0 },
   compactHeaderTitle: { fontWeight: '500' },
   compactHeaderSubtitle: { fontSize: 10 },
   headerSide: { flexBasis: 60, alignItems: 'center', justifyContent: 'center' },

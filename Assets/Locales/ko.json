@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "NSLocalNetworkUsageDescription": "로컬 네트워크의 WebSocket 데모 서버에 연결합니다.",
+    "NSPhotoLibraryUsageDescription": "데모에 사용할 사진과 동영상을 선택합니다.",
+    "NSCameraUsageDescription": "데모에서 사진과 동영상을 촬영합니다.",
+    "NSMicrophoneUsageDescription": "데모용 오디오와 소리가 포함된 동영상을 녹음하고 촬영합니다.",
+    "NSMotionUsageDescription": "기기의 방향과 움직임을 데모에 표시합니다."
+  }
+}

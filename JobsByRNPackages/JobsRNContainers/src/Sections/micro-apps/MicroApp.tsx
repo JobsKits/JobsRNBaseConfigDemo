@@ -1,28 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import WebView, { type WebViewMessageEvent } from 'react-native-webview';
 import { useEnvironment } from '@jobs-rn/shell';
-import { Lab, LabAction, useLabLog, useLabText } from '../../lab';
-import { bridgeOrigin, localWebOptions, localWebURL, microAppHTML } from '../../pages';
+import { LabFrame, useLabFrame } from '../../LabFrame';
+import { type LabMessage, Lab, LabAction, useLabLog, useLabText } from '../../lab';
+import { bridgeOrigin, labPalette, labSource, microAppHTML } from '../../pages';
 import { DraftStore } from '../../storage';
 
 export const microAppID = 'jobs.learning.microapp';
 export const microAppPackage = { version: '1.0.0', entry: 'microapp.html', html: microAppHTML };
-const webSource = { html: microAppPackage.html, baseUrl: bridgeOrigin };
 
-type BridgeResult = { ok: boolean; message: string };
+type BridgeResult = { ok: boolean; message: LabMessage };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export function MicroApp() {
-  const web = useRef<WebView<unknown>>(null);
+  const web = useLabFrame();
   const [generation, setGeneration] = useState(0);
   const [ready, setReady] = useState(false);
-  const { dark, locale } = useEnvironment();
+  const [reply, setReply] = useState<BridgeResult>();
+  const { colors, dark, locale } = useEnvironment();
+  const [webSource] = useState(() => labSource(microAppPackage.html, bridgeOrigin, dark, colors));
   const t = useLabText();
-  const { entries, record } = useLabLog(t('等待本地微应用加载；允许 getHostInfo / saveDraft 两项能力。'));
+  const { entries, record } = useLabLog(t => t('等待本地微应用加载；允许 getHostInfo / saveDraft 两项能力。'));
 
   useEffect(() => {
     if (!ready) return;
@@ -34,20 +35,21 @@ export function MicroApp() {
       save: t('保存草稿'),
       waiting: t('等待宿主调用'),
     };
-    web.current?.injectJavaScript(
-      `window.applyLabAppearance(${JSON.stringify(dark)}, ${JSON.stringify(locale)}, ${JSON.stringify(text)}); true;`,
-    );
-  }, [dark, locale, ready, t]);
+    web.send('applyLabAppearance', dark, locale, text, labPalette(colors));
+  }, [colors, dark, locale, ready, t]);
 
-  const respond = ({ ok, message }: BridgeResult) => {
-    record(message);
-    web.current?.injectJavaScript(`window.receiveNative(${JSON.stringify({ ok, message })}); true;`);
+  useEffect(() => {
+    if (ready && reply) web.send('receiveNative', { ok: reply.ok, message: reply.message(t) });
+  }, [ready, reply, t]);
+
+  const respond = (result: BridgeResult) => {
+    record(result.message);
+    setReply(result);
   };
 
-  const receive = (event: WebViewMessageEvent) => {
-    const { url, data } = event.nativeEvent;
-    if (!localWebURL(url, bridgeOrigin) || data.length > 4096) {
-      record(t('已拒绝 Bridge：仅允许已注册本地微应用的主 frame。'));
+  const receive = (data: string, validOrigin: boolean) => {
+    if (!validOrigin || data.length > 4096) {
+      record(t => t('已拒绝 Bridge：仅允许已注册本地微应用的主 frame。'));
       return;
     }
 
@@ -55,43 +57,43 @@ export function MicroApp() {
     try {
       envelope = JSON.parse(data);
     } catch {
-      respond({ ok: false, message: t('已拒绝 Bridge：消息格式不正确。') });
+      respond({ ok: false, message: t => t('已拒绝 Bridge：消息格式不正确。') });
       return;
     }
 
     if (!isRecord(envelope) || typeof envelope.action !== 'string'
       || Object.keys(envelope).some(key => key !== 'action' && key !== 'payload')) {
-      respond({ ok: false, message: t('已拒绝 Bridge：消息格式不正确。') });
+      respond({ ok: false, message: t => t('已拒绝 Bridge：消息格式不正确。') });
       return;
     }
 
     const { action, payload } = envelope;
     if (action === 'getHostInfo') {
-      respond({ ok: true, message: t('Bridge 成功：React Native 宿主 / 教学微应用 v1 / %@ %@', Platform.OS, Platform.Version) });
+      respond({ ok: true, message: t => t('Bridge 成功：React Native 宿主 / 教学微应用 v1 / %@ %@', Platform.OS, Platform.Version) });
       return;
     }
 
     if (action !== 'saveDraft') {
-      respond({ ok: false, message: t('已拒绝 Bridge：%@ 不在能力白名单。', action) });
+      respond({ ok: false, message: t => t('已拒绝 Bridge：%@ 不在能力白名单。', action) });
       return;
     }
 
     if (!isRecord(payload) || Object.keys(payload).length !== 1 || typeof payload.text !== 'string'
       || !payload.text.length || Array.from(payload.text).length > 140) {
-      respond({ ok: false, message: t('已拒绝：草稿必须为 1–140 字文本。') });
+      respond({ ok: false, message: t => t('已拒绝：草稿必须为 1–140 字文本。') });
       return;
     }
 
     try {
       new DraftStore('microapp').write(payload.text);
-      respond({ ok: true, message: t('Bridge 成功：草稿已写入 microapp 命名空间。') });
+      respond({ ok: true, message: t => t('Bridge 成功：草稿已写入 microapp 命名空间。') });
     } catch (error) {
-      respond({ ok: false, message: t('Bridge 写入失败：%@', String(error)) });
+      respond({ ok: false, message: t => t('Bridge 写入失败：%@', String(error)) });
     }
   };
 
   const callHost = (action: string, payload: Record<string, unknown> = {}) => {
-    web.current?.injectJavaScript(`window.callHost(${JSON.stringify(action)}, ${JSON.stringify(payload)}); true;`);
+    web.send('callHost', action, payload);
   };
 
   return (
@@ -109,25 +111,24 @@ export function MicroApp() {
           <LabAction title={t('③ JS 提交错误草稿参数')} testID="lab.bridgeInvalid" disabled={!ready} onPress={() => callHost('saveDraft', { text: 42 })} />
           <LabAction title={t('重新加载业务包')} testID="lab.bridgeReload" onPress={() => {
             setReady(false);
+            setReply(undefined);
             setGeneration(current => current + 1);
           }} />
         </>
       }
       stage={
-        <WebView<unknown>
-          {...localWebOptions}
+        <LabFrame
           key={generation}
-          ref={web}
+          frame={web}
           source={webSource}
-          onLoadEnd={() => {
-            setReady(true);
-            record(t('本地微应用加载完成。'));
-          }}
-          onShouldStartLoadWithRequest={request => localWebURL(request.url, bridgeOrigin)}
-          onMessage={receive}
-          containerStyle={{ height: 285, flex: 0 }}
-          style={{ backgroundColor: 'transparent' }}
+          title={t('教学微应用 · v2')}
+          height={285}
           testID="lab.bridgeWeb"
+          onLoad={() => {
+            setReady(true);
+            record(t => t('本地微应用加载完成。'));
+          }}
+          onMessage={receive}
         />
       }
     />

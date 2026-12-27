@@ -1,5 +1,5 @@
 import { useEnvironment } from '@jobs-rn/shell';
-import { requireNativeModule } from 'expo';
+import { requireOptionalNativeModule } from 'expo';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ServiceScreen } from '../../ui';
@@ -24,7 +24,8 @@ type Database = { run(input: string): Promise<string> };
 
 async function call(account: Account, action: Action, page: number) {
   // Only look up the native extension when its page is opened.
-  const db = requireNativeModule<Database>('JobsMobileDBDemo');
+  const db = requireOptionalNativeModule<Database>('JobsMobileDBDemo');
+  if (!db) throw new Error('unavailable');
   const raw = await db.run(JSON.stringify({ account, action, page }));
   const result: Result | { ok: false; error: string } = JSON.parse(raw);
   if (!result.ok) throw new Error(result.error);
@@ -40,8 +41,13 @@ export function JobsMobileDBDemo() {
   const [account, setAccount] = useState<Account>('A');
   const [data, setData] = useState<Result>();
   const [busy, setBusy] = useState(true);
-  const [feedback, setFeedback] = useState('');
-  const [error, setError] = useState(false);
+  const [operation, setOperation] = useState<Exclude<Action, 'page'>>('status');
+  const [duration, setDuration] = useState<number>();
+  const [error, setError] = useState<string>();
+  const hint = error === 'seed_first' ? copy.seed : error === 'send_first' ? copy.send
+    : error === 'verification' ? copy.verification : error === 'unavailable' ? copy.unavailable : copy.failed;
+  const feedback = error ? hint : duration === undefined ? copy[operation] + ' …'
+    : [copy[operation], copy.verified, duration.toFixed(1) + ' ms'].join(' · ');
   const mounted = useRef(false);
   const running = useRef(false);
 
@@ -55,9 +61,9 @@ export function JobsMobileDBDemo() {
     if (running.current || !mounted.current) return;
     running.current = true;
     setBusy(true);
-    setError(false);
-    const label = action === 'page' ? copy.status : copy[action];
-    setFeedback(label + ' …');
+    setError(undefined);
+    setOperation(action === 'page' ? 'status' : action);
+    setDuration(undefined);
     if (target !== account) {
       setAccount(target);
       setData(undefined);
@@ -66,13 +72,12 @@ export function JobsMobileDBDemo() {
       const result = await call(target, action, page);
       if (!mounted.current) return;
       if (action !== 'bench') setData(result);
-      setFeedback([label, copy.verified, result.elapsedMs.toFixed(1) + ' ms'].join(' · '));
+      setDuration(result.elapsedMs);
     } catch (failure) {
       if (!mounted.current) return;
       const reason = failure instanceof Error ? failure.message : String(failure);
       setData(undefined);
-      setError(true);
-      setFeedback(reason === 'seed_first' ? copy.seed : reason === 'send_first' ? copy.send : reason);
+      setError(reason || 'failed');
     } finally {
       running.current = false;
       if (mounted.current) setBusy(false);
@@ -89,6 +94,7 @@ export function JobsMobileDBDemo() {
 
   function button(id: string, text: string, press: () => void, disabled = false, primary = false) {
     const blocked = busy || disabled;
+    const filled = primary && !blocked;
     return (
       <Pressable
         key={id}
@@ -101,13 +107,13 @@ export function JobsMobileDBDemo() {
         style={({ pressed }) => [
           styles.button,
           {
-            backgroundColor: primary ? colors.accent : colors.surface,
-            borderColor: primary ? colors.accent : colors.border,
-            opacity: blocked ? 0.55 : pressed ? 0.72 : 1,
+            backgroundColor: filled ? colors.accent : colors.surface,
+            borderColor: primary && (!blocked || id === account) ? colors.accent : colors.border,
+            transform: [{ scale: pressed ? 0.98 : 1 }],
           },
         ]}
       >
-        <Text style={[styles.label, { color: primary ? colors.accentText : id === 'reset' ? colors.danger : colors.text }]}>
+        <Text style={[styles.label, { color: blocked ? colors.muted : filled ? colors.accentText : id === 'reset' ? colors.danger : colors.text }]}>
           {text}
         </Text>
       </Pressable>
@@ -160,7 +166,7 @@ export function JobsMobileDBDemo() {
       </View>
       {data?.rows.map(row => (
         <View key={row.id} style={[styles.row, { borderBottomColor: colors.border }]}>
-          <Text style={[styles.body, { color: colors.text }]}>{row.body}</Text>
+          <Text style={[styles.body, { color: colors.text }]}>{row.id === 1001 && row.body === 'Offline #1001' ? copy.offline + ' #1001' : row.body}</Text>
           <Text style={{ color: row.state === 'pending' ? colors.accent : colors.muted }}>{copy[row.state]}</Text>
         </View>
       ))}

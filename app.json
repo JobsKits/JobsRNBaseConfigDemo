@@ -10,28 +10,60 @@
       "bundleIdentifier": "com.jobs.JobsRNBaseConfigDemo",
       "supportsTablet": true,
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "连接同一局域网内的 WebSocket 演示服务。"
+        "NSLocalNetworkUsageDescription": "Connect to the WebSocket demo server on your local network.",
+        "NSMotionUsageDescription": "Display device orientation and motion data in the demo."
       }
     },
     "android": {
       "package": "com.jobs.jobsrnbaseconfigdemo"
     },
     "plugins": [
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "zh-Hans",
+            "zh-Hant",
+            "en",
+            "ja",
+            "fr",
+            "es",
+            "de",
+            "ru",
+            "ko",
+            "tl",
+            "bo"
+          ],
+          "allowDynamicLocaleChangesAndroid": true
+        }
+      ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "从相册选择 Demo 图片。",
-          "cameraPermission": "在 Demo 中使用摄像头拍照。",
-          "microphonePermission": "使用麦克风录制 Demo 音频与视频。"
+          "photosPermission": "Choose photos and videos for the demo.",
+          "cameraPermission": "Take photos and videos in the demo.",
+          "microphonePermission": "Record audio and video with sound for the demo."
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "使用麦克风录制 Demo 音频与视频。"
+          "microphonePermission": "Record audio and video with sound for the demo."
         }
       ]
-    ]
+    ],
+    "locales": {
+      "zh-Hans": "./Assets/Locales/zh-Hans.json",
+      "zh-Hant": "./Assets/Locales/zh-Hant.json",
+      "en": "./Assets/Locales/en.json",
+      "ja": "./Assets/Locales/ja.json",
+      "fr": "./Assets/Locales/fr.json",
+      "es": "./Assets/Locales/es.json",
+      "de": "./Assets/Locales/de.json",
+      "ru": "./Assets/Locales/ru.json",
+      "ko": "./Assets/Locales/ko.json",
+      "tl": "./Assets/Locales/tl.json",
+      "bo": "./Assets/Locales/bo.json"
+    }
   }
 }

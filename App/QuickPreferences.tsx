@@ -6,6 +6,7 @@ export function ThemeOptions({ onSelect }: { onSelect: () => void }) {
   return themeModes.map(([id, icon, label]) => (
     <Pressable
       key={id}
+      testID={'jobs-rn-theme-' + id}
       accessibilityRole="radio"
       accessibilityState={{ selected: prefs.theme === id }}
       onPress={() => { update({ theme: id }); onSelect(); }}

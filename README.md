@@ -33,9 +33,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：121（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：130（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/)
 
 [**React Native**](https://reactnative.dev/) 跨端功能实验室。手机首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
+
+[组件总览官网](./JobsByRNPackages/官网/index.html) · [16 个私有包与接入示例](./JobsByRNPackages/README.md) · [数据库与版本](./JobsByRNPackages/官网/index.html#storage) · [工程维护规约](./AGENTS.md)
 
 ## 一、<span id="demo-guide">功能实验室导览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -45,14 +49,14 @@
 
 首页「微应用与容器技术学习 → [JobsRemoteKits](<./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/README.md>)」打开本机练习桌面。先试只看时点击，再允许操作 30 秒，最后收回并重试。无需连接外部服务。
 
-手机端默认显示可跳过的本地图片开屏，5 秒后进入功能实验室。默认展开首组，长按组头排序、长按条目置顶。点左上角或从首页左缘右滑可打开侧栏。右上角菜单提供搜索、批量展开或收缩和设置。搜索支持标题、组名和控制器 ID。左侧抽屉提供用户信息、崩溃日志、最近使用、设置与关于。[设置页](./App/Settings.tsx)可选择 Demo 列表或三标签入口，调整开屏、抽屉、悬浮时间、返回收缩、语言和文字样式。
+手机端默认显示可跳过的本地图片开屏，5 秒后进入功能实验室。默认展开首组，长按组头排序、长按条目置顶。点左上角或从首页左缘右滑可打开侧栏。右上角菜单提供搜索、批量展开或收缩和设置。搜索支持标题、组名和控制器 ID。左侧抽屉提供用户信息、崩溃日志、最近使用、设置与关于。五行标题各占一行，较长时缩小字号，空间仍不足时尾部省略，读屏保留完整标题。[设置页](./App/Settings.tsx)可选择 Demo 列表或三标签入口，调整开屏、抽屉、悬浮时间、返回收缩、语言和文字样式。
 
 | 想试的功能 | 在手机上怎么操作 | 与平台相关的实现 |
 | --- | --- | --- |
 | 容器通信 | 搜索「微应用」观察消息桥接，切换会话，核对草稿隔离与沙箱路径 | [JobsRNContainers](./JobsByRNPackages/JobsRNContainers/README.md) 的[微应用示例](./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/README.md)负责本地桥接与离线页面 |
 | 数据持久化 | 在「数据库」新增用户并重开，再按[消息演示](#jobs-mobile-db)核对重发与重复确认 | [用户数据库](./JobsByRNPackages/JobsRNServices/src/Sections/database/DatabaseUsersDemo.tsx)等示例以 [**SQLite**](https://www.sqlite.org/) 文件演示不同数据操作。目录沿用原生项目名称，JobsMobileDB 另通过本地原生模块访问数据库 |
 | 媒体与社交 | 在「九宫格」从相机或相册添加资源，长按后拖动换位或删除。进「朋友圈」预览图片和视频，切换点赞、评论 | [九宫格页面](./JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/MediaGridDemo.tsx) · [朋友圈](./JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/Moments.tsx)。两者共用[媒体九宫格](./JobsByRNPackages/JobsRNMediaGrid/README.md)，媒体和互动状态随页面释放 |
-| 消息与表单 | 在「消息」分别打开一般站内信和进阶系统消息，切换网格、多选、置顶。搜索 `JobsAppDoor` 体验认证表单 | [消息页](./JobsByRNPackages/JobsRNSocial/src/Sections/feature-pages/MessageListDemo.tsx) · [组件说明](./JobsByRNPackages/JobsRNComponents/README.md)。认证示例供本地交互练习 |
+| 消息与表单 | 在「消息」分别打开一般站内信和进阶系统消息，切换网格、多选、置顶。搜索 `JobsAppDoor` 体验认证表单 | [消息页](./JobsByRNPackages/JobsRNSocial/src/Sections/feature-pages/MessageListDemo.tsx) · [表单控件](./JobsByRNPackages/JobsRNControls/README.md)。认证示例供本地交互练习 |
 | 计时与控件 | 试倒计时、列表多计时器和进度条，观察暂停和重复点按的状态 | [Timers](./JobsByRNPackages/JobsRNComponents/src/Sections/timers/Timers.tsx) · [AdvancedTimers](./JobsByRNPackages/JobsRNComponents/src/Sections/timers/AdvancedTimers.tsx) |
 | 网络与设备 | 对照公共回显和本地样例，再与电脑进行双向收发。需相机、相册或传感器的入口按设备条件验证 | [服务模块](./JobsByRNPackages/JobsRNServices/README.md) · [网络示例](./JobsByRNPackages/JobsRNServices/src/Sections/networking/network.tsx) · [自动巡检](./Tests/Inspection/README.md) |
 
@@ -112,9 +116,13 @@ npm run ios
 
 `npm run ios` 和 `npm run android` 分别生成或使用原生工程并构建、安装和启动 App。[**iOS**](https://developer.apple.com/ios/) 使用自己的签名配置安装真机包。希望先生成可编辑的 [**Xcode**](https://developer.apple.com/xcode/)／[**Android Studio**](https://developer.android.com/studio?hl=zh-c) 工程时，运行 `npm run prebuild -- --no-install`。原生目录由 [**Expo**](https://expo.dev/) 根据 [app.json](./app.json) 与锁文件生成。只启动本地 [**Metro**](https://metrobundler.dev/) 时运行 `npm start`。固定使用某个设备时可运行 `npm run ios -- --device` 或 `npm run android -- --device`。
 
+`npm run ios` 默认通过[构建配置](./Scripts/Tools/DeploymentTarget.xcconfig)将旧依赖资源包的部署目标与宿主的 iOS 16.4 对齐，避免 Xcode 27.3 拒绝旧版本。已指定 `XCODE_XCCONFIG_FILE` 时保留原值。配置仅传给本次构建进程，无需手改生成的 Pods。
+
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.1、安装后的钩子 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-[package.json](./package.json) 的 `scripts.postinstall` 在 `npm ci` 或 `npm install` 完成后运行 [Postinstall](./Scripts/Tools/Postinstall/README.md)。八个私有 workspace 使用 `private: true`，随工程安装后通过 `@jobs-rn/*` 引用。安装钩子核验各包的真实模块路径、应用入口和图标，依赖或目录缺失时返回失败。单独复检用 `npm run postinstall`。原生项目生成、[**CocoaPods**](https://cocoapods.org/) 和 Gradle 构建从对应平台的运行命令执行。
+[package.json](./package.json) 的 `scripts.postinstall` 在 `npm ci` 或 `npm install` 完成后运行 [Postinstall](./Scripts/Tools/Postinstall/README.md)。16 个私有 workspace 使用 `private: true`，随工程安装后通过 `@jobs-rn/*` 引用。安装钩子核验各包的真实模块路径、应用入口和图标，依赖或目录缺失时返回失败。单独复检用 `npm run postinstall`。原生项目生成、[**CocoaPods**](https://cocoapods.org/) 和 Gradle 构建从对应平台的运行命令执行。
+
+宿主按包名调用[认证表单](./JobsByRNPackages/JobsRNAuthDoor/README.md)、[基础控件](./JobsByRNPackages/JobsRNControls/README.md)、[浮动工具](./JobsByRNPackages/JobsRNFloatingTools/README.md)、[世界时钟](./JobsByRNPackages/JobsRNWorldClock/README.md)与[设备采集](./JobsByRNPackages/JobsRNDeviceCollection/README.md)。控件和服务演示复用[计时](./JobsByRNPackages/JobsRNTimers/README.md)、[请求控制](./JobsByRNPackages/JobsRNNetworking/README.md)和[编解码](./JobsByRNPackages/JobsRNCodecs/README.md)。原有公开导出保留，路由 ID 与偏好键沿用原值。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">三、功能与验证入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -126,9 +134,9 @@ npm run ios
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">3.2、常用交互与联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 点按首页「当前时间」进入世界时钟，原地长按松手关闭，长按拖动后吸边。可在「设置 → 悬浮时间」重新开启。
+- 首页浮钟悬在首组左上方，距导航栏下缘 8 点。点按进入世界时钟，原地长按松手关闭，长按拖动后就近吸附到四边。拖动或隐藏浮钟时目录位置保持不变。可在「设置 → 悬浮时间」重新开启。
 - 搜索「消息」可进入「一般站内信消息」或弹出「进阶系统消息页面」。进阶组件接入列表、网格、编辑多选、左滑删除及长按置顶。[进阶组件](./JobsByRNPackages/JobsRNAdvancedMessageList/README.md)
-- 搜索「下拉头像为轮播图」，可点头像从相册或相机导入照片，下拉浏览图片和带音轨的视频。「JobsAppDoor」可打开双风格认证，测试登录、注册、找回密码和用户名建议。[头像轮播接入](./JobsByRNPackages/JobsRNSocial/README.md) · [双风格认证](./JobsByRNPackages/JobsRNComponents/README.md)
+- 搜索「下拉头像为轮播图」，可点头像从相册或相机导入照片，下拉浏览图片和带音轨的视频。「JobsAppDoor」可打开双风格认证，测试登录、注册、找回密码和用户名建议。[头像轮播接入](./JobsByRNPackages/JobsRNSocial/README.md) · [双风格认证](./JobsByRNPackages/JobsRNAuthDoor/README.md)
 - 搜索 `WebSocket`，进入「[**WebSocket**](https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket) 双向通信」。地址默认 `ws://192.168.1.15:8765`，断开后可填运行终端服务的电脑地址。[**iOS**](https://developer.apple.com/ios/) 首次连接时允许本地网络。[**Android**](https://developer.android.com/) 的 `ws://` 联调使用 Debug 构建。连接后可发消息，再从电脑终端回一条。[WebSocket 局域网联调](https://github.com/JobsKits/JobsBaseConfig#websocket-lan-chat)
 - 自动巡检从首页搜索进入实际页面，临时启动本机 [**WebSocket**](https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket) 服务，验证握手、收发和断开。[巡检参数和结果路径](./Tests/Inspection/README.md)
 - 用[目录测试](./Tests/catalog.test.mjs)检查分组、路由 ID 和页面分发。
@@ -136,13 +144,14 @@ npm run ios
 ### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3.3、静态检查与资源导出 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```bash
-npm run postinstall
-npm run typecheck
-npm run check:catalog
-npm run check:platforms
+npm run check
+npm run check:packages -- @jobs-rn/timers
+npm run test:packages
 npm run bundle:ios
 npm run bundle:android
 ```
+
+`npm run check` 包括安装检查、[逐包独立编译与示例测试](./Scripts/Tools/Packages/README.md)、宿主类型检查、路由与平台检查和官网一致性检查。只验单个包时传包名。修改包文档、版本或场景后执行 `npm run build:sites`，再用 `npm run check:sites` 比对。离线交互与导出见[官网工具](./Scripts/Tools/PackageSites/README.md)。
 
 两端 [**Metro**](https://metrobundler.dev/) 产物分别在 `build/metro-ios` 与 `build/metro-android`。SDK 与设备准备见 [Expo 本地 App 开发](https://docs.expo.dev/guides/local-app-development/)。workspace 安装机制见 [Expo monorepo 文档](https://docs.expo.dev/guides/monorepos/)。
 
@@ -152,11 +161,13 @@ npm run bundle:android
 
 | 检查 | 执行内容 |
 | --- | --- |
-| [**RN**](https://reactnative.dev/) 安装、静态检查和 [**Android**](https://developer.android.com/) bundle | 使用 [**Node.js**](https://nodejs.org) 26.13.1 运行类型检查、目录测试及 [**Android**](https://developer.android.com/) [**Metro**](https://metrobundler.dev/) 导出。检出了 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 子仓时，目录测试也核对 <u>[**Swift**](https://www.swift.org/)</u> 源文件路径 |
+| [**RN**](https://reactnative.dev/) 安装、静态检查和 [**Android**](https://developer.android.com/) bundle | 使用 [**Node.js**](https://nodejs.org) 26.13.1 运行 `npm run check` 和 [**Android**](https://developer.android.com/) [**Metro**](https://metrobundler.dev/) 导出。检出了 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 子仓时，目录测试也核对 <u>[**Swift**](https://www.swift.org/)</u> 源文件路径 |
 | [**iOS**](https://developer.apple.com/ios/) 模拟器 Release | 用 [**Xcode**](https://developer.apple.com/xcode/) 27.2 生成原生工程，安装 [**CocoaPods**](https://cocoapods.org/)，编译无签名 arm64 模拟器 App，校验包标识、架构和内嵌 [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
 | [**Android**](https://developer.android.com/) arm64 Debug | 用 [**JDK**](https://openjdk.org/) 21、SDK 37.0、[**Build Tools**](https://developer.android.com/tools/releases/build-tools) 37.0.0、[**NDK**](https://developer.android.com/ndk) 27.1 和 [**CMake**](https://cmake.org/) 3.22.1 生成原生工程并编译，校验 APK 和 [**RN**](https://reactnative.dev/) 原生库。Debug APK 在启动时使用 [**Metro**](https://metrobundler.dev/)，工作流单独检查 [**Android**](https://developer.android.com/) [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
 
-`checks` 在 `ubuntu-24.04` 运行，通过后才并行启动 `ios`（`xcode-27`）和 `android`（`ubuntu-24.04`）。单独检出 RN 时，[目录测试](./Tests/catalog.test.mjs)跳过同级 <u>[**Swift**](https://www.swift.org/)</u> 源文件校验。`npm run check:platforms`、桌面和鸿蒙编译、实机巡检均需另行执行。
+`checks` 在 `ubuntu-24.04` 运行，通过后才并行启动 `ios`（`xcode-27`）和 `android`（`ubuntu-24.04`）。单独检出 RN 时，[目录测试](./Tests/catalog.test.mjs)跳过同级 <u>[**Swift**](https://www.swift.org/)</u> 源文件校验。[平台检查](./Tests/platforms.test.mjs/README.md)始终检查三端清单，未安装对应端依赖时跳过其模块图。桌面和鸿蒙原生编译、真机巡检需另行执行。
+
+[组件官网工作流](./.github/workflows/website-pages.yml)在 `main` 推送或手动触发时运行。需先启用 GitHub Pages 的 Actions 来源。静态制品只含官网文件，组件包保持私有。
 
 构建通过后，模拟器 App 压缩包和 Debug APK 可在对应运行中下载。两端保留编译日志。
 
@@ -170,24 +181,32 @@ npm run bundle:android
 
 ## 五、<span id="inventory">项目规模与依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-20，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、172 个路由 ID，含 147 个一级项和 25 个二级项。其中 121 个实验已接入（功能 15、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 43 个待移植项。桌面与鸿蒙复用 31 个示例。
+截至 2026-12-26，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、172 个路由 ID，含 147 个一级项和 25 个二级项。其中 121 个实验已接入（功能 15、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 43 个待移植项。桌面与鸿蒙复用 31 个示例。
+
+[多语言回归](./Tests/runtime-catalog.test.mjs)随 `npm run check` 运行，检查 11 种语言下的目录、宿主、权限资源、控件、社交、服务及内嵌练习。另可运行[浏览器逐页巡检](./Tests/Inspection/README.md#locales)，从首页进入 172 个路由，检查可见文案和读屏标签，按语言保存截图和结果。英文第三组应为 Basics and navigation，含 Media grid 与 Moments。搜索同时匹配原文和译文。具体设备与验收范围见[资产盘点](<./.项目相关报告/RN App 骨架资产盘点.md>)。
+
+[原生主题与语言巡检](./Tests/Inspection/README.md#native-theme)分别在 Android 和 iOS 模拟器检查全部一级及二级入口，含 JobsRemoteKits。可复核[逐页结果](<./.项目相关报告/RN 路由对照表.md>)。
+
+时钟、日历、数字与表格日期按[宿主格式化规则](./JobsByRNPackages/JobsRNShell/README.md#api)处理他加禄语，避免日期回退到手机的中文环境。CONNECT、TRACE 的本地拒绝提示会随应用语言切换。
+
+[九宫格测试](./Tests/runtime-ui.test.mjs)和[服务页测试](./Tests/runtime-services-i18n.test.mjs)用替身模拟权限与媒体选择器，覆盖相机和麦克风拒绝后的多语言提示、取消重试、选择器异常及离页后返回的授权结果。[iPhone 真机记录](<./.项目相关报告/RN App 骨架资产盘点.md>)另列授权状态及系统选图取消结果。相机取景和实际录音仍待验证。
 
 ### 5.1、<span id="code-size">源码构成</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-> 本工程提供客户端实验，无独立后端服务。
+> 本工程提供客户端实验，无独立后端服务。统计 2026-12-27 的物理行，含空行。业务含入口、App、私有包 src 与共享宿主的 TS／TSX，测试含 Tests 下的 js、cjs、mjs 和 dart，配置与脚本含 Tools 脚本、部署目标、ScriptsByAI 启动脚本和两份 Metro 配置。各端原生代码、官网静态资源及外部依赖另计。
 
 | 类别 | 文件数 | 行数 | 行数占比 |
 | --- | ---: | ---: | ---: |
-| 业务与页面 | 86 | 15702 | 95.32% |
-| 测试 | 3 | 230 | 1.40% |
-| 配置与脚本 | 4 | 541 | 3.28% |
+| 业务与页面 | 99 | 16733 | 75.47% |
+| 测试 | 22 | 3872 | 17.46% |
+| 配置与脚本 | 15 | 1566 | 7.06% |
 
 ```mermaid
 pie showData
     title 源码行数分布
-    "业务与页面" : 15702
-    "测试" : 230
-    "配置与脚本" : 541
+    "业务与页面" : 16733
+    "测试" : 3872
+    "配置与脚本" : 1566
 ```
 
 ### 5.2、<span id="dependencies">直接依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

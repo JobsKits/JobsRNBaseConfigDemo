@@ -12,7 +12,7 @@ import { WCDBDemo } from './Sections/database/WCDBDemo';
 import type { ServiceProps, ServiceRoute } from './ui';
 
 export type { DemoColors, ServiceProps, ServiceRoute } from './ui';
-export { compressString, decompressString, decodeImage, encodeImage, imageCodecs } from './codecs';
+export { compressString, decompressString, decodeImage, encodeImage, imageCodecs } from '@jobs-rn/codecs';
 
 const screens: Record<string, ComponentType<ServiceProps>> = {
   JobsCoreDataDemoVC: DatabaseUsersDemo,
@@ -43,7 +43,8 @@ const screens: Record<string, ComponentType<ServiceProps>> = {
 };
 
 function screenFor({ id }: ServiceRoute): ComponentType<ServiceProps> | undefined {
-  return screens[id.split('.', 1)[0] ?? ''];
+  const key = id.split('.', 1)[0] ?? '';
+  return Object.prototype.hasOwnProperty.call(screens, key) ? screens[key] : undefined;
 }
 
 export function supportsServiceDemo(route: ServiceRoute): boolean {

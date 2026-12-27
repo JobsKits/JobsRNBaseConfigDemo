@@ -1,3 +1,4 @@
+import { useServiceText, type ServiceText } from '../../localization';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import {
@@ -22,16 +23,17 @@ function randomValues() {
 }
 
 export function RandomDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [values, setValues] = useState(randomValues);
 
   return (
     <ServiceScreen colors={colors}>
-      <Actions><ServiceAction colors={colors} title="重新生成随机数" onPress={() => setValues(randomValues())} /></Actions>
+      <Actions><ServiceAction colors={colors} title={t('重新生成随机数')} onPress={() => setValues(randomValues())} /></Actions>
       {randomModes.map(([label, min, max, closed], index) => (
         <Pressable
           key={label}
           accessibilityRole="button"
-          accessibilityHint="点按重新生成该随机数"
+          accessibilityHint={t('点按重新生成该随机数')}
           style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => setValues(current => current.map((value, item) =>
             item === index ? min + Math.floor(Math.random() * (max - min + Number(closed))) : value))}
@@ -73,32 +75,33 @@ export function validateChineseID(input: string): string {
 }
 
 export function IdentityDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
 
   function validate() {
     try {
-      setOutput(`校验成功\n标准化结果：${validateChineseID(input)}`);
+      setOutput(t('校验成功\n标准化结果：%@', validateChineseID(input)));
     } catch (error) {
-      setOutput(`校验失败：${errorText(error)}`);
+      setOutput(t('校验失败：%@', t(errorText(error))));
     }
   }
 
   return (
     <ServiceScreen colors={colors}>
       <Field
-        colors={colors} label="身份证号码" placeholder="请输入身份证号码" value={input}
+        colors={colors} label={t('身份证号码')} placeholder={t('请输入身份证号码')} value={input}
         onChangeText={setInput} autoCorrect={false} autoCapitalize="characters" maxLength={22}
       />
       <Actions>
-        <ServiceAction colors={colors} title="自动填入示例" variant="secondary" onPress={() => {
+        <ServiceAction colors={colors} title={t('自动填入示例')} variant="secondary" onPress={() => {
           const body = '11010120000101001';
           setInput(body + identityChecksum(body));
           setOutput('');
         }} />
-        <ServiceAction colors={colors} title="开始校验" onPress={validate} />
+        <ServiceAction colors={colors} title={t('开始校验')} onPress={validate} />
       </Actions>
-      <Console colors={colors} label="校验结果" value={output} />
+      <Console colors={colors} label={t('校验结果')} value={output} />
     </ServiceScreen>
   );
 }
@@ -113,7 +116,7 @@ const clean = {
   homepage: 'https://example.com', avatarURL: null,
 };
 
-function coerceUser(input: unknown) {
+function coerceUser(input: unknown, t: ServiceText) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('根节点必须是 JSON 对象');
   const raw = input as UserInput;
   const reports: string[] = [];
@@ -122,29 +125,29 @@ function coerceUser(input: unknown) {
     if (typeof value === 'number' && (integer ? Number.isSafeInteger(value) : Number.isFinite(value))) return value;
     if (typeof value === 'string' && value.trim() && Number.isFinite(Number(value))
       && (!integer || Number.isSafeInteger(Number(value)))) {
-      reports.push(`${key}：字符串转数字`);
+      reports.push(t('%@：字符串转数字', key));
       return Number(value);
     }
-    reports.push(`${key}：默认值 0`);
+    reports.push(t('%@：默认值 0', key));
     return 0;
   }
   function stringValue() {
     if (typeof raw.name === 'string') return raw.name;
     if (typeof raw.name === 'number' || typeof raw.name === 'boolean') {
-      reports.push('name：转为字符串');
+      reports.push(t('name：转为字符串'));
       return String(raw.name);
     }
-    reports.push('name：默认空字符串');
+    reports.push(t('name：默认空字符串'));
     return '';
   }
   function boolValue() {
     if (typeof raw.vip === 'boolean') return raw.vip;
     const value = String(raw.vip).trim().toLowerCase();
     if (['true', 'false', '0', '1'].includes(value)) {
-      reports.push('vip：转为布尔值');
+      reports.push(t('vip：转为布尔值'));
       return value === 'true' || value === '1';
     }
-    reports.push('vip：默认 false');
+    reports.push(t('vip：默认 false'));
     return false;
   }
   function dateValue() {
@@ -152,17 +155,17 @@ function coerceUser(input: unknown) {
       ? new Date(raw.createdAt * 1000)
       : typeof raw.createdAt === 'string' ? new Date(raw.createdAt.replace(' ', 'T')) : new Date(NaN);
     if (Number.isNaN(+date)) {
-      reports.push('createdAt：默认 Unix 纪元');
+      reports.push(t('createdAt：默认 Unix 纪元'));
       return new Date(0).toISOString();
     }
-    if (typeof raw.createdAt === 'string') reports.push('createdAt：字符串转日期');
+    if (typeof raw.createdAt === 'string') reports.push(t('createdAt：字符串转日期'));
     return date.toISOString();
   }
   function urlValue(key: string, required: boolean) {
     const value = raw[key];
     if (typeof value === 'string' && /^https?:\/\/[^/\s]+(?:[/?#].*)?$/i.test(value)) return value;
-    if (required) reports.push(`${key}：默认 URL`);
-    else if (value != null) reports.push(`${key}：无效 URL 转为 null`);
+    if (required) reports.push(t('%@：默认 URL', key));
+    else if (value != null) reports.push(t('%@：无效 URL 转为 null', key));
     return required ? 'about:blank' : null;
   }
 
@@ -170,18 +173,19 @@ function coerceUser(input: unknown) {
     id: numberValue('id', true), name: stringValue(), vip: boolValue(), score: numberValue('score', false),
     createdAt: dateValue(), homepage: urlValue('homepage', true), avatarURL: urlValue('avatarURL', false),
   };
-  return JSON.stringify(user, null, 2) + (reports.length ? '\n\n转换记录\n' + reports.join('\n') : '');
+  return JSON.stringify(user, null, 2) + (reports.length ? '\n\n' + t('转换记录') + '\n' + reports.join('\n') : '');
 }
 
 export function DecodeDemo({ colors }: ServiceProps) {
+  const t = useServiceText();
   const [input, setInput] = useState(() => JSON.stringify(dirty, null, 2));
   const [output, setOutput] = useState('');
 
   function decode(sample: string) {
     try {
-      setOutput(coerceUser(JSON.parse(sample)));
+      setOutput(coerceUser(JSON.parse(sample), t));
     } catch (error) {
-      setOutput(`解析失败：${errorText(error)}`);
+      setOutput(t('解析失败：%@', t(errorText(error))));
     }
   }
   function useSample(value: UserInput) {
@@ -192,13 +196,13 @@ export function DecodeDemo({ colors }: ServiceProps) {
 
   return (
     <ServiceScreen colors={colors}>
-      <Field colors={colors} label="输入 JSON" value={input} onChangeText={setInput} autoCapitalize="none" autoCorrect={false} multiline />
+      <Field colors={colors} label={t('输入 JSON')} value={input} onChangeText={setInput} autoCapitalize="none" autoCorrect={false} multiline />
       <Actions>
-        <ServiceAction colors={colors} title="解码：脏数据" onPress={() => useSample(dirty)} />
-        <ServiceAction colors={colors} title="解码：规范数据" variant="success" onPress={() => useSample(clean)} />
-        <ServiceAction colors={colors} title="解码当前输入" variant="secondary" onPress={() => decode(input)} />
+        <ServiceAction colors={colors} title={t('解码：脏数据')} onPress={() => useSample(dirty)} />
+        <ServiceAction colors={colors} title={t('解码：规范数据')} variant="success" onPress={() => useSample(clean)} />
+        <ServiceAction colors={colors} title={t('解码当前输入')} variant="secondary" onPress={() => decode(input)} />
       </Actions>
-      <Console colors={colors} label="解析结果" value={output} />
+      <Console colors={colors} label={t('解析结果')} value={output} />
     </ServiceScreen>
   );
 }
@@ -208,7 +212,8 @@ const sampleCount = 1_000_000;
 const batchCount = 8_000;
 
 export function SnowflakeDemo({ colors }: ServiceProps) {
-  const [output, setOutput] = useState('未开始');
+  const t = useServiceText();
+  const [output, setOutput] = useState('');
   const [running, setRunning] = useState(false);
   const nextBatch = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const active = useRef(false);
@@ -224,7 +229,7 @@ export function SnowflakeDemo({ colors }: ServiceProps) {
     let failures = 0;
     let lastID = 0n;
     setRunning(true);
-    setOutput(`开始：${new Date(started).toISOString()}\n正在生成 ${sampleCount.toLocaleString()} 个 ID…`);
+    setOutput(t('开始：%@\n正在生成 %@ 个 ID…', new Date(started).toISOString(), sampleCount));
 
     function batch() {
       const state = generator.current;
@@ -245,7 +250,9 @@ export function SnowflakeDemo({ colors }: ServiceProps) {
       } else {
         const finished = Date.now();
         setOutput(
-          `开始：${new Date(started).toISOString()}\n结束：${new Date(finished).toISOString()}\n耗时：${((finished - started) / 1000).toFixed(3)} s\n总数：${sampleCount}\n失败：${failures}\n最后一个 ID：${lastID}`,
+          t('开始：%@\n结束：%@\n耗时：%@ s\n总数：%@\n失败：%@\n最后一个 ID：%@',
+            new Date(started).toISOString(), new Date(finished).toISOString(),
+            ((finished - started) / 1000).toFixed(3), sampleCount, failures, lastID),
         );
         setRunning(false);
         active.current = false;
@@ -256,8 +263,8 @@ export function SnowflakeDemo({ colors }: ServiceProps) {
 
   return (
     <ServiceScreen colors={colors}>
-      <Console colors={colors} label="生成结果" value={output} />
-      <Actions><ServiceAction colors={colors} title={running ? '生成中…' : '开始生成'} onPress={generate} disabled={running} /></Actions>
+      <Console colors={colors} label={t('生成结果')} value={output || t('未开始')} />
+      <Actions><ServiceAction colors={colors} title={t(running ? '生成中…' : '开始生成')} onPress={generate} disabled={running} /></Actions>
     </ServiceScreen>
   );
 }

@@ -1,3 +1,5 @@
+import type { AppColors } from '@jobs-rn/shell';
+
 export const bridgeOrigin = 'https://jobs-rn-microapp.invalid';
 export const sessionOrigin = 'https://jobs-rn-session.invalid';
 export const offlineOrigin = 'https://jobs-rn-offline.invalid';
@@ -15,9 +17,23 @@ export function localWebURL(address: string, origin: string) {
   return address === 'about:blank' || address === origin || address === `${origin}/`;
 }
 
+export function labPalette(colors: AppColors) {
+  return {
+    stage: colors.surface, ink: colors.text, input: colors.background,
+    quiet: colors.muted, line: colors.border, focus: colors.accent,
+  };
+}
+
+// 只生成首次载入的 HTML，后续更新留在原文档内，避免丢失输入和计数。
+export function labSource(html: string, baseUrl: string, dark: boolean, colors: AppColors) {
+  const style = Object.entries(labPalette(colors)).map(([name, value]) => '--' + name + ':' + value).join(';');
+  const root = `<html data-theme="${dark ? 'dark' : 'light'}" style="${style}">`;
+  return { html: html.replace('<html>', root), baseUrl };
+}
+
 export function bundledPage(markup: string, script: string) {
   return `<!doctype html>
-<html lang="zh-Hans">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,15 +44,19 @@ export function bundledPage(markup: string, script: string) {
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:var(--stage);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;overflow-wrap:anywhere}
 h2{font-size:1.25em;margin:0 0 8px} p{margin:8px 0;color:var(--quiet)}
-form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#composer{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 input,button{font:inherit;max-width:100%;min-height:44px;background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-input{flex:1 1 10rem;min-width:0}
+input{flex:1 1 10rem;min-width:0;caret-color:var(--focus,currentColor)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--focus,currentColor)}
 #result{white-space:pre-wrap}
 </style>
 </head>
 <body>${markup}
 <script>
-window.applyLabAppearance = function(dark, locale, texts) {
+window.applyLabAppearance = function(dark, locale, texts, palette) {
+  for (const [key, color] of Object.entries(palette)) {
+    document.documentElement.style.setProperty('--' + key, color);
+  }
   document.documentElement.lang = locale;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   for (const element of document.querySelectorAll('[data-label]')) {
@@ -46,10 +66,24 @@ window.applyLabAppearance = function(dark, locale, texts) {
   const input = document.getElementById('draft');
   if (input) {
     input.setAttribute('aria-label', texts.draft);
-    if (!input.dataset.edited) input.value = texts.initialDraft;
+    if (!input.dataset.edited && input.value !== texts.initialDraft) input.value = texts.initialDraft;
   }
 };
 ${script}
+if (parent !== window) {
+  window.ReactNativeWebView = { postMessage: value => parent.postMessage(value, '*') };
+  window.inspectLocal = () => window.ReactNativeWebView.postMessage(JSON.stringify({
+    kind: 'inspect', result: { origin: self.origin, scheme: location.protocol, secureContext: isSecureContext,
+      serviceWorkerAPI: 'serviceWorker' in navigator, cacheAPI: 'caches' in window }
+  }));
+  const actions = { applyLabAppearance, callHost: window.callHost, receiveNative: window.receiveNative,
+    showSession: window.showSession, inspectLocal: window.inspectLocal };
+  addEventListener('message', event => {
+    if (event.source !== parent || !Array.isArray(event.data?.args)) return;
+    const { method, args } = event.data;
+    if (Object.prototype.hasOwnProperty.call(actions, method)) actions[method]?.(...args);
+  });
+}
 </script>
 </body></html>`;
 }
@@ -57,10 +91,10 @@ ${script}
 export const microAppHTML = bundledPage(
   `<h2 data-label="heading"></h2>
   <p data-label="help"></p>
-  <form>
+  <div id="composer">
     <input id="draft" maxlength="140">
-    <button type="submit" data-label="save"></button>
-  </form>
+    <button type="button" data-label="save"></button>
+  </div>
   <p id="result" role="status" data-label="waiting"></p>`,
   `window.callHost = (action, payload = {}) =>
     window.ReactNativeWebView?.postMessage(JSON.stringify({action, payload}));
@@ -72,9 +106,12 @@ export const microAppHTML = bundledPage(
   document.getElementById('draft').addEventListener('input', event => {
     event.target.dataset.edited = 'true';
   });
-  document.querySelector('form').addEventListener('submit', event => {
-    event.preventDefault();
+  const save = () => {
     window.callHost('saveDraft', {text: document.getElementById('draft').value});
+  };
+  document.querySelector('button').addEventListener('click', save);
+  document.getElementById('draft').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && !event.repeat) save();
   });`,
 );
 

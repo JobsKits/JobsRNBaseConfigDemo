@@ -3,23 +3,9 @@ export type { AppColors } from './theme-colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales, useLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AppState, useColorScheme } from 'react-native';
-import translations from './translations.json';
-
-export const languages = [
-  ['system', '🌐', '跟随系统'],
-  ['zh-Hans', '🇨🇳', '简体中文'],
-  ['zh-Hant', '🇨🇳', '繁體中文'],
-  ['bo', '🇨🇳', 'བོད་ཡིག'],
-  ['en', '🇺🇸', 'English'],
-  ['ja', '🇯🇵', '日本語'],
-  ['fr', '🇫🇷', 'Français'],
-  ['es', '🇪🇸', 'Español'],
-  ['de', '🇩🇪', 'Deutsch'],
-  ['ru', '🇷🇺', 'Русский'],
-  ['ko', '🇰🇷', '한국어'],
-  ['tl', '🇵🇭', 'Tagalog'],
-] as const;
+import { Appearance, AppState, Platform, useColorScheme } from 'react-native';
+import { languages, resolveLocale, translateUI, type Language, type TranslatedLanguage } from './locale';
+export { languages } from './locale';
 
 export const themeModes = [
   ['light', 'sunny-outline', '白天'],
@@ -27,8 +13,6 @@ export const themeModes = [
   ['system', 'contrast-outline', '跟随系统'],
 ] as const;
 
-type Language = typeof languages[number][0];
-type TranslatedLanguage = Exclude<Language, 'system'>;
 type ThemeMode = typeof themeModes[number][0];
 
 export const rowTextModes = ['一般模式', '省略号模式', '缩小字体模式', '连续跑马灯', '左右来回滚动'] as const;
@@ -84,7 +68,7 @@ const defaultPreferences: Preferences = {
 type Environment = {
   prefs: Preferences;
   update: (delta: Partial<Preferences> | ((previous: Preferences) => Partial<Preferences>)) => void;
-  colors: typeof lightColors;
+  colors: typeof lightColors | typeof darkColors;
   dark: boolean;
   locale: TranslatedLanguage;
   t: (text: string) => string;
@@ -95,21 +79,6 @@ type Environment = {
 
 const PreferencesContext = createContext<Environment | null>(null);
 const storageKey = 'jobs.rn.preferences.v1';
-const strings: Partial<Record<TranslatedLanguage, Record<string, string>>> = translations;
-
-function resolveLocale(tags: readonly string[]): TranslatedLanguage {
-  for (const rawTag of tags) {
-    const tag = rawTag.toLowerCase();
-    if (tag === 'zh' || tag.startsWith('zh-')) {
-      return /hant|-(tw|hk|mo)(-|$)/.test(tag) ? 'zh-Hant' : 'zh-Hans';
-    }
-    const preferred = tag.split('-')[0];
-    if (preferred === 'fil') return 'tl';
-    const known = languages.find(([code]) => code === preferred && code !== 'system');
-    if (known && known[0] !== 'system') return known[0];
-  }
-  return 'en';
-}
 
 function readPreferences(raw: string | null): Preferences {
   const value: Partial<Preferences> = raw ? JSON.parse(raw) : {};
@@ -134,6 +103,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [foregroundLocale, setForegroundLocale] = useState(() => resolveLocale(getLocales().map((item) => item.languageTag)));
   const locales = useLocales();
   const systemAppearance = useColorScheme();
+  // 同步原生弹窗、键盘和选择器。回到跟随系统时解除应用覆盖。
+  const theme = prefs?.theme;
+  useEffect(() => {
+    if (!theme) return;
+    if (Platform.OS === 'ios' || Platform.OS === 'android') {
+      Appearance.setColorScheme(theme === 'system' ? 'auto' : theme);
+    }
+  }, [theme]);
+
   const writes = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
@@ -176,7 +154,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       dark,
       colors: dark ? darkColors : lightColors,
       locale,
-      t: (word) => strings[locale]?.[word] ?? word,
+      t: (word) => translateUI(word, locale),
       storageError,
       notification,
       notify: (message) => {
