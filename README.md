@@ -35,7 +35,7 @@
 
 > 当前总行数：130（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/)
+[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/)
 
 [**React Native**](https://reactnative.dev/) 跨端功能实验室。手机首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
 

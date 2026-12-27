@@ -98,4 +98,12 @@
 "/官网/scene.js" jobs-pages
 "/官网/explorer.js" jobs-pages
 "/官网/Dependencies/graph.json" jobs-pages
+"/官网/lab.js" jobs-pages
+"/官网/lab.css" jobs-pages
+"/官网/phone.js" jobs-pages
+"/官网/phone.css" jobs-pages
+"/官网/reel.js" jobs-pages
+"/官网/reel.css" jobs-pages
+"/官网/Phone/**" jobs-pages
+"/官网/Reel/[1-6].jpg" jobs-pages
 # jobs-pages:end

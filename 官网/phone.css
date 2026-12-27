@@ -1,0 +1,9 @@
+.phone-app > iframe.demo-host {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+

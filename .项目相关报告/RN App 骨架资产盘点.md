@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：103（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 **iOS 数据库桥**　[Swift 模块](../modules/jobs-mobile-db/ios/JobsMobileDBModule.swift)与 JobsMobileDB 的 Expo 源码同步导入和闭包排版，调用入口、参数、存储目录与连接生命周期未变。按包清单核对源码一致，Swift 解析通过。未重建 RN 宿主。
 
@@ -12,6 +12,7 @@
 
 | 资产 | 入口与行为 | 默认值、持久化与生命周期 | RN 代码 | 差异和验证 |
 | --- | --- | --- | --- | --- |
+| 官网两处手机 | [首屏录播旁](../官网/index.html)和[下方交互区](../官网/index.html#lab)分别运行本工程 [**Expo**](https://expo.dev/) Web 构建，支持搜索、打开、返回与回首页，共 172 条路由（含 25 条子路由）。 | 启动跳过开屏，语言和明暗跟随官网。每部手机独立保留导航、localStorage 和 sessionStorage，刷新即释放。官网 SQLite 由同源 Worker 运行，按两部设备分配 OPFS 目录并在浏览器内持久化，需 HTTPS 或 localhost。 | [路由数据](../官网/Phone/routes.js) · [交互桥](../官网/phone.js) · [构建工具](../官网/Tools/phone.mjs) | 保留工程内 43 个待实现入口及 JobsMobileDB 的原生宿主提示。限制外联和设备权限。官网构建用 SQLite 独占事务执行 WCDB、ObjectBox 建表迁移。已用本机 Chrome 逐路由检查渲染，抽测计时器、主题语言、微应用和双机独立读写 WCDB。未验远端和真机。 |
 | 右键平台配置 | 选中根目录，在「一键配置 RN 项目」中按需添加 macOS、WindowsOS 或 HarmonyOS。Android、iOS 与 Web 仍用根工程 | 空选只准备公共依赖。按选中平台读取独立锁文件，步骤结束后恢复根工程环境。鸿蒙确认后可同步最高兼容稳定版 | [根清单](../package.json)、[子工程](../Platforms/README.md)、[Web 资源](../metro.config.js) | 实测 macOS 还原 80 个 Pod、鸿蒙 OHPM 与 Hvigor 配置、Expo Web 静态导出。Windows 在 Mac 上通过解决方案预检，MSBuild 待实机验证 |
 | 桌面与鸿蒙目录 | 31 个可移植示例按系统或手选语言显示，支持原名、译名与 ID 搜索。宽度达到 760 时左右分栏，窄窗口可进入详情与返回 | 初始跟随系统，支持白天和黑夜。回前台重读系统语言。查询、语言、主题和选中项只保留到根组件卸载。各端分别注册同一个组件名 | [共享目录](../Platforms/shared/App.tsx)、[路由映射](../JobsByRNPackages/JobsRNComponents/src/portableScreens.ts)、[Metro](../Platforms/shared/metro.js) | 三端 Metro 依赖图和类型检查通过。[共享宿主测试](../Tests/runtime-ui.test.mjs)核对 31 个入口、11 种语言、选择与搜索。未接入其余手机专用功能，未实测三端原生运行交互 |
 | 安装与启动 | 终端 `npm ci` 或右键「配置开发环境」按锁文件安装，再运行 `scripts.postinstall`。校验通过后离线同步[官网依赖图谱](../Scripts/README.md#dependency-graph)，缺锁或校验失败保留旧数据。根工程及三个独立宿主的 npm 安装钩子已在隔离副本通过 `npm ci` 和图谱核验。iOS、Android 分别由 Expo 生成原生工程并启动 RN 注册入口 | App 管理 16 个私有 workspace，npm 锁文件固定依赖。项目级 `allow-remote=root` 在 npm 12 允许直接声明的 SheetJS CDN 压缩包。应用入口从相对路径解析 | [.npmrc](../.npmrc)、[package.json](../package.json)、[postinstall.mjs](../Scripts/Tools/Postinstall/postinstall.mjs)、[index.ts](../index.ts) | 此前 macOS 右键脚本在 npm 12.2.3 下切换备用缓存后完成安装，核验七个本地包并进入平台选择。双端原生工程已生成 |
