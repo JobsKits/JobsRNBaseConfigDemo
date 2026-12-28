@@ -3,13 +3,13 @@ import { ComponentDemo, supportsComponentDemo } from '@jobs-rn/components';
 import { ContainerDemo, supportsContainerDemo } from '@jobs-rn/containers';
 import { SocialDemo, supportsSocialDemo } from '@jobs-rn/social';
 import { ServiceDemo, supportsServiceDemo } from '@jobs-rn/services';
-import { Empty, ListRow, Panel, useEnvironment } from '@jobs-rn/shell';
+import { Empty, Icon, ListRow, Panel, useEnvironment } from '@jobs-rn/shell';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { entries, splitTitle } from './catalog';
-import { CatalogIcon, SystemSymbol } from './CatalogIcon';
+import { CatalogIcon } from './CatalogIcon';
 import { DetailHeader } from './DetailHeader';
 import type { StackRoutes } from './navigation';
 import { ThemeOptions } from './QuickPreferences';
@@ -66,9 +66,8 @@ export function Demo({ route, navigation }: NativeStackScreenProps<StackRoutes, 
             onPress={() => setMenu(open => !open)}
             style={styles.menuButton}
           >
-            <SystemSymbol
-              name={menu ? 'ellipsis.circle.fill' : 'ellipsis.circle'}
-              fallback={menu ? 'ellipsis-horizontal-circle' : 'ellipsis-horizontal-circle-outline'}
+            <Icon
+              name={menu ? 'ellipsis-horizontal-circle' : 'ellipsis-horizontal-circle-outline'}
               size={23}
             />
           </Pressable>

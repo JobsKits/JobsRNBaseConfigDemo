@@ -27,9 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：49（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.tsx) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.tsx) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNMediaGrid/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -70,14 +70,14 @@ export function Editor() {
 
 调用方见[九宫格 Demo](../JobsRNSocial/src/Sections/basic-navigation/MediaGridDemo.tsx)、[朋友圈](../JobsRNSocial/src/Sections/basic-navigation/Moments.tsx)。
 
-[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/shell`](../JobsRNShell/官网/index.html) `1.0.0`、`expo-image-picker ~58.0.10`、`expo-video ~58.0.14`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
+[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/shell`](../JobsRNShell/.官网/index.html) `1.0.0`、`expo-image-picker ~58.0.10`、`expo-video ~58.0.14`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
 
 ## 六、<span id="architecture">架构</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 ```mermaid
 flowchart LR
     A["宿主媒体数组与主题"] --> B["JobsMediaGrid"]
-    B --> C["编辑手势与画廊"]
+    B --> C["三列素材、编辑手势与画廊"]
     C --> D["相机授权、系统选择器和视频播放器"]
 ```
 
@@ -87,7 +87,7 @@ flowchart LR
 flowchart TD
     A["选择添加或拖动删除"] --> B["检查剩余数量、授权和选择结果或删除落点"]
     B --> C["有效编辑才触发 onChange"]
-    C --> D["宿主回写数组"]
+    C --> D["宿主回写数组并刷新三列布局"]
 ```
 
 ## 八、<span id="score">工程评分</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -111,6 +111,8 @@ npm run check:packages -- @jobs-rn/media-grid
 npm run test:packages
 npm run check:sites
 ```
+
+2026-12-28 [布局回归](../../Tests/runtime-ui.test.mjs)覆盖小数宽度。实测九宫格编辑页在 Android 模拟器从两列恢复三列，iOS 和官网两部手机保持三列。添加格和素材使用同一边长，计算时预留一个物理像素吸收容器测量误差。
 
 2026-12-27 在 [**MacOS**](https://www.apple.com/macos/) 27.3.1 arm64、[**Node.js**](https://nodejs.org) 26.15.1 运行[本包用例](../../Tests/runtime-ui.test.mjs)，4 项通过，失败与跳过均为 0。覆盖九项显示与新增上限、来源菜单和第九项视频拖动时的浅色 → 深色 → 浅色切换、松手删除、11 种语言的相机拒绝提示、取消重试、重复点按、空结果、异常和离页回调。原生视图、授权、选择器、长按计时和画廊由测试替身提供。包类型检查及独立接入示例编译通过。
 

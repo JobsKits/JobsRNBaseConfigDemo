@@ -1,8 +1,7 @@
-import { Empty, ListRow, useEnvironment } from '@jobs-rn/shell';
+import { Empty, ListRow, Icon, useEnvironment } from '@jobs-rn/shell';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Clipboard from 'expo-clipboard';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SystemSymbol } from './CatalogIcon';
 import { DetailHeader } from './DetailHeader';
 import type { StackRoutes } from './navigation';
 
@@ -44,7 +43,7 @@ export function CrashLogs({ navigation }: NativeStackScreenProps<StackRoutes, 'C
         onBack={navigation.goBack}
         trailing={
           <Pressable accessibilityRole="button" accessibilityLabel={t('清空')} disabled={prefs.clearedCrashLogSamples} onPress={confirmClear} style={styles.action}>
-            <SystemSymbol name="trash.fill" fallback="trash" size={20} color={prefs.clearedCrashLogSamples ? colors.muted : colors.text} />
+            <Icon name="trash" size={20} color={prefs.clearedCrashLogSamples ? colors.muted : colors.text} />
           </Pressable>
         }
       />
@@ -88,7 +87,7 @@ export function CrashLogDetail({ navigation, route }: NativeStackScreenProps<Sta
         onBack={navigation.goBack}
         trailing={sample && (
           <Pressable accessibilityRole="button" accessibilityLabel={t('复制')} onPress={() => void copy()} style={styles.action}>
-            <SystemSymbol name="doc.on.doc.fill" fallback="copy" size={20} color={colors.text} />
+            <Icon name="copy" size={20} color={colors.text} />
           </Pressable>
         )}
       />

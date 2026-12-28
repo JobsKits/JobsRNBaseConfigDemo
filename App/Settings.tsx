@@ -1,7 +1,7 @@
-import { Icon, languages, rowTextModes, splashModes, themeModes, useEnvironment } from '@jobs-rn/shell';
+import { Icon, languages, rowTextModes, splashModes, themeModes, ThemedSwitch, useEnvironment } from '@jobs-rn/shell';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState, type ReactNode } from 'react';
-import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DetailHeader } from './DetailHeader';
 import type { StackRoutes } from './navigation';
@@ -58,7 +58,8 @@ export function Settings({ navigation }: NativeStackScreenProps<StackRoutes, 'Se
           <SettingsRow
             title={t('返回首页时收缩分组')}
             accessory={
-              <Switch
+              <ThemedSwitch
+                colors={colors}
                 accessibilityLabel={t('返回首页时收缩分组')}
                 value={prefs.collapseOnReturn}
                 onValueChange={(collapseOnReturn) => update({ collapseOnReturn })}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#076884;--light:#75dced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@jobs-rn/social</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../../.官网/Detail.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Reader.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/SourceLinks.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>@jobs-rn/social</strong></a>
+<nav aria-label="页内导航"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<article class="hero">
+<div><div class="kicker">React Native　/　JobsRNSocial</div>
+<h1>社交页面与头像历史</h1><div class="pkg">@jobs-rn/social</div>
+<div class="intro"><p>导出 <code>SocialDemo</code> 和 <code>supportsSocialDemo</code>，承载消息详情、编辑、评论、图文动态和头像轮播。样例来自 <a href="https://www.swift.org/" target="_blank" rel="noopener noreferrer"><strong>Swift</strong></a> <a href="https://developer.apple.com/documentation/uikit" target="_blank" rel="noopener noreferrer"><strong>UIKit</strong></a> Demo，交互状态位于当前页面或当前进程。</p></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../.官网/index.html" target="_blank" rel="noopener noreferrer">查看组件目录 ↗</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;portraits&quot;,&quot;topic&quot;:&quot;从历史中选择头像&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;林&quot;,&quot;result&quot;:&quot;当前头像 · 林&quot;,&quot;action&quot;:&quot;选中周&quot;},{&quot;display&quot;:&quot;周&quot;,&quot;result&quot;:&quot;选中历史头像 · 周&quot;,&quot;action&quot;:&quot;选中陈&quot;},{&quot;display&quot;:&quot;陈&quot;,&quot;result&quot;:&quot;选中历史头像 · 陈&quot;,&quot;action&quot;:&quot;选回林&quot;}]}" data-color="#076884">
+<figcaption class="caption">从历史中选择头像 <span>离线交互模拟</span></figcaption>
+<div class="model"><div class="fallback">林</div>
+<canvas tabindex="0" aria-label="从历史中选择头像，点按或拖动、方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">当前头像 · 林</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">选中周</button></div></div>
+</figure></article>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>0.88.1</strong>宿主 React Native</div><div><strong>[16.4, +∞)</strong>宿主最低 iOS</div><div><strong>API [24, +∞)</strong>宿主最低 Android</div><div><strong>10</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b><span>私有包 <code>@jobs-rn/social</code>，版本 <code>1.0.0</code>。宿主使用 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> <code>[22.13.0, 23.0.0) ∪ [24.3.0, 25.0.0) ∪ [26.0.0, +∞)</code>、<a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer"><strong>React Native</strong></a> <code>0.88.1</code> 与 <a href="https://expo.dev/" target="_blank" rel="noopener noreferrer"><strong>Expo</strong></a> <code>[58.1.0, 58.2.0)</code>，移动端最低目标为 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> [16.4, +∞) 和 <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer"><strong>Android</strong></a> API [24, +∞)。需要路由焦点、安全区、相机或相册使用权限，以及音视频播放能力。保留 <code>Resource/</code>，演示视频和动画由调用方注入。</span></p>
+<div class="dependencies"><b>清单依赖</b><div><div class="dep-group owned"><span class="dep-label">自建 · 官网</span><div class="dep-links"><a class="dependency" href="../../JobsRNAdvancedMessageList/.官网/index.html" target="_blank" rel="noopener noreferrer">@jobs-rn/advanced-message-list 1.0.0</a><a class="dependency" href="../../JobsRNMediaGrid/.官网/index.html" target="_blank" rel="noopener noreferrer">@jobs-rn/media-grid 1.0.0</a><a class="dependency" href="../../JobsRNShell/.官网/index.html" target="_blank" rel="noopener noreferrer">@jobs-rn/shell 1.0.0</a></div></div><div class="dep-group external"><span class="dep-label">外援 · GitHub</span><div class="dep-links"><a class="dependency" href="https://github.com/react-navigation/react-navigation" target="_blank" rel="noopener noreferrer">@react-navigation/native [7.0.0, 8.0.0)</a><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-audio [58.0.12, 58.1.0)</a><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-image-picker [58.0.10, 58.1.0)</a><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-video [58.0.14, 58.1.0)</a><a class="dependency" href="https://github.com/facebook/react" target="_blank" rel="noopener noreferrer">react 19.3.0</a><a class="dependency" href="https://github.com/facebook/react-native" target="_blank" rel="noopener noreferrer">react-native 0.88.1</a><a class="dependency" href="https://github.com/AppAndFlow/react-native-safe-area-context" target="_blank" rel="noopener noreferrer">react-native-safe-area-context [5.11.1, 5.12.0)</a></div></div></div></div>
+<p id="storage"><b>数据库与版本</b><span>头像导入和持久化由宿主管理。示例采用页面会话和内存状态，离开后不保证恢复。</span></p></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>公开接口</h3><p>宿主按 ID 提供 <code>media: Record&lt;string, JobsAvatarItem&gt;</code>，并用 <code>initialCurrent</code>、<code>initialHistory</code> 传入当前头像和历史默认值。头像含图标、颜色和标题，可附 GIF 缩略图和视频源。可传入 <code>selection</code> 与 <code>onSelectionChange</code> 同步选中头像及历史删除结果。点圆形头像触发 <code>onEdit</code>，Demo 复用 <code>PhotoSourceSheet</code>，从相册或相机选中照片后更新头像。导入和持久化由宿主管理，Demo 只保留当前页面会话。</p>
+<p>下拉超过 83 点展开，横滑查看历史，上推采用所选头像，长按历史页可确认删除。纯图片默认每五秒翻页，可通过 <code>allowsAutomaticPaging</code> 关闭。数据源含视频时暂停自动翻页，当前视频页默认静音，右上角可开关声音，首帧或缓冲等待时画面中央显示转圈。宿主把导航焦点传给 <code>visible</code> 后，离页时组件收起。后台、收起和离页都会释放轮播视频并停止翻页。内置示例为 H.264 视频、AAC 音轨和 GIF 缩略图。</p>
+<p><code>SocialDemo</code> 接收 <code>id</code>。在 <code>MessageListDemoVC</code> 传入 <code>onOpenOrdinaryMessages</code> 进入消息选择页，省略时打开普通消息。<code>useSocialFeedback</code> 返回播放转场反馈的函数。</p>
+<p>宿主将本地资源编号作为 <code>video</code> 和 <code>animation</code> 传给 <code>SocialDemo</code>，供朋友圈和九宫格演示使用。</p>
+<p><a href=".././src/Sections/basic-navigation/Moments.tsx" target="_blank" rel="noopener noreferrer">朋友圈</a>的评论框使用当前色表的 <code>keyboardAppearance</code>，以 <code>text</code>、<code>surface</code>、<code>muted</code> 分别显示输入文字、背景和占位文字。键盘发送键和页面发送按钮共用提交逻辑，纯空白不会发送。有效评论保留输入原文，追加到当前动态后清空并收起输入框。下拉刷新会重建示例动态。</p>
+<p><a href=".././src/Sections/feature-pages/MessageListDemo.tsx" target="_blank" rel="noopener noreferrer">进阶消息入口</a>按语言缓存消息配置，主题切换期间复用同一组消息。切换语言则重建演示数据。默认删除由<a href="../../JobsRNAdvancedMessageList/README.md#api" target="_blank" rel="noopener noreferrer">进阶消息列表</a>确认。</p>
+<p>媒体网格、动态、头像、普通与进阶消息的按钮和读屏标签跟随应用语言。三种评论模式按<a href=".././src/localizations.json" target="_blank" rel="noopener noreferrer">当前语言</a>显示模式说明、回复、城市、相对时间和加载反馈。动态的示例正文、编号和预置评论在渲染时翻译，姓名和用户填写的评论保留原文。</p><h3>宿主调用</h3><p>调用方见<a href="../../../App/Demo.tsx" target="_blank" rel="noopener noreferrer">演示页分发</a>、<a href="../../../App/Forms.tsx" target="_blank" rel="noopener noreferrer">认证页反馈</a>。</p></div><div><h3>接入与调用</h3><p>在工程根目录执行 <code>npm ci</code>，从应用源码按包名导入。在 <code>@jobs-rn/shell</code> 的 <code>PreferencesProvider</code> 下渲染。</p>
+<div class="code"><details open><summary>tsx</summary><pre><code>import { JobsAvatarHistory, type JobsAvatarItem, type JobsAvatarSelection } from '@jobs-rn/social';
+import { useState } from 'react';
+
+const media: Record&lt;string, JobsAvatarItem&gt; = {
+  sun: { icon: 'sunny', color: '#F08A17', title: '太阳' },
+  leaf: { icon: 'leaf', color: '#3A9855', title: '绿叶' },
+};
+
+export function ProfileHeader() {
+  const [choice, choose] = useState&lt;JobsAvatarSelection&gt;({ current: 'sun', history: ['leaf'] });
+  return &lt;JobsAvatarHistory media={media} initialCurrent=&quot;sun&quot; initialHistory={['leaf']}
+    selection={choice} onSelectionChange={choose} /&gt;;
+}</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+</div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="演示路由 → SocialDemo → 头像、动态评论与消息页面 → 列表、三列媒体和编辑开关" viewBox="0 0 240 266"><g transform="translate(120,25)">
+
+      <rect x="-118" y="-23" width="236" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">演示路由</text></g><g transform="translate(120,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-118" y="-23" width="236" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">SocialDemo</text></g><g transform="translate(120,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-118" y="-23" width="236" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">头像、动态评论与消息页面</text></g><g transform="translate(120,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-118" y="-23" width="236" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">列表、三列媒体和编辑开关</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;演示路由&quot;] --&gt; B[&quot;SocialDemo&quot;]
+    B --&gt; C[&quot;头像、动态评论与消息页面&quot;]
+    C --&gt; D[&quot;列表、三列媒体和编辑开关&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>调用流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="调用流程，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="下拉展开历史 → 横向选择头像 → 上推采用或长按确认删除 → 回传选择结果" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">下拉展开历史</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">横向选择头像</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">上推采用或长按确认删除</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">回传选择结果</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    A[&quot;下拉展开历史&quot;] --&gt; B[&quot;横向选择头像&quot;]
+    B --&gt; C[&quot;上推采用或长按确认删除&quot;]
+    C --&gt; D[&quot;回传选择结果&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>工程接入评估</strong><div class="total">77<small> / 100</small></div><div class="rubric">2026-12-26 按本仓 1.0.0 源码与接入条件评估，运行结果另见<a href="../../../.项目相关报告/RN App 骨架资产盘点.md" target="_blank" rel="noopener noreferrer">资产盘点</a>。</div></div>
+<div><div class="row"><strong>接口</strong><span class="points">25 / 25</span><div>头像媒体和选区有独立类型，支持受控选择及默认历史。</div></div><div class="row"><strong>接入</strong><span class="points">20 / 20</span><div>演示页分发按包名使用公开入口，示例与入参同源。</div></div><div class="row"><strong>维护</strong><span class="points">15 / 15</span><div>包清单、用法、架构图、流程图和验收步骤齐备。</div></div><div class="row"><strong>复用条件</strong><span class="points">17 / 25</span><div><mark>可单独使用头像组件。整组示例仍依赖导航、媒体权限、样例资源和外壳。</mark></div></div><div class="row"><strong>真机证据</strong><span class="points">0 / 15</span><div><mark>待验。展开混合图文和视频头像，切后台再返回，检查静音、翻页、确认删除和选中回传。</mark></div></div></div></div>
+<div class="validation"><h3>验收</h3><p>在根目录核对本包与官网，依赖解析失败时先检查工作区软链接、锁文件及宿主版本。</p>
+<div class="code"><details open><summary>shell</summary><pre><code>npm run check:packages -- @jobs-rn/social
+npm run test:packages
+npm run check:sites</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+<p>2026-12-28 九宫格编辑模式默认开启。使用 <a href="../../JobsRNShell/README.md#api" target="_blank" rel="noopener noreferrer">ThemedSwitch</a> 显示当前主题的开关颜色，退出页面后释放编辑状态。控件配色见<a href="../../../Tests/runtime-ui.test.mjs" target="_blank" rel="noopener noreferrer">主题回归</a>。</p>
+<p>2026-12-26 在 <a href="https://www.apple.com/macos/" target="_blank" rel="noopener noreferrer"><strong>MacOS</strong></a> 27.3.1 arm64、Node.js 26.15.1 运行<a href="../../../Tests/runtime-catalog.test.mjs" target="_blank" rel="noopener noreferrer">本包用例</a>，2 项通过，失败与跳过均为 0。覆盖普通与进阶消息分发、媒体编号传递和第三组交互词库。原生视图及子页使用替身。</p>
+<p>打开朋友圈评论框，输入草稿后在同一页面切换明暗，检查草稿、键盘和发送键。分别用键盘和页面按钮发送，核对每次只追加一条评论。再测试纯空白提交与下拉刷新。</p>
+<p>包内可运行 <code>npm run typecheck</code>。源码或依赖变化后，在目标设备复测以下场景，单独记录平台、失败与跳过项。展开混合图文和视频头像，切后台再返回，检查静音、翻页、确认删除和选中回传。</p></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>@jobs-rn/social · 1.0.0</span><span>Three.js r180 · Mermaid</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+</body></html>

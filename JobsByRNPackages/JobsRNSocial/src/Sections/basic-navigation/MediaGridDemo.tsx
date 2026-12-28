@@ -1,7 +1,7 @@
 import { JobsMediaGrid, type MediaGridItem } from '@jobs-rn/media-grid';
-import { useEnvironment } from '@jobs-rn/shell';
+import { ThemedSwitch, useEnvironment } from '@jobs-rn/shell';
 import { useState } from 'react';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 export function MediaGridDemo({ video, animation }: { video?: number; animation?: number }) {
   const [items, setItems] = useState<MediaGridItem[]>(() => [
@@ -16,7 +16,7 @@ export function MediaGridDemo({ video, animation }: { video?: number; animation?
     <View style={styles.page}>
       <View style={styles.mode}>
         <Text style={{ color: colors.text }}>{t('编辑模式')}</Text>
-        <Switch value={editing} onValueChange={setEditing} accessibilityLabel={t('编辑模式')} />
+        <ThemedSwitch colors={colors} value={editing} onValueChange={setEditing} accessibilityLabel={t('编辑模式')} />
       </View>
       <JobsMediaGrid items={items} editing={editing} onChange={setItems} />
     </View>

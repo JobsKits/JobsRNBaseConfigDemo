@@ -8,7 +8,7 @@ const require = createRequire(join(resolve(process.argv[2] || import.meta.dirnam
 const {chromium} = require('playwright-core');
 const launch = process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {channel: 'chrome'};
 const browser = await chromium.launch({headless:true, ...launch, args:['--enable-unsafe-swiftshader']});
-const home = new URL('../../../JobsByRNPackages/官网/index.html', import.meta.url).href;
+const home = new URL('../../../JobsByRNPackages/.官网/index.html', import.meta.url).href;
 const errors = [];
 const shots = process.env.RN_SITE_SCREENSHOTS;
 
@@ -109,6 +109,18 @@ try {
     const cards = page.locator('a.card');
     const urls = await cards.evaluateAll(links=>links.map(a=>a.href));
     assert.ok(urls.length);
+    const values = page.locator('.donut .sector-value');
+    const groups = await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.group));
+    const keys = await page.locator('.key').evaluateAll(nodes=>nodes.map(node=>node.dataset.group));
+    const format = new Intl.NumberFormat('zh-CN',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
+    assert.equal(await values.count(),keys.length);
+    for (const [i,group] of keys.entries()) {
+      const count = groups.filter(name=>name===group).length;
+      const value = values.nth(i);
+      assert.ok(await value.isVisible());
+      assert.equal(await value.locator('b').textContent(),String(count));
+      assert.equal(await value.locator('span').textContent(),format.format(count / urls.length));
+    }
     await page.locator('nav a[href="#storage"]').click();
     assert.equal(await page.locator('.storage-list a').count(),urls.length);
     await inspect(page,mobile?'storage-mobile':'storage');

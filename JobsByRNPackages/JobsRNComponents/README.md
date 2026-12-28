@@ -27,9 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNComponents/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -78,7 +78,7 @@ export function Stepper({ colors, locale }: { colors: DemoColors; locale?: strin
 
 调用方见[演示页分发](../../App/Demo.tsx)。
 
-[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/auth-door`](../JobsRNAuthDoor/官网/index.html) `1.0.0`、[`@jobs-rn/controls`](../JobsRNControls/官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/官网/index.html) `1.0.0`、[`@jobs-rn/timers`](../JobsRNTimers/官网/index.html) `1.0.0`、`@react-native-async-storage/async-storage 2.2.0`、`@react-native-picker/picker 2.11.4`、`@react-navigation/native ^7.0.0`、`expo-crypto ~58.0.9`、`expo-document-picker ~58.0.5`、`expo-file-system ~58.0.15`、`react 19.3.0`、`react-native 0.88.1`、`react-native-webview 14.0.1`、`xlsx 0.20.3（指定压缩包）`。
+[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/auth-door`](../JobsRNAuthDoor/.官网/index.html) `1.0.0`、[`@jobs-rn/controls`](../JobsRNControls/.官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/.官网/index.html) `1.0.0`、[`@jobs-rn/timers`](../JobsRNTimers/.官网/index.html) `1.0.0`、`@react-native-async-storage/async-storage 2.2.0`、`@react-native-picker/picker 2.11.4`、`@react-navigation/native ^7.0.0`、`expo-crypto ~58.0.9`、`expo-document-picker ~58.0.5`、`expo-file-system ~58.0.15`、`react 19.3.0`、`react-native 0.88.1`、`react-native-webview 14.0.1`、`xlsx 0.20.3（指定压缩包）`。
 
 ## 六、<span id="architecture">架构</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -86,7 +86,7 @@ export function Stepper({ colors, locale }: { colors: DemoColors; locale?: strin
 flowchart LR
     A["目录条目、主题色与当前语言"] --> B["ComponentDemo"]
     B --> C["按标识或来源匹配"]
-    C --> D["按配色和词典渲染示例"]
+    C --> D["按配色和词典渲染控件及开关"]
 ```
 
 ## 七、<span id="flow">调用流程</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -95,7 +95,7 @@ flowchart LR
 flowchart TD
     A["读取入口标识"] --> B["检查支持范围"]
     B --> C["传入配色、语言和目标页面"]
-    C --> D["接收用户操作并更新状态"]
+    C --> D["接收操作并更新开关等控件状态"]
 ```
 
 ## 八、<span id="score">工程评分</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -120,6 +120,8 @@ npm run test:packages
 node --test Tests/runtime-components-i18n.test.mjs
 npm run check:sites
 ```
+
+2026-12-28 ControlEvents 的开关与设置和九宫格共用 [ThemedSwitch](../JobsRNShell/README.md#api)，由调用方传递配色，切换后保留值与事件记录。核验步骤见[宿主盘点](<../../.项目相关报告/RN App 骨架资产盘点.md>)。
 
 2026-12-26 在 [**MacOS**](https://www.apple.com/macos/) 27.3.1 arm64、Node.js 26.15.1 运行[本包用例](../../Tests/runtime-catalog.test.mjs)，1 项通过，失败与跳过均为 0。覆盖路由优先级、来源回退和主题属性透传。该用例替换原生视图与子页。
 

@@ -15,7 +15,7 @@ function fixture(t) {
   const run = script => spawnSync(process.execPath, [join(root, 'Scripts/Tools', script)], {
     cwd: tmpdir(), encoding: 'utf8',
   });
-  for (const part of [folder + '/src', 'JobsByRNPackages/官网', 'node_modules/@jobs-rn', 'App']) {
+  for (const part of [folder + '/src', 'JobsByRNPackages/.官网', 'node_modules/@jobs-rn', 'App']) {
     mkdirSync(join(root, part), { recursive: true });
   }
   for (const path of ['Packages/check.mjs', 'Postinstall/postinstall.mjs', 'Dependencies/graph.mjs']) {

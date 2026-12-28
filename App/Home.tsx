@@ -7,7 +7,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Alert, Animated, BackHandler, PanResponder, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { entries, groups, orderedGroups, splitTitle } from './catalog';
+import { groups, homeCatalog, splitTitle } from './catalog';
 import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
 import { animateCatalogLayout, CatalogSection, useReduceCatalogMotion } from './CatalogSection';
 import type { StackRoutes } from './navigation';
@@ -35,7 +35,7 @@ export function Home({ navigation, splashVisible }: HomeProps) {
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const shownGroups = orderedGroups(prefs.order);
+  const { shownGroups, pinned } = homeCatalog(prefs.order, prefs.pinned);
   const drawerWidth = width * 0.5;
   const bottomInset = prefs.tabEntry ? Math.max(tabsHeight, insets.bottom + 49) : insets.bottom;
   const isFocused = useIsFocused();
@@ -82,7 +82,6 @@ export function Home({ navigation, splashVisible }: HomeProps) {
   }, [drawer, menu, prefs.collapseOnReturn, prefs.returnToTop, reorder]));
 
   if (!prefs.tabEntry && tab !== 'demo') setTab('demo');
-  const pinned = prefs.pinned.map((id) => entries.get(id)).filter((item) => item !== undefined);
   const offset = pinned.length ? 1 : 0;
   const translate = (title: string) => splitTitle(translateCatalogText(title, locale));
   const demoCount = (count: number) => {
@@ -202,7 +201,7 @@ export function Home({ navigation, splashVisible }: HomeProps) {
                 </View>
               )}
               {shownGroups.map((group, i) => {
-                const children = group.children?.filter((item) => !prefs.pinned.includes(item.id)) ?? [];
+                const children = group.children;
                 const groupExpanded = expanded.has(group.id) && !reorder;
                 return (
                   <View key={group.id} style={[styles.group, { backgroundColor: colors.surface }]}>

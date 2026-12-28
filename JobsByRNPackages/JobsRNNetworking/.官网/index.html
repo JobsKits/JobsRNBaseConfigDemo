@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#076884;--light:#75dced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@jobs-rn/networking</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../../.官网/Detail.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Reader.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/SourceLinks.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>@jobs-rn/networking</strong></a>
+<nav aria-label="页内导航"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<article class="hero">
+<div><div class="kicker">React Native　/　JobsRNNetworking</div>
+<h1>网络请求与超时</h1><div class="pkg">@jobs-rn/networking</div>
+<div class="intro"><p>为单次请求、并行调用或串行读取设置统一的超时，区分主动取消与超时失败，并检查 WebSocket 地址格式。端点、授权与业务响应校验由应用决定。</p></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../.官网/index.html" target="_blank" rel="noopener noreferrer">查看组件目录 ↗</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;network&quot;,&quot;topic&quot;:&quot;请求截止时间&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;等待请求&quot;,&quot;result&quot;:&quot;设定 12 秒超时&quot;,&quot;action&quot;:&quot;发起请求&quot;},{&quot;display&quot;:&quot;请求中&quot;,&quot;result&quot;:&quot;等待服务端回显&quot;,&quot;action&quot;:&quot;收到响应&quot;},{&quot;display&quot;:&quot;已返回&quot;,&quot;result&quot;:&quot;请求结束，清理超时任务&quot;,&quot;action&quot;:&quot;重新准备&quot;}]}" data-color="#076884">
+<figcaption class="caption">请求截止时间 <span>离线交互模拟</span></figcaption>
+<div class="model"><div class="fallback">等待请求</div>
+<canvas tabindex="0" aria-label="请求截止时间，点按或拖动、方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">设定 12 秒超时</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">发起请求</button></div></div>
+</figure></article>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>0.88.1</strong>宿主 React Native</div><div><strong>[16.4, +∞)</strong>宿主最低 iOS</div><div><strong>API [24, +∞)</strong>宿主最低 Android</div><div><strong>0</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b><span>私有包 <code>@jobs-rn/networking</code>，版本 <code>1.0.0</code>。宿主使用 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> <code>[22.13.0, 23.0.0) ∪ [24.3.0, 25.0.0) ∪ [26.0.0, +∞)</code>、<a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer"><strong>React Native</strong></a> <code>0.88.1</code> 与 <a href="https://expo.dev/" target="_blank" rel="noopener noreferrer"><strong>Expo</strong></a> <code>[58.1.0, 58.2.0)</code>，移动端最低目标为 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> [16.4, +∞) 和 <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer"><strong>Android</strong></a> API [24, +∞)。需要 <code>fetch</code>、<code>AbortController</code>、<code>URL</code> 和可取消的网络调用。业务代码应将传入的 <code>signal</code> 继续传给所有底层请求。</span></p>
+
+<p id="storage"><b>数据库与版本</b><span>无持久化与内置响应缓存。超时定时器和外部取消监听在请求结束时释放。</span></p></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>公开接口</h3><ul><li><code>requestWithTimeout(url, options?, timeoutMs?)</code> 返回 <code>Response</code>。若要把读取响应体也计入时限，使用 <code>withRequestTimeout(run, { signal, timeoutMs })</code> 将读取放到回调内。</li><li>默认时限 12,000 毫秒。有效范围为 1 至 2,147,483,647 的整数。非法值报 <code>RangeError</code>，外部取消报 <code>AbortError</code>，到期报 <code>TimeoutError</code>。并发任务中有分支失败时，其他分支收到相同的取消信号，调用方仍能读到原始错误。忽略取消信号的操作可能仍在后台执行。</li><li><code>isWebSocketURL</code> 接受带主机名的 <code>ws</code> 或 <code>wss</code> 地址，拒绝含凭据、空白或片段的地址。格式通过不代表主机可达。</li></ul><h3>宿主调用</h3><p>调用方见<a href="../../JobsRNServices/src/Sections/networking/network.tsx" target="_blank" rel="noopener noreferrer">网络演示</a>。</p>
+<p>无运行时包依赖，类型检查沿用宿主工具链。</p></div><div><h3>接入与调用</h3><p>在工程根目录执行 <code>npm ci</code>，从应用源码按包名导入。</p>
+<div class="code"><details open><summary>ts</summary><pre><code>import { isWebSocketURL, withRequestTimeout } from '@jobs-rn/networking';
+
+export function loadText(url: string, signal: AbortSignal) {
+  return withRequestTimeout(async deadline =&gt; {
+    const response = await fetch(url, { signal: deadline });
+    if (!response.ok) throw new Error(String(response.status));
+    return response.text();
+  }, { signal, timeoutMs: 12_000 });
+}
+
+export const valid = isWebSocketURL('wss://example.org/echo');</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+</div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="宿主请求链 → withRequestTimeout → 独立取消控制器 → 底层请求与读取" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">宿主请求链</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">withRequestTimeout</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">独立取消控制器</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">底层请求与读取</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;宿主请求链&quot;] --&gt; B[&quot;withRequestTimeout&quot;]
+    B --&gt; C[&quot;独立取消控制器&quot;]
+    C --&gt; D[&quot;底层请求与读取&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>调用流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="调用流程，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="校验时限与外部信号 → 执行请求并监听取消 → 完成或触发超时 → 清理计时器与监听" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">校验时限与外部信号</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">执行请求并监听取消</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">完成或触发超时</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">清理计时器与监听</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    A[&quot;校验时限与外部信号&quot;] --&gt; B[&quot;执行请求并监听取消&quot;]
+    B --&gt; C[&quot;完成或触发超时&quot;]
+    C --&gt; D[&quot;清理计时器与监听&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>工程接入评估</strong><div class="total">81<small> / 100</small></div><div class="rubric">2026-12-26 按本仓 1.0.0 源码与接入条件评估，运行结果另见<a href="../../../.项目相关报告/RN App 骨架资产盘点.md" target="_blank" rel="noopener noreferrer">资产盘点</a>。</div></div>
+<div><div class="row"><strong>接口</strong><span class="points">25 / 25</span><div>单请求和组合调用共用时限逻辑，区分取消、超时与参数错误。</div></div><div class="row"><strong>接入</strong><span class="points">20 / 20</span><div>网络演示按包名使用公开入口，示例与入参同源。</div></div><div class="row"><strong>维护</strong><span class="points">15 / 15</span><div>包清单、用法、架构图、流程图和验收步骤齐备。</div></div><div class="row"><strong>复用条件</strong><span class="points">21 / 25</span><div><mark>统一管理截止时间。底层是否真的中断取决于对取消信号的支持。</mark></div></div><div class="row"><strong>真机证据</strong><span class="points">0 / 15</span><div><mark>待验。在授权的测试端点分别模拟慢响应、手动取消和正常读取，检查离页后的状态。</mark></div></div></div></div>
+<div class="validation"><h3>验收</h3><p>在根目录核对本包与官网，依赖解析失败时先检查工作区软链接、锁文件及宿主版本。</p>
+<div class="code"><details open><summary>shell</summary><pre><code>npm run check:packages -- @jobs-rn/networking
+npm run test:packages
+npm run check:sites</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+<p>2026-12-26 在 <a href="https://www.apple.com/macos/" target="_blank" rel="noopener noreferrer"><strong>MacOS</strong></a> 27.3.1 arm64、Node.js 26.15.1 运行<a href="../../../Tests/runtime-core.test.mjs" target="_blank" rel="noopener noreferrer">本包用例</a>，3 项通过，失败与跳过均为 0。覆盖地址校验、取消监听清理及模拟超时。未请求外部服务。</p>
+<p>包内可运行 <code>npm run typecheck</code>。源码或依赖变化后，在目标设备复测以下场景，单独记录平台、失败与跳过项。在授权的测试端点分别模拟慢响应、手动取消和正常读取，检查离页后的状态。</p></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>@jobs-rn/networking · 1.0.0</span><span>Three.js r180 · Mermaid</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+</body></html>

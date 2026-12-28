@@ -23,7 +23,7 @@ const icon=(name,size=19)=>`<svg aria-hidden="true" width="${size}" height="${si
 const chip=(label,n)=>`<div class="stat"><strong>${n}</strong><span>${label}</span></div>`
 
 function header(name, detail){
-  const prefix=detail?'../../官网/':'./'
+  const prefix=detail?'../../.官网/':'./'
   const sections=detail?menu:[['overview','统计概览'],['directory','组件目录'],['scope','收录说明'],['storage','数据库与版本']]
   const scripts=detail?['Three','Reader',...(detail.demo.door?['AuthDoor']:[]),'Scene']:['Three','Directory']
   scripts.push('SourceLinks','LanguageData','Language')
@@ -88,8 +88,8 @@ export function directory(rows, deps, platforms){
 </section>
 <section class="block" id="storage"><h2>数据库与版本</h2>
 <div class="notes">
-<div><h3>iOS 与 Android</h3><p>根工程使用 React Native ${esc(deps['react-native'])} 与 Expo ${esc(deps.expo)}。偏好、资料与草稿通过 AsyncStorage ${esc(deps['@react-native-async-storage/async-storage'])} 保存。导入的媒体由应用管理，数据库演示各自使用本地文件。引擎实际版本需在对应设备查询。</p></div>
-<div><h3>Web 与独立宿主</h3><p>Web 复用根工程的 React Native Web ${esc(deps['react-native-web'])}。网站的主题和语言保存在浏览器本地，原生数据库与设备权限需另验。独立宿主的共享目录只在内存保留主题、搜索和选中项。其 React Native 版本分别为${platforms.map(([id,v])=>esc((names[id] || id)+' '+v)).join('、')}。</p></div>
+<div><h3>iOS 与 Android</h3><p>根工程使用 React Native ${esc(versionRange(deps['react-native']))} 与 Expo ${esc(versionRange(deps.expo))}。偏好、资料与草稿通过 AsyncStorage ${esc(versionRange(deps['@react-native-async-storage/async-storage']))} 保存。导入的媒体由应用管理，数据库演示各自使用本地文件。引擎实际版本需在对应设备查询。</p></div>
+<div><h3>Web 与独立宿主</h3><p>Web 复用根工程的 React Native Web ${esc(versionRange(deps['react-native-web']))}。网站的主题和语言保存在浏览器本地，原生数据库与设备权限需另验。独立宿主的共享目录只在内存保留主题、搜索和选中项。其 React Native 版本分别为${platforms.map(([id,v])=>esc((names[id] || id)+' '+versionRange(v))).join('、')}。</p></div>
 </div>
 <dl class="storage-list">${rows.map(m=>`<div><dt><a href="${esc(m.href)}#storage" ${external}>${esc(m.name)} ↗</a> <small>v${esc(m.version)}</small></dt><dd>${esc(m.storageText)}</dd></div>`).join('')}</dl>
 </section></main>
@@ -109,13 +109,32 @@ export function code(lang,text,open=true) {
   return `<div class="code"><details${open?' open':''}><summary>${esc(lang)}</summary><pre><code>${escaped}</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>`
 }
 
+// 仅转换清单中的正式版本范围。精确版本、路径和其他来源按原值展示。
+export function versionRange(value) {
+  const intervals = value.split(/\s*\|\|\s*/).map(part => {
+    const bounds = part.match(/^(?:(>=?)\s*(\d+(?:\.\d+){0,2}))?\s*(?:(<=?)\s*(\d+(?:\.\d+){0,2}))?$/)
+    if (bounds && (bounds[1] || bounds[3])) {
+      const [, left, min, right, max] = bounds
+      return `${left === '>=' ? '[' : '('}${min ?? '−∞'}, ${max ?? '+∞'}${right === '<=' ? ']' : ')'}`
+    }
+    const npm = part.match(/^([~^])(\d+)\.(\d+)\.(\d+)$/)
+    if (!npm) return null
+    const [, op, major, minor, patch] = npm
+    const upper = op === '^' && major !== '0' ? `${Number(major) + 1}.0.0`
+      : op === '~' || minor !== '0' ? `${major}.${Number(minor) + 1}.0`
+      : `0.0.${Number(patch) + 1}`
+    return `[${part.slice(1)}, ${upper})`
+  })
+  return intervals.includes(null) ? value : intervals.join(' ∪ ')
+}
+
 function dependencyList(links){
   if(!links.length)return ''
   const groups=[]
   for(const [kind,label] of [['owned','自建 · 官网'],['external','外援 · GitHub']]){
     const entries=links.filter(item=>item.kind===kind)
     if(!entries.length)continue
-    const anchors=entries.map(({name,href})=>'<a class="dependency" href="'+esc(href)+'" '+external+'>'+esc(name)+'</a>')
+    const anchors=entries.map(({label,href})=>'<a class="dependency" href="'+esc(href)+'" '+external+'>'+esc(label)+'</a>')
     groups.push('<div class="dep-group '+kind+'"><span class="dep-label">'+label+'</span><div class="dep-links">'+anchors.join('')+'</div></div>')
   }
   return '<div class="dependencies"><b>清单依赖</b><div>'+groups.join('')+'</div></div>'
@@ -133,7 +152,7 @@ export function detail(m) {
 <div><div class="kicker">React Native　/　${esc(m.folder)}</div>
 <h1>${esc(m.title)}</h1><div class="pkg">${esc(m.name)}</div>
 <div class="intro">${m.scope}</div>
-<div class="actions"><a href="#install">开始接入</a><a href="../../官网/index.html" ${external}>查看组件目录 ↗</a></div></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../.官网/index.html" ${external}>查看组件目录 ↗</a></div></div>
 <figure class="stage"${demo.door?' data-door="rn"':''} data-demo="${esc(JSON.stringify(demo))}" data-color="${primary}">
 <figcaption class="caption">${esc(demo.topic)} <span>离线交互模拟</span></figcaption>
 <div class="model"><div class="fallback">${esc(demo.states[0].display)}</div>

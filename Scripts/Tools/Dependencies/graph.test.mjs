@@ -40,10 +40,10 @@ function fixture(t) {
   };
   write('package.json', root);
   write('Local/JobsWidget/package.json', local);
-  write('Local/官网/package.json', { name: 'non-workspace' });
+  write('Local/.官网/package.json', { name: 'non-workspace' });
   write('package-lock.json', lock);
-  const graph = file('官网/Dependencies/graph.json');
-  const cache = file('官网/Dependencies/offline.js');
+  const graph = file('.官网/Dependencies/graph.json');
+  const cache = file('.官网/Dependencies/offline.js');
   return { file, write, run, lock, graph, cache };
 }
 
@@ -107,7 +107,7 @@ test('验证失败或缺锁保留底稿，安装收尾只告警', t => {
 test('拒绝通过软链接覆盖站点外的文件', t => {
   const { file, run } = fixture(t);
   mkdirSync(file('target'));
-  symlinkSync(file('target'), file('官网'), 'junction');
+  symlinkSync(file('target'), file('.官网'), 'junction');
   assert.notEqual(run().status, 0);
   assert(!existsSync(file('target/Dependencies')));
 });

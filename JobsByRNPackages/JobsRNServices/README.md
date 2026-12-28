@@ -29,7 +29,7 @@
 
 > 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNServices/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -77,7 +77,7 @@ WebSocket 日志写入时和 WCDB 时间展示时使用宿主 `formatLocale`。�
 
 调用方见[演示页分发](../../App/Demo.tsx)。
 
-[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/codecs`](../JobsRNCodecs/官网/index.html) `1.0.0`、[`@jobs-rn/networking`](../JobsRNNetworking/官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/官网/index.html) `1.0.0`、`expo ~58.1.0`、`expo-audio ~58.0.12`、`expo-clipboard ~58.0.4`、`expo-file-system ~58.0.15`、`expo-image-manipulator ~58.0.16`、`expo-image-picker ~58.0.10`、`expo-sensors ~58.0.5`、`expo-sqlite ~58.0.18`、`expo-video ~58.0.14`、`jpeg-js ^0.4.4`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
+[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/codecs`](../JobsRNCodecs/.官网/index.html) `1.0.0`、[`@jobs-rn/networking`](../JobsRNNetworking/.官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/.官网/index.html) `1.0.0`、`expo ~58.1.0`、`expo-audio ~58.0.12`、`expo-clipboard ~58.0.4`、`expo-file-system ~58.0.15`、`expo-image-manipulator ~58.0.16`、`expo-image-picker ~58.0.10`、`expo-sensors ~58.0.5`、`expo-sqlite ~58.0.18`、`expo-video ~58.0.14`、`jpeg-js ^0.4.4`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
 
 ## 六、<span id="architecture">架构</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

@@ -21,5 +21,5 @@ const result = await build({
   globalName: 'CatalogThree', bundle: true, minify: true, write: false, format: 'iife',
   target: 'es2020', legalComments: 'inline',
 });
-writeFileSync(new URL('../../../JobsByRNPackages/官网/Three.js', import.meta.url),
+writeFileSync(new URL('../../../JobsByRNPackages/.官网/Three.js', import.meta.url),
   '/*! Three.js r180\n' + read('LICENSE') + '*/\n' + result.outputFiles[0].text);

@@ -37,7 +37,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：231（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：232（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 以当前工作区 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 的 `RootListVC.makeDemo2D()` 为首页基准，当前 RN 目录登记 19 组、147 条一级 Demo 和 25 条二级路由。原目录于 2026-11-27 至 2026-11-30 核对，2026-12-04 增加九宫格与朋友圈。 2026-12-20 增加独立 JobsRemoteKits 演示。
 
@@ -45,7 +45,7 @@
 
 ## 一、<span id="route-status">接入状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-> 计数依据实际页面分发分支。子目录按导航入口计数，页面内表单、弹窗、回复等操作由相应功能页面承载。[首页浮钟、侧栏与底栏](<./RN App 骨架资产盘点.md>)属于宿主界面，沿用现有路由，不另计 Demo。原生运行和交互结论以项目的验收记录为准。
+> 计数依据实际页面分发分支。子目录按导航入口计数，页面内表单、弹窗、回复等操作由相应功能页面承载。[首页搜索、浮钟、侧栏与底栏](<./RN App 骨架资产盘点.md>)属于宿主界面，沿用现有路由，不另计 Demo。原生运行和交互结论以项目的验收记录为准。
 
 | 粒度 | 功能已接入 | 控件已接入 | 服务已接入 | 子目录已接入 | 功能待补齐 | 待移植 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -63,6 +63,8 @@
 
 2026-12-26 用[浏览器巡检](../Tests/Inspection/check-locales.mjs)从首页逐项进入 147 个一级和 25 个二级入口，11 种语言共 1,892 次通过。每格分子为通过的语言数。核对返回与主题标签、首屏文案、输入提示、读屏标签和可见内嵌页面。另对首组 6 页逐语言验证操作，详见[资产盘点](<./RN App 骨架资产盘点.md>)。原生专属能力、43 个占位页、2 个未完整实现的网络方法和 6 个子目录只按实际可见内容验收。姓名和验证码字形按字段保留，未做母语审校。
 
+2026-12-28 官网首屏手机、交互区手机及 iOS 和 Android 模拟器均按下表 172 个入口对照首屏与目录图标，修复后逐页重跑。默认简体中文浅色，另测深色搜索及 JobsRemoteKits 授权状态。43 个待移植入口仅验当前说明页。按路由 ID 可在本地 `.项目相关报告/build/2026-12-28-visual/index.html` 查看前后截图，范围见[资产盘点](<./RN App 骨架资产盘点.md>)。下表的多语言与主题列保留此前各轮的实测结果。
+
 2026-12-27 全局主题与语言复测从首页及子目录进入每个入口。「11 语 · 三模式」表示系统浅色时切换 11 种语言，系统深色时再查英文和简体中文。两批均在页内切换手选白天、黑夜、跟随系统并返回首页。另在 Chrome 逐页切换明暗。模拟器检查使用临时测试入口调用实际按钮回调并读取原生视图，截图与文本分开留存。普通消息和进阶消息等页内分支不另算路由，未逐个穷举所有操作。见[检查方法](../Tests/Inspection/README.md#native-theme)和[验收范围](<./RN App 骨架资产盘点.md>)。
 
 2026-12-27 iPhone 13 真机使用 iOS 27.4、系统深色。每页 13 步覆盖 11 种语言、白天、黑夜、跟随系统与返回。首轮 169/172 通过，时钟、农历、日历三页的他加禄语出现中文日期，修复后连同相关入口复测 18/18。表中「复测」指第二批，「占位」只代表说明、菜单、遮罩、主题和返回，未移植的业务不可执行。检查通过临时入口调用已挂载控件的回调，读取原生视图，不代表每个按钮都由手指点按。硬件权限见[资产盘点](<./RN App 骨架资产盘点.md>)。
@@ -78,7 +80,7 @@
 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 功能已接入 | [PlatformLab.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/PlatformLab.tsx>) | [JobsMPaaSDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift>) |  | 11/11 首屏与操作 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 功能已接入 | [Sandbox.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/Sandbox.tsx>) | [JobsSandboxDemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift>) |  | 11/11 首屏与操作 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 复测 |
 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 功能已接入 | [OfflinePWA.tsx](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/OfflinePWA.tsx>) | [JobsPWADemoVC.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift>) | 随包运行离线页面，远程 HTTPS 页面可检测浏览器的实际 SW 和 CacheStorage。 | 11/11 首屏与操作 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
-| JobsRemoteKits | `JobsRemoteKitsDemo` | 功能已接入 | [离线授权练习](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/JobsRemoteKits.tsx>) | — | 练习界面、倒计时、网格和指针跟随宿主语言及主题 | 11/11 首屏与操作 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 离线练习 130 项 |
+| JobsRemoteKits | `JobsRemoteKitsDemo` | 功能已接入 | [离线授权练习](<../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/JobsRemoteKits.tsx>) | — | 练习界面、倒计时、网格和指针跟随宿主语言及主题。四处实测拒绝、授权、定位、撤销和 30 秒自然到期。 | 11/11 首屏与操作 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 离线练习 130 项 |
 
 ### 2.2、<span id="database">数据库</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -160,7 +162,7 @@
 | Demo | 路由 ID | 状态 | RN 源码 | Swift 源码 | 接入说明 | Web 多语言复测 | Android 模拟器 | iOS 模拟器 | iPhone 13 真机 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🔽 下拉三角小菜单 | `FSPopoverDemoVC` | 控件已接入 | [Overlays.tsx](<../JobsByRNPackages/JobsRNComponents/src/Sections/navigation/Overlays.tsx>) | [Demo@FSPopoverView.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@FSPopoverView.swift>) |  | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
-| 🏞️ 利用第三方进行图片加载 | `PicLoadDemoVC` | 控件已接入 | [MediaEffects.tsx](<../JobsByRNPackages/JobsRNComponents/src/Sections/shared/MediaEffects.tsx>) | [Demo@图片加载.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@图片加载/Demo@图片加载.swift>) | 支持可用与失效 URL、重新加载、预览及查询缓存。由 RN Image 承载，Swift 各图片框架的单独策略待补。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
+| 🏞️ 利用第三方进行图片加载 | `PicLoadDemoVC` | 控件已接入 | [MediaEffects.tsx](<../JobsByRNPackages/JobsRNComponents/src/Sections/shared/MediaEffects.tsx>) | [Demo@图片加载.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@图片加载/Demo@图片加载.swift>) | 支持可用与失效 URL、重新加载、预览及查询缓存。由 RN Image 承载，官网使用同一张图片的离线副本。Swift 各图片框架的单独策略待补。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 | 🍚 选择器 | `BRPickerDemoVC` | 控件已接入 | [Inputs.tsx](<../JobsByRNPackages/JobsRNComponents/src/Sections/system-ui/Inputs.tsx>) | [Demo@BRPickerViewSwift.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@BRPickerViewSwift.swift>) |  | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 | 🌛 朋友圈@GKPhotoBrowserByUIKit | `GKPhotoBrowserByUIKitDemoVC` | 功能已接入 | [Moments.tsx](<../JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/Moments.tsx>) | [Demo@UIKIit朋友圈ByGKPhotoBrowser.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift>) | 使用 RN 列表、媒体缩放与播放，保留对应的分组排版。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 | 🌛 朋友圈@GKPhotoBrowserByTexture | `GKPhotoBrowserByTextureSwiftSupportDemoVC` | 功能已接入 | [Moments.tsx](<../JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/Moments.tsx>) | [Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift>) | 使用 RN 列表、媒体缩放与播放，保留对应的平铺排版。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
@@ -333,7 +335,7 @@
 
 | Demo | 路由 ID | 状态 | RN 源码 | Swift 源码 | 接入说明 | Web 多语言复测 | Android 模拟器 | iOS 模拟器 | iPhone 13 真机 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 九宫格 | `JobsMediaGridDemoVC` | 控件已接入 | [MediaGridDemo.tsx](../JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/MediaGridDemo.tsx) | — | 独立组件支持编辑和只读模式 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 复测 |
+| 九宫格 | `JobsMediaGridDemoVC` | 控件已接入 | [MediaGridDemo.tsx](../JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/MediaGridDemo.tsx) | — | 独立组件支持编辑和只读模式。修正 Android 取整导致的换行，四处实测每行三列。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 复测 |
 | 朋友圈 | `JobsMediaGridMomentsDemoVC` | 功能已接入 | [Moments.tsx](../JobsByRNPackages/JobsRNSocial/src/Sections/basic-navigation/Moments.tsx) | — | 使用本地动态与只读九宫格 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

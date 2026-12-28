@@ -71,8 +71,8 @@ test('首页侧栏五项在全部语言中单行显示，保留完整读屏标�
   let language;
   const { HomeDrawer } = loadModule('App/HomeMenus.tsx', {
     'react-native': { ...native, Image: 'Image', ScrollView: 'ScrollView' },
-    './CatalogIcon': { SystemSymbol: 'SystemSymbol' },
     '@jobs-rn/shell': {
+      Icon: 'Icon',
       useEnvironment: () => ({ colors, prefs: { installDate: 0 }, t: key => translateUI(key, language) }),
       displayDate: () => '2026.12.27 12:00:00',
     },
@@ -111,7 +111,7 @@ test('首页浮钟不占用目录高度，开屏、菜单、排序和离开首�
     '@jobs-rn/floating-tools': { FloatingTools: 'FloatingTools' },
     '@jobs-rn/social': {}, '@jobs-rn/catalog': { translateCatalogText: t },
     '@jobs-rn/shell': { useEnvironment: () => ({ colors, t, prefs }), Header: 'Header' },
-    './catalog': { groups, orderedGroups: () => groups, splitTitle: t },
+    './catalog': { groups, homeCatalog: () => ({ shownGroups: groups, pinned: [] }), splitTitle: t },
     './CatalogSection': { CatalogSection: 'Section', useReduceCatalogMotion: () => false },
     './CatalogIcon': {}, './HomeMenus': { HomeMenuButton: 'MenuButton', HomeDrawer: 'Drawer', HomeMenu: 'Menu' },
     '../Assets/fuse-press.wav': 1, '../Assets/icon.png': 2,
@@ -358,9 +358,13 @@ test('九宫格限制预览和导入数量，切换主题时保留来源菜单�
       },
     },
   }, { setTimeout: callback => { longPress = callback; }, clearTimeout() {} });
-  render({ items }).props.onLayout({ nativeEvent: { layout: { width: 360 } } });
+  const gridWidth = 359.62;
+  render({ items }).props.onLayout({ nativeEvent: { layout: { width: gridWidth } } });
   const readOnly = [...elements(render({ items }))].filter(node => node.props.accessibilityRole === 'button');
   assert.equal(readOnly.length, 9);
+  const edge = style(readOnly[0]).width;
+  assert(3 * edge + 12 <= gridWidth - 0.5, '留出测量取整误差，防止第三格掉到第二行');
+  assert(4 * edge > gridWidth);
   readOnly[8].props.onPress();
   const gallery = findProps(render({ items }), 'initial', 8);
   assert.equal(gallery.items.length, 9);
@@ -570,5 +574,37 @@ test('桌面和鸿蒙的 31 个入口、详情与搜索跟随当前语言，保�
     input.onChangeText(title);
     assert(rows(render()).some(node => node.key === selected.key));
     input.onChangeText('');
+  }
+});
+
+test('系统开关共用宿主配色，菜单收起后没有可见边框', () => {
+  for (const OS of ['ios', 'android', 'web']) {
+    const shell = loadModule(src('Shell', 'ui.tsx'), {
+      'react-native': {
+        ...native, Platform: { OS }, Switch: 'Switch', ScrollView: 'ScrollView',
+        Animated: { View: 'AnimatedView', Value: class {} },
+      },
+      '@expo/vector-icons/Ionicons': {},
+      './preferences': { useEnvironment: () => ({ colors: darkColors }) },
+      react: { useRef: current => ({ current }), useEffect() {} },
+    });
+    for (const scheme of [colors, darkColors]) {
+      for (const value of [false, true]) {
+        let received;
+        const control = shell.ThemedSwitch({ colors: scheme, value, accessibilityLabel: '编辑', onValueChange: v => { received = v; } });
+        assert.equal(control.props.accessibilityLabel, '编辑');
+        assert.equal(control.props.value, value);
+        assert.equal(control.props.trackColor[value], value ? scheme.accent : scheme.border);
+        assert.equal(control.props.thumbColor, value ? scheme.accentText : scheme.text);
+        if (OS === 'web') assert.equal(control.props.activeThumbColor, scheme.accentText);
+        control.props.onValueChange(!value);
+        assert.equal(received, !value);
+      }
+    }
+    for (const open of [false, true]) {
+      const panel = shell.Panel({ open, anchor: { right: 10, top: 0, width: 200 }, height: 120 });
+      assert.equal(Object.assign({}, ...panel.props.style).borderWidth, open ? 1 : 0);
+      assert.equal(panel.props.pointerEvents, open ? 'auto' : 'none');
+    }
   }
 });

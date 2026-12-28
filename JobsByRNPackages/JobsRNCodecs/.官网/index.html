@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#076884;--light:#75dced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@jobs-rn/codecs</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../../.官网/Detail.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Reader.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/SourceLinks.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>@jobs-rn/codecs</strong></a>
+<nav aria-label="页内导航"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<article class="hero">
+<div><div class="kicker">React Native　/　JobsRNCodecs</div>
+<h1>图片与字符串编解码</h1><div class="pkg">@jobs-rn/codecs</div>
+<div class="intro"><p>将文本压缩归档、历史归档读取、图像字节编码和 PNG 生成集中在纯函数中。图片前后缀用于辨认数据格式，请勿把编码结果当作加密数据。</p></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../.官网/index.html" target="_blank" rel="noopener noreferrer">查看组件目录 ↗</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;transform&quot;,&quot;topic&quot;:&quot;字节与 Base64 互转&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;RN&quot;,&quot;result&quot;:&quot;文本转为 UTF-8 字节&quot;,&quot;action&quot;:&quot;查看字节&quot;},{&quot;display&quot;:&quot;52 4E&quot;,&quot;result&quot;:&quot;十六进制 · 2 字节&quot;,&quot;action&quot;:&quot;转 Base64&quot;},{&quot;display&quot;:&quot;Uk4=&quot;,&quot;result&quot;:&quot;Base64 编码结果&quot;,&quot;action&quot;:&quot;解码还原&quot;}]}" data-color="#076884">
+<figcaption class="caption">字节与 Base64 互转 <span>离线交互模拟</span></figcaption>
+<div class="model"><div class="fallback">RN</div>
+<canvas tabindex="0" aria-label="字节与 Base64 互转，点按或拖动、方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">文本转为 UTF-8 字节</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">查看字节</button></div></div>
+</figure></article>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>0.88.1</strong>宿主 React Native</div><div><strong>[16.4, +∞)</strong>宿主最低 iOS</div><div><strong>API [24, +∞)</strong>宿主最低 Android</div><div><strong>1</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b><span>私有包 <code>@jobs-rn/codecs</code>，版本 <code>1.0.0</code>。宿主使用 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> <code>[22.13.0, 23.0.0) ∪ [24.3.0, 25.0.0) ∪ [26.0.0, +∞)</code>、<a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer"><strong>React Native</strong></a> <code>0.88.1</code> 与 <a href="https://expo.dev/" target="_blank" rel="noopener noreferrer"><strong>Expo</strong></a> <code>[58.1.0, 58.2.0)</code>，移动端最低目标为 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> [16.4, +∞) 和 <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer"><strong>Android</strong></a> API [24, +∞)。需要 <code>Uint8Array</code> 与 <a href="https://github.com/nodeca/pako" target="_blank" rel="noopener noreferrer"><strong>pako</strong></a>。仅处理内存数据，图片选择、格式转换和文件读写交给宿主。</span></p>
+<div class="dependencies"><b>清单依赖</b><div><div class="dep-group external"><span class="dep-label">外援 · GitHub</span><div class="dep-links"><a class="dependency" href="https://github.com/nodeca/pako" target="_blank" rel="noopener noreferrer">pako [2.1.0, 3.0.0)</a></div></div></div></div>
+<p id="storage"><b>数据库与版本</b><span>无持久化。文本归档采用 <code>JobsZlib1:</code> 标记，支持读取匹配的历史二进制归档。图片编码字符串需要保留约定前后缀。</span></p></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>公开接口</h3><ul><li><code>compressString</code> 与 <code>decompressString</code> 成对使用。去除空白后的归档和解压输出分别限制为 2,000,000 个字符串代码单元。无效归档或损坏数据会抛错。</li><li><code>imageCodecs</code> 与 <code>ImageCodec</code> 覆盖 Hexadecimal、Base16、Base32、Base64、Base85、MIME。<code>encodeImage</code> 和 <code>decodeImage</code> 必须使用同一编码。<code>encodeBase64</code> 只返回普通编码。</li><li><code>encodePNG(width, height, rgba)</code> 使用连续 RGBA 字节。宽高需为正整数，输入长度等于宽 × 高 × 4，调用方需限制图像尺寸。</li></ul>
+<p>六种格式均支持空字节往返。Base32、Base64 和 MIME 允许省略填充，显式填充必须完整。PNG 宽高必须为正整数。</p><h3>宿主调用</h3><p>调用方见<a href="../../JobsRNServices/src/Sections/utilities/stringTools.tsx" target="_blank" rel="noopener noreferrer">字符串演示</a>、<a href="../../JobsRNServices/src/Sections/shared/photos.tsx" target="_blank" rel="noopener noreferrer">图片存储演示</a>、<a href="../../JobsRNServices/src/index.ts" target="_blank" rel="noopener noreferrer">兼容导出</a>。</p></div><div><h3>接入与调用</h3><p>在工程根目录执行 <code>npm ci</code>，从应用源码按包名导入。</p>
+<div class="code"><details open><summary>ts</summary><pre><code>import { compressString, decompressString, encodeImage, decodeImage, encodePNG } from '@jobs-rn/codecs';
+
+export const restored = decompressString(compressString('示例文本'));
+const pixels = new Uint8Array([32, 98, 210, 255]);
+const png = encodePNG(1, 1, pixels);
+export const bytes = decodeImage(encodeImage(png, 'Base64'), 'Base64');</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+</div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="文本或图像字节 → 公开编解码函数 → 压缩器或编码表 → 归档或 PNG 数据" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">文本或图像字节</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">公开编解码函数</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">压缩器或编码表</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">归档或 PNG 数据</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;文本或图像字节&quot;] --&gt; B[&quot;公开编解码函数&quot;]
+    B --&gt; C[&quot;压缩器或编码表&quot;]
+    C --&gt; D[&quot;归档或 PNG 数据&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>调用流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="调用流程，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="输入原文 → 压缩并加归档标记 → 识别标记和校验上限 → 还原原文或报告错误" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">输入原文</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">压缩并加归档标记</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">识别标记和校验上限</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">还原原文或报告错误</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    A[&quot;输入原文&quot;] --&gt; B[&quot;压缩并加归档标记&quot;]
+    B --&gt; C[&quot;识别标记和校验上限&quot;]
+    C --&gt; D[&quot;还原原文或报告错误&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>工程接入评估</strong><div class="total">81<small> / 100</small></div><div class="rubric">2026-12-26 按本仓 1.0.0 源码与接入条件评估，运行结果另见<a href="../../../.项目相关报告/RN App 骨架资产盘点.md" target="_blank" rel="noopener noreferrer">资产盘点</a>。</div></div>
+<div><div class="row"><strong>接口</strong><span class="points">25 / 25</span><div>入口分开处理文本、带标记图片和原始字节，公开编码选项类型。</div></div><div class="row"><strong>接入</strong><span class="points">20 / 20</span><div>字符串演示按包名使用公开入口，示例与入参同源。</div></div><div class="row"><strong>维护</strong><span class="points">15 / 15</span><div>包清单、用法、架构图、流程图和验收步骤齐备。</div></div><div class="row"><strong>复用条件</strong><span class="points">21 / 25</span><div><mark>无需界面。同步压缩和整图缓冲会占用主线程与内存，宿主需先控制输入尺寸。</mark></div></div><div class="row"><strong>真机证据</strong><span class="points">0 / 15</span><div><mark>待验。在目标运行时回读中英文及表情文本，逐种编码往返同一小图，并拒绝损坏归档。</mark></div></div></div></div>
+<div class="validation"><h3>验收</h3><p>在根目录核对本包与官网，依赖解析失败时先检查工作区软链接、锁文件及宿主版本。</p>
+<div class="code"><details open><summary>shell</summary><pre><code>npm run check:packages -- @jobs-rn/codecs
+npm run test:packages
+npm run check:sites</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+<p>2026-12-26 在 <a href="https://www.apple.com/macos/" target="_blank" rel="noopener noreferrer"><strong>MacOS</strong></a> 27.3.1 arm64、Node.js 26.15.1 运行<a href="../../../Tests/runtime-core.test.mjs" target="_blank" rel="noopener noreferrer">本包用例</a>，6 项通过，失败与跳过均为 0。覆盖文本归档、六种图像编码、空字节、非法填充、PNG 扫描行解压和小数尺寸拒绝。</p>
+<p>包内可运行 <code>npm run typecheck</code>。源码或依赖变化后，在目标设备复测以下场景，单独记录平台、失败与跳过项。在目标运行时回读中英文及表情文本，逐种编码往返同一小图，并拒绝损坏归档。</p></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>@jobs-rn/codecs · 1.0.0</span><span>Three.js r180 · Mermaid</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+</body></html>

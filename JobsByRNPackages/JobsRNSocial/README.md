@@ -27,9 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：57（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：58（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.tsx) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.tsx) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNSocial/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -85,7 +85,7 @@ export function ProfileHeader() {
 
 调用方见[演示页分发](../../App/Demo.tsx)、[认证页反馈](../../App/Forms.tsx)。
 
-[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/advanced-message-list`](../JobsRNAdvancedMessageList/官网/index.html) `1.0.0`、[`@jobs-rn/media-grid`](../JobsRNMediaGrid/官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/官网/index.html) `1.0.0`、`@react-navigation/native ^7.0.0`、`expo-audio ~58.0.12`、`expo-image-picker ~58.0.10`、`expo-video ~58.0.14`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
+[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/advanced-message-list`](../JobsRNAdvancedMessageList/.官网/index.html) `1.0.0`、[`@jobs-rn/media-grid`](../JobsRNMediaGrid/.官网/index.html) `1.0.0`、[`@jobs-rn/shell`](../JobsRNShell/.官网/index.html) `1.0.0`、`@react-navigation/native ^7.0.0`、`expo-audio ~58.0.12`、`expo-image-picker ~58.0.10`、`expo-video ~58.0.14`、`react 19.3.0`、`react-native 0.88.1`、`react-native-safe-area-context ~5.11.1`。
 
 ## 六、<span id="architecture">架构</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -93,7 +93,7 @@ export function ProfileHeader() {
 flowchart LR
     A["演示路由"] --> B["SocialDemo"]
     B --> C["头像、动态评论与消息页面"]
-    C --> D["列表或九宫格组件"]
+    C --> D["列表、三列媒体和编辑开关"]
 ```
 
 ## 七、<span id="flow">调用流程</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -126,6 +126,8 @@ npm run check:packages -- @jobs-rn/social
 npm run test:packages
 npm run check:sites
 ```
+
+2026-12-28 九宫格编辑模式默认开启。使用 [ThemedSwitch](../JobsRNShell/README.md#api) 显示当前主题的开关颜色，退出页面后释放编辑状态。控件配色见[主题回归](../../Tests/runtime-ui.test.mjs)。
 
 2026-12-26 在 [**MacOS**](https://www.apple.com/macos/) 27.3.1 arm64、Node.js 26.15.1 运行[本包用例](../../Tests/runtime-catalog.test.mjs)，2 项通过，失败与跳过均为 0。覆盖普通与进阶消息分发、媒体编号传递和第三组交互词库。原生视图及子页使用替身。
 

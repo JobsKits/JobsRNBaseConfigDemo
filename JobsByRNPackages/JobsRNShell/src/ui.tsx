@@ -1,13 +1,34 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { Animated, Easing, Image, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View, type ImageSourcePropType } from 'react-native';
 import { useEnvironment } from './preferences';
+import type { AppColors } from './theme-colors';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export function Icon({ name, color, size = 22 }: { name: IconName; color?: string; size?: number }) {
   const { colors } = useEnvironment();
   return <Ionicons name={name} size={size} color={color ?? colors.text} />;
+}
+
+export function ThemedSwitch({ colors, value, ...props }: {
+  colors: Pick<AppColors, 'accent' | 'accentText' | 'border' | 'text'>;
+  value: boolean;
+  accessibilityLabel: string;
+  onValueChange: (next: boolean) => void;
+}) {
+  // RN Web 开启时单独读取 activeThumbColor，原生端仅使用 thumbColor。
+  const web = Platform.OS === 'web' ? { activeThumbColor: colors.accentText } : {};
+  return (
+    <Switch
+      {...props}
+      {...web}
+      value={value}
+      trackColor={{ false: colors.border, true: colors.accent }}
+      ios_backgroundColor={colors.border}
+      thumbColor={value ? colors.accentText : colors.text}
+    />
+  );
 }
 
 export function HeaderButton({ icon, label, onPress, selected }: {
@@ -59,23 +80,40 @@ export function Header({ title, subtitle, image, leading, trailing, compact = fa
   );
 }
 
+export function searchKey(value: string) {
+  return value.normalize('NFKC').toLowerCase();
+}
+
 export function Highlight({ text, search }: { text: string; search?: string }) {
   const { colors } = useEnvironment();
-  if (!search) return <>{text}</>;
-  const lower = text.toLocaleLowerCase();
-  const term = search.toLocaleLowerCase();
+  const term = searchKey(search?.trim() ?? '');
+  if (!term) return <>{text}</>;
+  const lower = searchKey(text);
+  if (!lower.includes(term)) return <>{text}</>;
+
+  // 兼容字符展开或组合后，匹配下标可能不再是原文的下标。
+  const offsets: number[] = [];
+  if (lower.length !== text.length) {
+    for (const part of text.matchAll(/.\p{M}*/gsu)) {
+      for (let i = 0; i < searchKey(part[0]).length; i++) offsets.push(part.index);
+    }
+  }
+  const original = (index: number) => offsets.length ? offsets[index] ?? text.length : index;
   const pieces: ReactNode[] = [];
   let cursor = 0;
   let match = lower.indexOf(term, cursor);
   while (match !== -1) {
-    pieces.push(text.slice(cursor, match));
+    const start = original(match);
+    let end = match + term.length;
+    while (end < lower.length && original(end) === original(end - 1)) end++;
+    pieces.push(text.slice(cursor, start));
     pieces.push(
       <Text key={match} style={{ color: colors.highlightText, backgroundColor: colors.highlight }}>
-        {text.slice(match, match + term.length)}
+        {text.slice(start, original(end))}
       </Text>,
     );
-    cursor = match + term.length;
-    match = lower.indexOf(term, cursor);
+    cursor = original(end);
+    match = lower.indexOf(term, end);
   }
   pieces.push(text.slice(cursor));
   return <>{pieces}</>;
@@ -169,8 +207,9 @@ function MarqueeTitle({ title, pingPong }: { title: string; pingPong: boolean })
   );
 }
 
-export function GroupTitle({ title, count, status, number, expanded, chevron, onPress, onLongPress, testID }: {
+export function GroupTitle({ title, search, count, status, number, expanded, chevron, onPress, onLongPress, testID }: {
   title: string;
+  search?: string;
   count: number;
   status: string;
   number: number;
@@ -196,8 +235,10 @@ export function GroupTitle({ title, count, status, number, expanded, chevron, on
       </View>
       <View style={styles.groupBody}>
         <View style={styles.groupLabel}>
-          <Text style={[styles.groupTitle, styles.groupName, { color: colors.text }]}>{title}</Text>
-          <Text numberOfLines={1} style={[styles.groupTitle, { color: colors.text }]}>({count})</Text>
+          <Text style={[styles.groupTitle, styles.groupName, { color: colors.text }]}>
+            <Highlight text={title} search={search} />
+          </Text>
+          <Text numberOfLines={1} style={[styles.groupTitle, { color: colors.text, minWidth: 24, flexShrink: 0 }]}>({count})</Text>
         </View>
         <Text style={[styles.groupStatus, { color: colors.muted }]}>{status}</Text>
       </View>
@@ -240,7 +281,10 @@ export function Panel({ open, anchor, height, children }: {
       accessibilityElementsHidden={!open}
       importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
       pointerEvents={open ? 'auto' : 'none'}
-      style={[styles.panel, anchor, { height: value, backgroundColor: colors.raised, borderColor: open ? colors.border : 'transparent', elevation: open ? 10 : 0 }]}
+      style={[styles.panel, anchor, {
+        height: value, backgroundColor: colors.raised, borderColor: colors.border,
+        borderWidth: open ? StyleSheet.hairlineWidth : 0, elevation: open ? 10 : 0,
+      }]}
     >
       <ScrollView bounces={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
     </Animated.View>
@@ -263,8 +307,8 @@ const styles = StyleSheet.create({
   badge: { width: 22, height: 22, borderRadius: 11, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
   badgeText: { fontSize: 13, fontWeight: '600', fontVariant: ['tabular-nums'] },
   groupBody: { flex: 1, gap: 4 },
-  groupLabel: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  groupTitle: { fontSize: 17, fontWeight: '500' },
+  groupLabel: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  groupTitle: { fontSize: 16, fontWeight: '500' },
   groupName: { flexShrink: 1 },
   groupStatus: { fontSize: 13 },
   rowContainer: { position: 'relative' },
@@ -279,5 +323,5 @@ const styles = StyleSheet.create({
   rowSubtitle: { fontSize: 12 },
   rowRule: { height: StyleSheet.hairlineWidth, position: 'absolute', left: 58, right: 8, bottom: 0 },
   empty: { flex: 1, minHeight: 140, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 20 },
-  panel: { position: 'absolute', zIndex: 30, overflow: 'hidden', borderRadius: 12, borderWidth: StyleSheet.hairlineWidth },
+  panel: { position: 'absolute', zIndex: 30, overflow: 'hidden', borderRadius: 12 },
 });

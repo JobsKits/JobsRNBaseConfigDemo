@@ -29,7 +29,7 @@
 
 > 当前总行数：62（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNAdvancedMessageList/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -85,7 +85,7 @@ export function Inbox() {
 
 调用方见[进阶消息演示](../JobsRNSocial/src/Sections/feature-pages/MessageListDemo.tsx)。
 
-[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/shell`](../JobsRNShell/官网/index.html) `1.0.0`、`react 19.3.0`、`react-native 0.88.1`。
+[清单](./package.json)声明的运行依赖由宿主提供，包括[`@jobs-rn/shell`](../JobsRNShell/.官网/index.html) `1.0.0`、`react 19.3.0`、`react-native 0.88.1`。
 
 ## 六、<span id="architecture">架构</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

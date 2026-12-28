@@ -41,7 +41,8 @@ export function JobsMediaGrid({ items, editing = false, onChange }: {
   const selection = useRef<symbol | null>(null);
   const shake = useRef(new Animated.Value(0)).current;
   const visible = items.slice(0, maximumItems);
-  const edge = (width - 12) / 3;
+  // onLayout 可能将可用宽度向上取整。留出一个物理像素，避免第三格换行。
+  const edge = Math.max(0, (width - 12 - StyleSheet.hairlineWidth) / 3);
   const binTop = height - insets.bottom - 60;
 
   function release() {

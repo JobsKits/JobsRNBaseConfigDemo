@@ -41,3 +41,19 @@ test('city, IANA name and UTC search tolerate whitespace and case without changi
   assert.deepEqual(filterTimeZones(rows, 'no-such-zone'), []);
   assert.deepEqual(filterTimeZones(rows, '   '), rows);
 });
+
+test('世界时钟无需 shortOffset，跨年和午夜仍能保留半小时与四分之一小时偏移', () => {
+  const { createZoneTable } = loadModule('JobsByRNPackages/JobsRNWorldClock/src/index.ts', {}, {
+    Intl: { DateTimeFormat: function (locale, options) {
+      if (options?.timeZoneName === 'shortOffset') throw new RangeError('unsupported offset style');
+      return new Intl.DateTimeFormat(locale, options);
+    } },
+  });
+  const timeZones = createZoneTable([]);
+  for (const instant of ['2026-12-31T18:15:35Z', '2027-01-01T00:02:59Z']) {
+    const offsets = timeZones(new Date(instant), 'zh-CN', '本地时间').slice(1).map(row => row.offset);
+    for (const expected of ['UTC-12', 'UTC-9:30', 'UTC', 'UTC+5:45', 'UTC+8', 'UTC+14']) {
+      assert(offsets.includes(expected), expected);
+    }
+  }
+});

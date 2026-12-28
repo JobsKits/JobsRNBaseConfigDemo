@@ -27,7 +27,7 @@ jobs:
       - name: Verify project dependency data
         run: |
           node Scripts/Tools/Dependencies/graph.mjs --check
-          node 官网/Tools/site.mjs --check
+          node .官网/Tools/site.mjs --check
       - name: Check documentation and copy public assets only
         shell: bash
         run: |
@@ -35,7 +35,7 @@ jobs:
           npm run check:sites
           node Scripts/Tools/PackageSites/export.mjs "$RUNNER_TEMP/rn-pages"
       - name: Merge the project site with its component directory
-        run: node 官网/Tools/site.mjs --export "$RUNNER_TEMP/rn-pages"
+        run: node .官网/Tools/site.mjs --export "$RUNNER_TEMP/rn-pages"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/rn-pages

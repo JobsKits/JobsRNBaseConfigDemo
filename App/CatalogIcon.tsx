@@ -1,26 +1,13 @@
 import { Icon, useEnvironment } from '@jobs-rn/shell';
 import type { CatalogEntry } from '@jobs-rn/catalog';
 import { useFonts } from 'expo-font';
-import { SymbolView, type SFSymbol } from 'expo-symbols';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
-import { Animated, AppState, Easing, Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Animated, AppState, Easing, Image, StyleSheet, Text, View } from 'react-native';
 import { routeIcon } from './catalog';
 
 type IconName = ComponentProps<typeof Icon>['name'];
 
-export function SystemSymbol({ name, fallback, size = 22, color }: {
-  name: SFSymbol;
-  fallback: IconName;
-  size?: number;
-  color?: string;
-}) {
-  const { colors } = useEnvironment();
-  const otherPlatforms = <Icon name={fallback} size={size} color={color} />;
-  if (Platform.OS !== 'ios') return otherPlatforms;
-  return <SymbolView name={name} size={size} tintColor={color ?? colors.text} fallback={otherPlatforms} />;
-}
-
-// RootFoldTableCell uses these JobsIconfont glyphs alongside its SF Symbol map.
+// 保留目录自带的字形和图片，其余符号统一走同一字体。
 const glyphs: Readonly<Record<string, string>> = {
   JobsMicroApplicationDemoVC: '\uE602',
   JobsMultiSessionDemoVC: '\uE601',
@@ -30,13 +17,6 @@ const glyphs: Readonly<Record<string, string>> = {
   JobsIconfontDemoListVC: '\uE60C',
   JobsSceneDelegateDemoVC: '\uE601',
 };
-const nativeFallback: SFSymbol = 'questionmark.square.dashed';
-const usesNativeFallback = new Set([
-  'JobsAppJumpDemoVC',
-  'JobsARKitDemoVC',
-  'JobsVoicePlaybackDemoVC',
-  'JobsAvatarHistoryDemoVC',
-]);
 const compactImages: Readonly<Record<string, number>> = {
   JobsCoreDataDemoVC: require('../Assets/CatalogIcons/core-data.png'),
   JobsDeviceGuardDemoVC: require('../Assets/CatalogIcons/device-guard.png'),
@@ -62,8 +42,7 @@ export function CatalogIcon({ item }: { item: CatalogEntry }) {
   if (id === 'JobsDebugPanelDemoVC') {
     return <Image source={require('../Assets/CatalogIcons/debug-panel.png')} style={{ width: 24, height: 24 }} resizeMode="contain" />;
   }
-  const symbol = usesNativeFallback.has(id) ? nativeFallback : (item.icon as SFSymbol | undefined) ?? nativeFallback;
-  return <SystemSymbol name={symbol} fallback={fallback} color={Platform.OS === 'ios' ? tint : colors.accent} size={24} />;
+  return <Icon name={fallback} color={tint} size={24} />;
 }
 
 const progressDemos = new Set(['JobsSysProgressDemoVC', 'JobsProgressDemoVC']);

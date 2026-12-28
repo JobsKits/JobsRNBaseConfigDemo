@@ -1,15 +1,14 @@
-import { translateCatalogText, type CatalogEntry } from '@jobs-rn/catalog';
-import { Empty, Icon, ListRow, useEnvironment } from '@jobs-rn/shell';
+import { translateCatalogText } from '@jobs-rn/catalog';
+import { Empty, Highlight, Icon, ListRow, searchKey, useEnvironment } from '@jobs-rn/shell';
 import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { FlatList, Keyboard, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { entries, orderedGroups, splitTitle } from './catalog';
+import { entries, splitTitle } from './catalog';
 import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
-import { useReduceCatalogMotion } from './CatalogSection';
+import { searchCatalog } from './catalogSearch';
+import { CatalogSection, useReduceCatalogMotion } from './CatalogSection';
 import type { StackRoutes } from './navigation';
-
-type Match = { item: CatalogEntry; nested: boolean };
 
 export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Search'>) {
   const { colors, locale, prefs, t, update } = useEnvironment();
@@ -17,32 +16,23 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
   const reduceMotion = useReduceCatalogMotion();
   const [query, setQuery] = useState('');
   const [confirmClear, setConfirmClear] = useState(false);
-  const normalized = query.trim().normalize('NFKC').toLocaleLowerCase();
-  const translate = (title: string) => splitTitle(translateCatalogText(title, locale));
-  const matches: Match[] = [];
+  const [focused, setFocused] = useState(false);
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const term = query.trim();
+  const matches = searchCatalog(term, locale, prefs.order, prefs.pinned, t('置顶'));
+  const count = matches.reduce((total, group) => total + group.rows.length, 0);
+  const resultCount = (size: number) => size + ' ' + (locale === 'en' && size === 1 ? 'result' : t('个结果'));
 
-  if (normalized) {
-    const contains = (value?: string) => value?.normalize('NFKC').toLocaleLowerCase().includes(normalized);
-    function collect(item: CatalogEntry, inherited: boolean, nested: boolean) {
-      const matched = [
-        item.title, translate(item.title), item.swiftType,
-        item.subtitle, item.subtitle && translateCatalogText(item.subtitle, locale),
-        item.section, item.section && translate(item.section), ...(item.keywords ?? []),
-      ].some(contains);
-      if (inherited || matched) matches.push({ item, nested });
-      item.children?.forEach((child) => collect(child, false, true));
-    }
-    for (const group of orderedGroups(prefs.order)) {
-      const name = translate(group.title);
-      group.children?.forEach((item) => collect(item, !!(contains(group.title) || contains(name)), false));
-    }
-  }
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setCollapsed([]);
+  };
 
   const saveHistory = (value: string) => {
     const term = value.trim();
     if (!term) return;
     update((previous) => ({
-      history: [term, ...previous.history.filter((item) => item.toLocaleLowerCase() !== term.toLocaleLowerCase())].slice(0, 20),
+      history: [term, ...previous.history.filter((item) => searchKey(item) !== searchKey(term))].slice(0, 20),
     }));
   };
 
@@ -54,7 +44,7 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
 
   return (
     <View style={styles.page}>
-      <View style={[styles.searchBox, { backgroundColor: colors.surface }]}>
+      <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: focused ? colors.accent : 'transparent' }]}>
         <Icon name="search-outline" color={colors.muted} size={18} />
         <TextInput
           keyboardAppearance={colors.keyboardAppearance}
@@ -62,8 +52,11 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
           accessibilityLabel={t('搜索 Demo')}
           autoFocus
           value={query}
-          onChangeText={setQuery}
+          onChangeText={changeQuery}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           onSubmitEditing={({ nativeEvent }) => saveHistory(nativeEvent.text)}
+          autoCapitalize="none"
           autoCorrect={false}
           placeholder={t('搜索 Demo')}
           placeholderTextColor={colors.muted}
@@ -71,33 +64,60 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
           style={[styles.input, { color: colors.text }]}
         />
         {!!query && (
-          <Pressable accessibilityRole="button" accessibilityLabel={t('清空输入')} onPress={() => setQuery('')} hitSlop={10}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('清空输入')} onPress={() => changeQuery('')} hitSlop={10}>
             <Icon name="close-circle" color={colors.muted} size={19} />
           </Pressable>
         )}
       </View>
-      {normalized ? (
+      {term ? (
         <FlatList
           testID="jobs-rn-search-results"
+          key={searchKey(term)}
           data={matches}
-          contentContainerStyle={styles.items}
+          contentContainerStyle={styles.results}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          keyExtractor={({ item }) => item.id}
-          ListHeaderComponent={<Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.muted }]}>{matches.length} {locale === 'en' && matches.length === 1 ? 'result' : t('个结果')}</Text>}
+          keyExtractor={group => group.id}
+          ListHeaderComponent={<Text accessibilityLiveRegion="polite" style={[styles.status, { color: colors.muted }]}>{resultCount(count)}</Text>}
           ListEmptyComponent={<Empty title={t('没有搜索结果')} />}
-          renderItem={({ item: { item, nested } }) => (
-            <ListRow
-              title={translate(item.title)}
-              subtitle={nested && item.subtitle && item.subtitle !== item.swiftType ? translateCatalogText(item.subtitle, locale) : undefined}
-              compact={!nested}
-              search={query.trim()}
-              leading={<CatalogIcon item={item} />}
-              titleLeading={catalogTitleIcon(item, active, reduceMotion)}
-              onPress={() => open(item.id)}
-              testID={'result-' + item.id}
-            />
-          )}
+          renderItem={({ item: group }) => {
+            const { id, rows } = group;
+            const expanded = !collapsed.includes(id);
+            return (
+              <View style={[styles.group, { backgroundColor: colors.surface }]}>
+                <CatalogSection
+                  title={group.title}
+                  search={term}
+                  count={rows.length}
+                  number={group.number}
+                  status={resultCount(rows.length) + ' · ' + t(expanded ? '已展开' : '点击展开')}
+                  expanded={expanded}
+                  reduceMotion={reduceMotion}
+                  testID={'search-group-' + id}
+                  onPress={() => setCollapsed(old => old.includes(id) ? old.filter(key => key !== id) : [...old, id])}
+                >
+                  {rows.map(({ item, title, subtitle, section, nested }, index) => (
+                    <View key={item.id}>
+                      {section && section !== rows[index - 1]?.section && (
+                        <Text style={[styles.subsection, { color: colors.muted }]}>
+                          <Highlight text={section} search={term} />
+                        </Text>
+                      )}
+                      <ListRow
+                        title={title}
+                        subtitle={subtitle}
+                        search={term}
+                        leading={<CatalogIcon item={item} />}
+                        titleLeading={nested ? undefined : catalogTitleIcon(item, active, reduceMotion)}
+                        onPress={() => open(item.id)}
+                        testID={'result-' + item.id}
+                      />
+                    </View>
+                  ))}
+                </CatalogSection>
+              </View>
+            );
+          }}
         />
       ) : (
         <FlatList
@@ -118,7 +138,7 @@ export function Search({ navigation }: NativeStackScreenProps<StackRoutes, 'Sear
           ) : undefined}
           renderItem={({ item }) => (
             <View style={[styles.historyItem, { borderColor: colors.border }]}>
-              <Pressable onPress={() => setQuery(item)} accessibilityRole="button"
+              <Pressable onPress={() => changeQuery(item)} accessibilityRole="button"
                 accessibilityLabel={item} style={styles.historyTerm}>
                 <Icon name="time-outline" size={19} color={colors.muted} />
                 <Text style={[styles.historyText, { color: colors.text }]}>{item}</Text>
@@ -179,9 +199,12 @@ export function Recent({ navigation }: NativeStackScreenProps<StackRoutes, 'Rece
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  searchBox: { marginHorizontal: 16, marginVertical: 8, minHeight: 44, borderRadius: 10, paddingHorizontal: 12, alignItems: 'center', flexDirection: 'row', gap: 9 },
-  input: { flex: 1, minHeight: 44, fontSize: 17, paddingVertical: 6 },
+  searchBox: { borderWidth: 1, marginHorizontal: 16, marginVertical: 8, minHeight: 44, borderRadius: 10, paddingHorizontal: 12, alignItems: 'center', flexDirection: 'row', gap: 9 },
+  input: { outlineWidth: 0, outlineStyle: 'solid', flex: 1, minWidth: 0, minHeight: 44, fontSize: 17, paddingVertical: 6 },
   items: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 24 },
+  results: { paddingHorizontal: 26, paddingBottom: 24 },
+  group: { borderRadius: 14, overflow: 'hidden', marginBottom: 16 },
+  subsection: { paddingHorizontal: 16, paddingVertical: 6, fontSize: 13 },
   status: { fontSize: 13, paddingVertical: 9, paddingHorizontal: 8 },
   historyHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 45, paddingHorizontal: 8 },
   historyTitle: { fontSize: 16, fontWeight: '600' },

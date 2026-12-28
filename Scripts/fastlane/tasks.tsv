@@ -1,0 +1,7 @@
+check	检查 Node、npm、依赖和项目命令
+version	读取 Expo 主应用版本
+test	运行组件、目录和平台测试，输出测试结果
+typecheck	运行 TypeScript 类型检查
+build	依次导出 iOS 和 Android 的 Metro 资源
+bundle_ios	导出 iOS 资源到 build/metro-ios
+bundle_android	导出 Android 资源到 build/metro-android

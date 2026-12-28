@@ -16,7 +16,7 @@ function check() {
     if (!entry || !existsSync(resolve(root, entry))) throw new Error(`缺少启动资源 ${entry}`);
   }
   const workspaces = join(root, 'JobsByRNPackages');
-  const packageDirs = readdirSync(workspaces, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== '官网');
+  const packageDirs = readdirSync(workspaces, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== '.官网');
   const declared = new Set(Object.keys(app.dependencies).filter((name) => name.startsWith('@jobs-rn/')));
   if (!declared.size) throw new Error('App 未声明本地 RN 包。');
   for (const { name: directory } of packageDirs) {

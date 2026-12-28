@@ -31,7 +31,7 @@
 
 ## 二、<span id="maintenance">联动与验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 更新实现时，同步[接入示例](./README.md#usage)、依赖、适用环境、存储、限制、百分制评分和两张 [**Mermaid**](https://mermaid.js.org) 图，再重建[组件官网](./官网/index.html)与[目录官网](../官网/index.html)。保留用途相关的 [**Three.js**](https://threejs.org/) 操作，离线核对交互结果和无图形加速时的回退。
+- 更新实现时，同步[接入示例](./README.md#usage)、依赖、适用环境、存储、限制、百分制评分和两张 [**Mermaid**](https://mermaid.js.org) 图，再重建[组件官网](./.官网/index.html)与[目录官网](../.官网/index.html)。保留用途相关的 [**Three.js**](https://threejs.org/) 操作，离线核对交互结果和无图形加速时的回退。
 - 明暗切换时沿用原消息数组，核对禁用、危险、取消三种按钮状态。取消确认应保留列表，确认部分删除后清空选区并退出编辑。
 - 在包目录执行 `npm run typecheck`。从工程根执行 `npm run check:packages -- @jobs-rn/advanced-message-list`、`npm run build:sites` 与 `npm run check:sites`，再按[工程规约](../../AGENTS.md)完成宿主回归。
 - 先取消侧滑删除，再多选两行切换网格。仅批准一条，检查未批准的消息仍在列表中。在[资产盘点](<../../.项目相关报告/RN App 骨架资产盘点.md>)区分源码核对、构建、模拟器和真机结果，标明失败与跳过项。

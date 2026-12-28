@@ -1,7 +1,6 @@
-import { GroupTitle, useEnvironment } from '@jobs-rn/shell';
+import { GroupTitle, Icon, useEnvironment } from '@jobs-rn/shell';
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, LayoutAnimation, StyleSheet, View } from 'react-native';
-import { SystemSymbol } from './CatalogIcon';
 
 const duration = 350;
 
@@ -66,7 +65,7 @@ export function CatalogSection({ children, reduceMotion, ...heading }: CatalogSe
     <Animated.View style={{ transform: [{
       rotate: progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '90deg'] }),
     }] }}>
-      <SystemSymbol name="chevron.right" fallback="chevron-forward" color={colors.muted} size={15} />
+      <Icon name="chevron-forward" color={colors.muted} size={15} />
     </Animated.View>
   );
 

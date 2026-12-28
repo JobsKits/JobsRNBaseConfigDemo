@@ -2,7 +2,7 @@
 
 [![六平台配置](https://img.shields.io/badge/platforms-6-0369a1)](./Platforms/README.md) [![React Native](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react-native&label=React%20Native&color=086e8a&logo=react&logoColor=white)](./package.json) [![React](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react&label=React&color=0369a1)](./package.json) [![Expo](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.expo&label=Expo&color=5146a0&logo=expo&logoColor=white)](./package.json) [![CI · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsRNBaseConfigDemo/rn-demo-build.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsRNBaseConfigDemo/actions/workflows/rn-demo-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsRNBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsRNBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsRNBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsRNBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsRNBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsRNBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsRNBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsRNBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsRNBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsRNBaseConfigDemo/tree/main)
 
-![Jobs出品，必属精品](https://picsum.photos/1500/400)
+![Jobs出品，必属精品](./.github/assets/JobsRNBaseConfigDemo.gif)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -33,13 +33,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：130（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：131（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/)
+[项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/) · [Fastlane 本地任务](./Scripts/fastlane/README.md) · [Windows 任务菜单](./Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/README.md)
 
 [**React Native**](https://reactnative.dev/) 跨端功能实验室。手机首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
 
-[组件总览官网](./JobsByRNPackages/官网/index.html) · [16 个私有包与接入示例](./JobsByRNPackages/README.md) · [数据库与版本](./JobsByRNPackages/官网/index.html#storage) · [工程维护规约](./AGENTS.md)
+[组件总览官网](./JobsByRNPackages/.官网/index.html) · [16 个私有包与接入示例](./JobsByRNPackages/README.md) · [数据库与版本](./JobsByRNPackages/.官网/index.html#storage) · [工程维护规约](./AGENTS.md)
 
 ## 一、<span id="demo-guide">功能实验室导览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -49,7 +49,7 @@
 
 首页「微应用与容器技术学习 → [JobsRemoteKits](<./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/README.md>)」打开本机练习桌面。先试只看时点击，再允许操作 30 秒，最后收回并重试。无需连接外部服务。
 
-手机端默认显示可跳过的本地图片开屏，5 秒后进入功能实验室。默认展开首组，长按组头排序、长按条目置顶。点左上角或从首页左缘右滑可打开侧栏。右上角菜单提供搜索、批量展开或收缩和设置。搜索支持标题、组名和控制器 ID。左侧抽屉提供用户信息、崩溃日志、最近使用、设置与关于。五行标题各占一行，较长时缩小字号，空间仍不足时尾部省略，读屏保留完整标题。[设置页](./App/Settings.tsx)可选择 Demo 列表或三标签入口，调整开屏、抽屉、悬浮时间、返回收缩、语言和文字样式。
+手机端默认显示可跳过的本地图片开屏，5 秒后进入功能实验室。默认展开首组，长按组头排序、长按条目置顶。点左上角或从首页左缘右滑可打开侧栏。右上角菜单提供搜索、批量展开或收缩和设置。[搜索](./App/Search.tsx)按当前语言的标题与子目录可见副标题匹配。输入完整组名、分段名可看对应条目，输入完整控制器名或路由 ID 可直达。结果保留首页组号、置顶顺序和图标。左侧抽屉提供用户信息、崩溃日志、最近使用、设置与关于。五行标题各占一行，较长时缩小字号，空间仍不足时尾部省略，读屏保留完整标题。[设置页](./App/Settings.tsx)可选择 Demo 列表或三标签入口，调整开屏、抽屉、悬浮时间、返回收缩、语言和文字样式。
 
 | 想试的功能 | 在手机上怎么操作 | 与平台相关的实现 |
 | --- | --- | --- |
@@ -134,6 +134,7 @@ npm run ios
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">3.2、常用交互与联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- 官网两部手机与 iOS、Android 的目录、搜索和最近使用共用[资源映射](./App/catalog.ts)与[图标组件](./App/CatalogIcon.tsx)。保留自有图片和字形，其他条目按目录符号键选取随包图标。明暗颜色随主题切换。
 - 首页浮钟悬在首组左上方，距导航栏下缘 8 点。点按进入世界时钟，原地长按松手关闭，长按拖动后就近吸附到四边。拖动或隐藏浮钟时目录位置保持不变。可在「设置 → 悬浮时间」重新开启。
 - 搜索「消息」可进入「一般站内信消息」或弹出「进阶系统消息页面」。进阶组件接入列表、网格、编辑多选、左滑删除及长按置顶。[进阶组件](./JobsByRNPackages/JobsRNAdvancedMessageList/README.md)
 - 搜索「下拉头像为轮播图」，可点头像从相册或相机导入照片，下拉浏览图片和带音轨的视频。「JobsAppDoor」可打开双风格认证，测试登录、注册、找回密码和用户名建议。[头像轮播接入](./JobsByRNPackages/JobsRNSocial/README.md) · [双风格认证](./JobsByRNPackages/JobsRNAuthDoor/README.md)
@@ -193,20 +194,20 @@ npm run bundle:android
 
 ### 5.1、<span id="code-size">源码构成</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-> 本工程提供客户端实验，无独立后端服务。统计 2026-12-27 的物理行，含空行。业务含入口、App、私有包 src 与共享宿主的 TS／TSX，测试含 Tests 下的 js、cjs、mjs 和 dart，配置与脚本含 Tools 脚本、部署目标、ScriptsByAI 启动脚本和两份 Metro 配置。各端原生代码、官网静态资源及外部依赖另计。
+> 本工程提供客户端实验，无独立后端服务。统计 2026-12-28 的物理行，含空行。业务含入口、App、私有包 src 与共享宿主的 TS／TSX，测试含 Tests 下的 js、cjs、mjs 和 dart，配置与脚本含 Tools 脚本、部署目标、ScriptsByAI 启动脚本和两份 Metro 配置。各端原生代码、官网静态资源及外部依赖另计。
 
 | 类别 | 文件数 | 行数 | 行数占比 |
 | --- | ---: | ---: | ---: |
-| 业务与页面 | 99 | 16733 | 75.47% |
-| 测试 | 22 | 3872 | 17.46% |
-| 配置与脚本 | 15 | 1566 | 7.06% |
+| 业务与页面 | 101 | 17016 | 74.98% |
+| 测试 | 23 | 4060 | 17.89% |
+| 配置与脚本 | 15 | 1617 | 7.13% |
 
 ```mermaid
 pie showData
     title 源码行数分布
-    "业务与页面" : 16733
-    "测试" : 3872
-    "配置与脚本" : 1566
+    "业务与页面" : 17016
+    "测试" : 4060
+    "配置与脚本" : 1617
 ```
 
 ### 5.2、<span id="dependencies">直接依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

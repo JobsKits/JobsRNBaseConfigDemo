@@ -1,20 +1,18 @@
-import { displayDate, useEnvironment } from '@jobs-rn/shell';
+import { displayDate, Icon, useEnvironment } from '@jobs-rn/shell';
 import type { ComponentProps } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
-import { SystemSymbol } from './CatalogIcon';
 
-type SymbolName = ComponentProps<typeof SystemSymbol>['name'];
-type FallbackIcon = ComponentProps<typeof SystemSymbol>['fallback'];
+type IconName = ComponentProps<typeof Icon>['name'];
 
 export type DrawerRoute = 'Device' | 'CrashLogs' | 'Recent' | 'Settings';
 
 const drawerRows = [
-  { title: '用户信息', symbol: 'person.text.rectangle', fallback: 'id-card-outline', route: 'Device' },
-  { title: '崩溃日志', symbol: 'exclamationmark.triangle', fallback: 'warning-outline', route: 'CrashLogs' },
-  { title: '最近使用', symbol: 'clock.arrow.circlepath', fallback: 'time-outline', route: 'Recent' },
-  { title: '设置', symbol: 'gearshape', fallback: 'settings-outline', route: 'Settings' },
-  { title: '关于', symbol: 'info.circle', fallback: 'information-circle-outline', route: undefined },
-] as const satisfies ReadonlyArray<{ title: string; symbol: SymbolName; fallback: FallbackIcon; route?: DrawerRoute }>;
+  { title: '用户信息', icon: 'id-card-outline', route: 'Device' },
+  { title: '崩溃日志', icon: 'warning-outline', route: 'CrashLogs' },
+  { title: '最近使用', icon: 'time-outline', route: 'Recent' },
+  { title: '设置', icon: 'settings-outline', route: 'Settings' },
+  { title: '关于', icon: 'information-circle-outline', route: undefined },
+] as const satisfies ReadonlyArray<{ title: string; icon: IconName; route?: DrawerRoute }>;
 
 export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
   drawer?: boolean;
@@ -41,9 +39,8 @@ export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
         styles.buttonInner,
         drawer && { backgroundColor: colors.drawerHandle },
       ]}>
-        <SystemSymbol
-          name={drawer ? 'list.bullet' : selected ? 'ellipsis.circle.fill' : 'ellipsis.circle'}
-          fallback={drawer ? 'list-outline' : 'ellipsis-horizontal-circle-outline'}
+        <Icon
+          name={drawer ? 'list-outline' : selected ? 'ellipsis-horizontal-circle' : 'ellipsis-horizontal-circle-outline'}
           size={24}
           color={colors.text}
         />
@@ -61,10 +58,10 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
 }) {
   const { colors, dark, t } = useEnvironment();
   const actions = [
-    { id: 'search', title: '搜索 Demo', symbol: 'magnifyingglass', fallback: 'search-outline', onPress: onSearch },
-    { id: 'groups', title: expanded ? '全部收缩' : '全部展开', symbol: expanded ? 'chevron.up' : 'chevron.down', fallback: expanded ? 'chevron-up' : 'chevron-down', onPress: onToggleGroups },
-    { id: 'settings', title: '设置', symbol: 'gearshape', fallback: 'settings-outline', onPress: onSettings },
-  ] as const satisfies ReadonlyArray<{ id: string; title: string; symbol: SymbolName; fallback: FallbackIcon; onPress: () => void }>;
+    { id: 'search', title: '搜索 Demo', icon: 'search-outline', onPress: onSearch },
+    { id: 'groups', title: expanded ? '全部收缩' : '全部展开', icon: expanded ? 'chevron-up' : 'chevron-down', onPress: onToggleGroups },
+    { id: 'settings', title: '设置', icon: 'settings-outline', onPress: onSettings },
+  ] as const satisfies ReadonlyArray<{ id: string; title: string; icon: IconName; onPress: () => void }>;
   return (
     <View
       testID="jobs-rn-home-menu"
@@ -74,7 +71,7 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
         { maxWidth, backgroundColor: colors.menuSurface, borderColor: colors.menuBorder, shadowOpacity: dark ? 0.42 : 0.18 },
       ]}
     >
-      {actions.map(({ id, title, symbol, fallback, onPress }) => (
+      {actions.map(({ id, title, icon, onPress }) => (
         <Pressable
           key={id}
           accessibilityRole="button"
@@ -83,7 +80,7 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
           onPress={onPress}
           style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: colors.menuPressed }]}
         >
-          <SystemSymbol name={symbol} fallback={fallback} size={20} color={colors.text} />
+          <Icon name={icon} size={20} color={colors.text} />
           <Text style={[styles.menuTitle, { color: colors.text }]}>{t(title)}</Text>
         </Pressable>
       ))}
@@ -110,7 +107,7 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
           {displayDate(new Date(prefs.installDate))}
         </Text>
       </View>
-      {drawerRows.map(({ title, symbol, fallback, route }) => (
+      {drawerRows.map(({ title, icon, route }) => (
         <Pressable
           key={title}
           accessibilityRole="button"
@@ -119,11 +116,11 @@ export function HomeDrawer({ image, onRoute, onAbout }: {
           onPress={route ? () => onRoute(route) : onAbout}
           style={({ pressed }) => [styles.drawerRow, pressed && { backgroundColor: colors.surface }]}
         >
-          <SystemSymbol name={symbol} fallback={fallback} size={24} color={colors.drawerIcon} />
+          <Icon name={icon} size={24} color={colors.drawerIcon} />
           <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} ellipsizeMode="tail" style={[styles.drawerRowTitle, { color: colors.text }]}>
             {t(title)}
           </Text>
-          <SystemSymbol name="chevron.right" fallback="chevron-forward" size={13} color={colors.disclosure} />
+          <Icon name="chevron-forward" size={13} color={colors.disclosure} />
         </Pressable>
       ))}
     </ScrollView>

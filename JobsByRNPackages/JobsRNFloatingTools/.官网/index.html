@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#076884;--light:#75dced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@jobs-rn/floating-tools</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../../.官网/Detail.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Reader.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/SourceLinks.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>@jobs-rn/floating-tools</strong></a>
+<nav aria-label="页内导航"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<article class="hero">
+<div><div class="kicker">React Native　/　JobsRNFloatingTools</div>
+<h1>悬浮时钟与计时工具</h1><div class="pkg">@jobs-rn/floating-tools</div>
+<div class="intro"><p>提供蓝色时钟、紫色首尾跳转按钮和橙色旋转计时器。按钮把导航、隐藏和滚动意图交给宿主处理。</p></div>
+<div class="actions"><a href="#install">开始接入</a><a href="../../.官网/index.html" target="_blank" rel="noopener noreferrer">查看组件目录 ↗</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;floating&quot;,&quot;topic&quot;:&quot;浮钟拖动与吸边&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;右侧吸边&quot;,&quot;result&quot;:&quot;浮钟显示在右侧&quot;,&quot;action&quot;:&quot;拖到左侧&quot;},{&quot;display&quot;:&quot;左侧吸边&quot;,&quot;result&quot;:&quot;浮钟吸附在左侧边缘&quot;,&quot;action&quot;:&quot;长按关闭&quot;},{&quot;display&quot;:&quot;浮钟隐藏&quot;,&quot;result&quot;:&quot;保留滚动和旋转计时控件&quot;,&quot;action&quot;:&quot;恢复浮钟&quot;}]}" data-color="#076884">
+<figcaption class="caption">浮钟拖动与吸边 <span>离线交互模拟</span></figcaption>
+<div class="model"><div class="fallback">右侧吸边</div>
+<canvas tabindex="0" aria-label="浮钟拖动与吸边，点按或拖动、方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">浮钟显示在右侧</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">拖到左侧</button></div></div>
+</figure></article>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>0.88.1</strong>宿主 React Native</div><div><strong>[16.4, +∞)</strong>宿主最低 iOS</div><div><strong>API [24, +∞)</strong>宿主最低 Android</div><div><strong>3</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b><span>私有包 <code>@jobs-rn/floating-tools</code>，版本 <code>1.0.0</code>。宿主使用 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer"><strong>Node.js</strong></a> <code>[22.13.0, 23.0.0) ∪ [24.3.0, 25.0.0) ∪ [26.0.0, +∞)</code>、<a href="https://reactnative.dev/" target="_blank" rel="noopener noreferrer"><strong>React Native</strong></a> <code>0.88.1</code> 与 <a href="https://expo.dev/" target="_blank" rel="noopener noreferrer"><strong>Expo</strong></a> <code>[58.1.0, 58.2.0)</code>，移动端最低目标为 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> [16.4, +∞) 和 <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer"><strong>Android</strong></a> API [24, +∞)。父视图提供布局范围与安全区，宿主传入本地点击音资源编号 <code>tapSound</code>、翻译函数 <code>t</code> 和 <code>top</code>、<code>bottom</code> 边距。</span></p>
+<div class="dependencies"><b>清单依赖</b><div><div class="dep-group external"><span class="dep-label">外援 · GitHub</span><div class="dep-links"><a class="dependency" href="https://github.com/expo/expo" target="_blank" rel="noopener noreferrer">expo-audio [58.0.12, 58.1.0)</a><a class="dependency" href="https://github.com/facebook/react" target="_blank" rel="noopener noreferrer">react 19.3.0</a><a class="dependency" href="https://github.com/facebook/react-native" target="_blank" rel="noopener noreferrer">react-native 0.88.1</a></div></div></div></div>
+<p id="storage"><b>数据库与版本</b><span>计时秒数、暂停状态、吸边位置和按钮选中态仅存于组件内存。主页通过 <code>jobs.rn.preferences.v1</code> 的 <code>showClock</code> 保存显隐偏好。</span></p></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>公开接口</h3><ul><li><code>active</code> 控制展示和计时，<code>interactive</code> 控制命中与辅助交互，<code>showClock</code> 只控制时钟。应用进入后台时暂停计时与旋转。</li><li>短按时钟触发 <code>onClock</code>。按住 450 毫秒后，松手触发 <code>onHideClock</code>，移动超过 8 点转入拖动。松手时按中心到四边的距离吸附，转向后保留吸附方向并避开角落的操作按钮。提前大幅移动则取消。</li><li>短按紫色按钮让 <code>onBounce</code> 依次收到 <code>true</code> 和 <code>false</code>，首页据此跳到末尾或顶部。长按 800 毫秒开始环形反馈。橙色按钮暂停或继续计时。</li></ul>
+<p><code>FloatingToolsProps.colors</code> 可省略，默认使用蓝色时钟、紫色跳转键、橙色计时器和白色文字。传入时须同时提供 <code>floatingClock</code>、<code>floatingJump</code>、<code>floatingTimer</code> 和 <code>accentText</code>。前三项分别控制背景，最后一项控制文字和长按反馈环。<a href="../../../App/Home.tsx" target="_blank" rel="noopener noreferrer">首页</a>传入当前主题色表，组件本身不读取系统偏好。</p>
+<p><code>top</code> 决定浮钟初始纵坐标，<code>bottom</code> 决定底部圆钮边距。可选的 <code>clockBottom</code> 指定浮钟可拖动范围的下边距，默认取 <code>bottom</code>。首页按安全区和实测标签栏高度定位。浮钟在导航栏下 8 点叠放，目录独立布局。<code>onClockHeightChange</code> 仅报告默认位置浮钟的高度，拖动、隐藏或停用后回传 0。</p><h3>宿主调用</h3><p>调用方见<a href="../../../App/Home.tsx" target="_blank" rel="noopener noreferrer">首页浮层</a>。</p></div><div><h3>接入与调用</h3><p>在工程根目录执行 <code>npm ci</code>，从应用源码按包名导入。</p>
+<div class="code"><details open><summary>tsx</summary><pre><code>import { FloatingTools, type FloatingToolsProps } from '@jobs-rn/floating-tools';
+import { useState } from 'react';
+
+type Props = Pick&lt;FloatingToolsProps, 'colors' | 'tapSound' | 't' | 'onClock' | 'onBounce' | 'active'&gt;;
+
+export function Overlay(props: Props) {
+  const [visible, show] = useState(true);
+  return &lt;FloatingTools {...props} interactive={props.active} top={64} bottom={20}
+    showClock={visible} onHideClock={() =&gt; show(false)} /&gt;;
+}</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+</div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="宿主传入可选色表与回调 → FloatingTools → 浮钟和两个按钮 → 手势动画与声音" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">宿主传入可选色表与回调</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">FloatingTools</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">浮钟和两个按钮</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">手势动画与声音</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;宿主传入可选色表与回调&quot;] --&gt; B[&quot;FloatingTools&quot;]
+    B --&gt; C[&quot;浮钟和两个按钮&quot;]
+    C --&gt; D[&quot;手势动画与声音&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>调用流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="调用流程，加减键缩放，方向键平移，数字零复位"><svg role="img" aria-label="按下时钟 → 区分时长和位移 → 拖动时限制在可用区域 → 释放后吸附到近侧" viewBox="0 0 224 266"><g transform="translate(112,25)">
+
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">按下时钟</text></g><g transform="translate(112,97)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">区分时长和位移</text></g><g transform="translate(112,169)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">拖动时限制在可用区域</text></g><g transform="translate(112,241)">
+<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="-110" y="-23" width="220" height="46" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text fill="currentColor" text-anchor="middle" y="5" font-size="16">释放后吸附到近侧</text></g></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    A[&quot;按下时钟&quot;] --&gt; B[&quot;区分时长和位移&quot;]
+    B --&gt; C[&quot;拖动时限制在可用区域&quot;]
+    C --&gt; D[&quot;释放后吸附到近侧&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>工程接入评估</strong><div class="total">80<small> / 100</small></div><div class="rubric">2026-12-26 按本仓 1.0.0 源码与接入条件评估，运行结果另见<a href="../../../.项目相关报告/RN App 骨架资产盘点.md" target="_blank" rel="noopener noreferrer">资产盘点</a>。</div></div>
+<div><div class="row"><strong>接口</strong><span class="points">25 / 25</span><div>显示、交互和时钟显隐分别控制，动作均有类型化回调。</div></div><div class="row"><strong>接入</strong><span class="points">20 / 20</span><div>首页浮层按包名使用公开入口，示例与入参同源。</div></div><div class="row"><strong>维护</strong><span class="points">15 / 15</span><div>包清单、用法、架构图、流程图和验收步骤齐备。</div></div><div class="row"><strong>复用条件</strong><span class="points">20 / 25</span><div><mark>导航、声音和配色均可注入。按钮布局仍按当前首页设计，需宿主预留安全区。</mark></div></div><div class="row"><strong>真机证据</strong><span class="points">0 / 15</span><div><mark>待验。在窄屏点按、长按和拖动时钟，检查吸边、首尾跳转、暂停及后台恢复。</mark></div></div></div></div>
+<div class="validation"><h3>验收</h3><p>在根目录核对本包与官网，依赖解析失败时先检查工作区软链接、锁文件及宿主版本。</p>
+<div class="code"><details open><summary>shell</summary><pre><code>npm run check:packages -- @jobs-rn/floating-tools
+npm run test:packages
+npm run check:sites</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div>
+
+<p>2026-12-27 <a href="../../../Tests/runtime-floating-tools.test.mjs" target="_blank" rel="noopener noreferrer">手势和布局用例</a> 6 项通过。在 iPhone 13 模拟器核对四边吸附、转向、短按进入世界时钟、长按关闭、设置恢复、首尾跳转及计时暂停。首组顶部在浮钟拖动和显隐时均为 107 点。</p>
+<p>2026-12-26 在 <a href="https://www.apple.com/macos/" target="_blank" rel="noopener noreferrer"><strong>MacOS</strong></a> 27.3.1 arm64、Node.js 26.15.1 运行<a href="../../../Tests/runtime-floating-tools.test.mjs" target="_blank" rel="noopener noreferrer">本包用例</a>，3 项通过，失败与跳过均为 0。覆盖长按阈值、拖动保持及吸边边界。</p>
+<p>2026-12-26 在 Android API 36 模拟器运行宿主 Debug 版。点按首页浮钟进入世界时钟，返回首页后仍可再次进入。</p>
+<p>分别省略和传入 <code>colors</code>，核对默认配色与两套主题色。拖动浮钟并暂停计时后原地切换明暗，确认位置和秒数保留，文字与长按反馈环仍清晰。恢复默认布局后，对比浮钟显隐前后的首组位置。</p>
+<p>包内可运行 <code>npm run typecheck</code>。源码或依赖变化后，在目标设备复测以下场景，单独记录平台、失败与跳过项。在窄屏点按、长按和拖动时钟，检查吸边、首尾跳转、暂停及后台恢复。</p></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>@jobs-rn/floating-tools · 1.0.0</span><span>Three.js r180 · Mermaid</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+</body></html>

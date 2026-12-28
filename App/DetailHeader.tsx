@@ -1,8 +1,7 @@
-import { useEnvironment } from '@jobs-rn/shell';
+import { Icon, useEnvironment } from '@jobs-rn/shell';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SystemSymbol } from './CatalogIcon';
 
 export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, separator = false }: {
   title: string;
@@ -36,7 +35,7 @@ export function DetailHeader({ title, subtitle, onBack, backTestID, trailing, se
           onPress={onBack}
           style={({ pressed }) => [styles.back, pressed && styles.pressed]}
         >
-          <SystemSymbol name="chevron.left" fallback="chevron-back-outline" size={19} color={colors.text} />
+          <Icon name="chevron-back-outline" size={19} color={colors.text} />
           <Text numberOfLines={1} style={[styles.backLabel, { color: colors.text }]}>{t('返回')}</Text>
         </Pressable>
         {trailing && <View style={styles.trailing}>{trailing}</View>}

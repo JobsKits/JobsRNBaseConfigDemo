@@ -27,9 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：55（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：58（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNShell/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -44,17 +44,16 @@
 在工程根目录执行 `npm ci`，从应用源码按包名导入。
 
 ```tsx
-import { PreferencesProvider, useEnvironment } from '@jobs-rn/shell';
-import { Button } from 'react-native';
+import { PreferencesProvider, ThemedSwitch, useEnvironment } from '@jobs-rn/shell';
 
-function ThemeButton() {
-  const { colors, t, update } = useEnvironment();
-  return <Button color={colors.accent} title={t('跟随系统')}
-    onPress={() => update({ theme: 'system' })} />;
+function ClockSwitch() {
+  const { colors, prefs, t, update } = useEnvironment();
+  return <ThemedSwitch colors={colors} accessibilityLabel={t('当前时间')}
+    value={prefs.showClock} onValueChange={showClock => update({ showClock })} />;
 }
 
 export function Root() {
-  return <PreferencesProvider><ThemeButton /></PreferencesProvider>;
+  return <PreferencesProvider><ClockSwitch /></PreferencesProvider>;
 }
 ```
 
@@ -68,6 +67,9 @@ export function Root() {
 
 - `themeModes` 有白天、黑夜、跟随系统。`languages` 包含系统及各语言选项。`rowTextModes`、`splashModes` 提供列表文字及开屏选项。`update` 接收局部值或基于旧偏好的函数。
 - `Header`、`HeaderButton`、`ListRow`、`GroupTitle`、`Empty`、`Panel`、`Highlight`、`Icon`、`PhotoSourceSheet` 负责通用界面。`Header` 启用 `compact` 后最小高度为 44 点，随文字高度增长。首页依实测下缘放置浮钟。`notify` 显示短提示，`displayDate` 输出本地日期时间。
+
+- `ThemedSwitch` 保留系统开关和读屏行为。传入 `colors`、`accessibilityLabel`、`value` 与 `onValueChange`。开启时轨道和滑块取 `accent`、`accentText`，关闭时取 `border`、`text`。网页与原生系统控件的轮廓可不同。
+- `searchKey` 按 NFKC 规范化后转小写。`GroupTitle` 和 `ListRow` 的可选参数 `search` 使用同一规则，由 `Highlight` 标记原文中的每处命中。示例见[搜索页](../../App/Search.tsx)，空词保留原文。
 
 [偏好提供者](./src/preferences.tsx)在 iOS 和 Android 上用 `Appearance.setColorScheme` 同步应用的原生外观。固定白天或黑夜时传 `light` 或 `dark`，切回跟随系统时传 `auto` 解除覆盖，并由 `useColorScheme()` 跟踪系统变化。其他平台不调用此原生设置。
 
@@ -87,7 +89,7 @@ export function Root() {
 flowchart LR
     A["系统外观与持久偏好"] --> B["PreferencesProvider"]
     B --> C["useEnvironment"]
-    C --> D["导航与业务页面"]
+    C --> D["导航、图标、开关与搜索高亮"]
 ```
 
 ## 七、<span id="flow">调用流程</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -95,13 +97,13 @@ flowchart LR
 ```mermaid
 flowchart TD
     A["载入偏好或应用默认值"] --> B["用户修改主题"]
-    B --> C["刷新色表并同步原生外观"]
+    B --> C["更新图标、开关、搜索高亮和原生外观"]
     C --> D["排队写入本地存储"]
 ```
 
 ## 八、<span id="score">工程评分</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-> **79 / 100 分**。2026-12-26 按本仓 1.0.0 源码与接入条件评估，运行结果另见[资产盘点](<../../.项目相关报告/RN App 骨架资产盘点.md>)。
+> **79 / 100 分**。2026-12-28 按本仓 1.0.0 源码与接入条件评估，运行结果另见[资产盘点](<../../.项目相关报告/RN App 骨架资产盘点.md>)。
 
 | 项目 | 得分 | 依据与失分原因 |
 | --- | --- | --- |
@@ -121,7 +123,11 @@ npm run test:packages
 npm run check:sites
 ```
 
+2026-12-28 [目录图标回归](../../Tests/runtime-search.test.mjs)逐项核对 172 个资源映射及两套主题。[共用控件回归](../../Tests/runtime-ui.test.mjs)核对开关的轨道、滑块、读屏名称和回调，以及菜单收起后没有残留边框。
+
 2026-12-26 在 [**MacOS**](https://www.apple.com/macos/) 27.3.1 arm64、Node.js 26.15.1 运行[本包用例](../../Tests/runtime-ui.test.mjs)，1 项通过，失败与跳过均为 0。覆盖明暗角色一致、三项主题与日期格式。原生视图及子页使用替身。
+
+2026-12-28 [搜索用例](../../Tests/runtime-search.test.mjs)覆盖全角、大小写、重复命中和组合字符。iOS、Android 模拟器与官网手机实测 `Jobs` 的结果数、原组号及进入示例后返回。
 
 [宿主文案用例](../../Tests/runtime-catalog.test.mjs)另行校验固定文案、翻译参数和离页提示。
 

@@ -2,13 +2,13 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
-import {detail, directory} from './layout.mjs';
+import {detail, directory, versionRange} from './layout.mjs';
 import {readme} from './readme.mjs';
 import {example} from './examples.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const base = join(root, 'JobsByRNPackages');
-const web = join(base, '官网');
+const web = join(base, '.官网');
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const manifest = folder => JSON.parse(read(join(folder, 'package.json')));
 const app = manifest(root);
@@ -29,7 +29,7 @@ const upstream = {
 
 const packages = new Map();
 for (const folder of readdirSync(base, {withFileTypes: true})) {
-  if (!folder.isDirectory() || folder.name === '官网' || folder.name.startsWith('.')) continue;
+  if (!folder.isDirectory() || folder.name === '.官网' || folder.name.startsWith('.')) continue;
   if (!/^JobsRN\w+$/.test(folder.name)) throw Error('未知组件目录 ' + folder.name);
   const pkg = manifest(join(base, folder.name));
   if (pkg.private !== true || packages.has(pkg.name) || app.dependencies[pkg.name] !== pkg.version)
@@ -41,9 +41,9 @@ function dependency([name, version]) {
   const local = packages.get(name);
   const project = name.startsWith('expo-') ? 'expo/expo' : upstream[name];
   if (!local && !project) throw Error('请补充依赖的 GitHub 来源 ' + name);
-  const href = local ? '../../' + local.folder + '/官网/index.html' : 'https://github.com/' + project;
+  const href = local ? '../../' + local.folder + '/.官网/index.html' : 'https://github.com/' + project;
   const label = version.startsWith('https://') ? version.split('/').at(-1) : version;
-  return {kind: local ? 'owned' : 'external', href, name: name + ' ' + label};
+  return {kind: local ? 'owned' : 'external', href, name: name + ' ' + label, label: name + ' ' + versionRange(label)};
 }
 
 const names = Object.keys(app.dependencies).filter(k => k.startsWith('@jobs-rn/')).sort();
@@ -55,7 +55,7 @@ const rows = names.map(name => {
     const links = Object.entries({...pkg.dependencies, ...pkg.peerDependencies}).map(dependency);
     const search = [folder, ...links.map(item => item.name)].join(' ');
     return {name, folder, version: pkg.version, reactNative: app.dependencies['react-native'],
-      href: '../' + folder + '/官网/index.html', links, search, ...contents, ...example(name)};
+      href: '../' + folder + '/.官网/index.html', links, search, ...contents, ...example(name)};
   } catch (cause) {
     throw Error(name + ' ' + cause.message, {cause});
   }
@@ -71,7 +71,7 @@ const platformVersions = Object.entries(app.jobsRNPlatforms).map(([id, path]) =>
   return [id, platform.dependencies['react-native']];
 });
 const pages = new Map([[web, directory(rows, app.dependencies, platformVersions)]]);
-for (const item of rows) pages.set(join(base, item.folder, '官网'), detail(item));
+for (const item of rows) pages.set(join(base, item.folder, '.官网'), detail(item));
 let changed = 0;
 for (const [folder, html] of pages) {
   const file = join(folder, 'index.html');

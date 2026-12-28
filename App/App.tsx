@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { CrashLogDetail, CrashLogs } from './CrashLogs';
 import { Demo } from './Demo';
+import { DetailHeader } from './DetailHeader';
 import { Home } from './Home';
 import { Device } from './Device';
 import { WorldClock } from './LocalTools';
@@ -32,10 +33,9 @@ function Navigation() {
       }}>
         <Stack.Navigator screenOptions={{
           statusBarStyle: dark ? 'light' : 'dark',
-          headerTintColor: colors.text,
-          headerBackTitle: t('返回'),
-          headerBackButtonDisplayMode: 'default',
-          headerShadowVisible: false,
+          header: ({ navigation, options }) => (
+            <DetailHeader title={options.title ?? ''} onBack={navigation.goBack} />
+          ),
           contentStyle: { backgroundColor: colors.background, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right },
         }}>
           <Stack.Screen name="Home" options={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
@@ -48,7 +48,7 @@ function Navigation() {
           <Stack.Screen name="CrashLogs" component={CrashLogs} options={{ headerShown: false }} />
           <Stack.Screen name="CrashLogDetail" component={CrashLogDetail} options={{ headerShown: false }} />
           <Stack.Screen name="Device" component={Device} options={{ headerShown: false, contentStyle: { backgroundColor: colors.surface, paddingLeft: insets.left, paddingRight: insets.right } }} />
-          <Stack.Screen name="WorldClock" component={WorldClock} options={{ title: t('世界时钟'), headerTitleAlign: 'center' }} />
+          <Stack.Screen name="WorldClock" component={WorldClock} options={{ title: t('世界时钟') }} />
         </Stack.Navigator>
       </NavigationContainer>
       {showSplash && <Splash onFinish={finishSplash} />}

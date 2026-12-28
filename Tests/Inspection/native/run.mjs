@@ -14,7 +14,7 @@ const base = join(root, 'build/native-audit', platform, system, filter === '--sh
 const { catalog } = loadModule('JobsByRNPackages/JobsRNCatalog/src/catalog.ts');
 const { languages, translateUI } = loadModule('JobsByRNPackages/JobsRNShell/src/locale.ts');
 const { translateCatalogText } = loadModule('JobsByRNPackages/JobsRNCatalog/src/index.ts', { './catalog': { catalog } });
-const { splitTitle } = loadModule('App/catalog.ts', { '@jobs-rn/catalog': { catalog } });
+const { splitTitle } = loadModule('App/catalogFilter.ts');
 const titles = new Map(catalog.flatMap(group => group.children.flatMap(row =>
   [row, ...row.children ?? []].map(item => [item.id, item.title]))));
 const databaseTitles = {

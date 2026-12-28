@@ -34,7 +34,7 @@
 
 [根清单](../package.json) 的 `jobsRNPlatforms` 指向三个独立目录。每个目录有单独的 npm 锁文件。右键配置只安装已勾选的独立工程，完成后切回根目录。为避免意外修改手机依赖，请在对应目录更新版本。
 
-各独立宿主的 `postinstall` 调用同一个[依赖图谱生成器](../Scripts/Tools/Dependencies/graph.mjs)。鸿蒙先完成 Hvigor 插件准备。每次以根工程和三个独立宿主的 npm 锁文件汇总[官网底稿](../官网/Dependencies/graph.json)，保留各端版本，手动同步见[脚本说明](../Scripts/README.md#dependency-graph)。
+各独立宿主的 `postinstall` 调用同一个[依赖图谱生成器](../Scripts/Tools/Dependencies/graph.mjs)。鸿蒙先完成 Hvigor 插件准备。每次以根工程和三个独立宿主的 npm 锁文件汇总[官网底稿](../.官网/Dependencies/graph.json)，保留各端版本，手动同步见[脚本说明](../Scripts/README.md#dependency-graph)。
 
 ## 二、<span id="shared">示例和验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

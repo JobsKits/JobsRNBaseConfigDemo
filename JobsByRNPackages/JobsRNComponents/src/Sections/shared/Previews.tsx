@@ -1,3 +1,4 @@
+import { ThemedSwitch } from '@jobs-rn/shell';
 import { componentText } from '../../componentText';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -7,7 +8,6 @@ import {
   Easing,
   Pressable,
   StyleSheet,
-  Switch,
   Text,
   View,
 } from 'react-native';
@@ -197,12 +197,10 @@ export function ControlEventsDemo({ colors, locale }: ColorsProps) {
       <Field colors={colors} accessibilityLabel={tr('事件文本输入')} placeholder={tr('输入文字')} value={value} onFocus={() => log('editingDidBegin')} onBlur={() => log('editingDidEnd')} onChangeText={next => { setValue(next); log('editingChanged: ' + next); }} />
       <View style={styles.spaced}>
         <Label colors={colors}>{tr('开关')}</Label>
-        <Switch
+        <ThemedSwitch
+          colors={colors}
           accessibilityLabel={tr('切换值')}
           value={enabled}
-          trackColor={{ false: colors.border, true: colors.accent }}
-          ios_backgroundColor={colors.border}
-          thumbColor={enabled ? colors.accentText : colors.text}
           onValueChange={next => { setEnabled(next); log('valueChanged: ' + String(next)); }}
         />
       </View>

@@ -27,9 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：47（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[本地官网](./官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
+[本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
 [计划发布地址](https://jobskits.github.io/JobsRNBaseConfigDemo/JobsByRNPackages/JobsRNWorldClock/官网/) 仅用于核对路径，线上可用性需另验。
 
@@ -46,7 +46,7 @@
 ```ts
 import { createZoneTable, filterTimeZones } from '@jobs-rn/world-clock';
 
-const table = createZoneTable(['Asia/Shanghai', 'Europe/Paris']);
+const table = createZoneTable(['Asia/Shanghai', 'Europe/Paris', 'Asia/Kathmandu']);
 export function search(now: Date, query: string) {
   const zones = table(now, 'zh-Hans', '本地时间');
   return filterTimeZones(zones, query);
@@ -55,7 +55,7 @@ export function search(now: Date, query: string) {
 
 ## 三、<span id="environment">适用环境</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-私有包 `@jobs-rn/world-clock`，版本 `1.0.0`。宿主使用 [**Node.js**](https://nodejs.org) `^22.13.0 || ^24.3.0 || >=26.0.0`、[**React Native**](https://reactnative.dev/) `0.88.1` 与 [**Expo**](https://expo.dev/) `~58.1.0`，移动端最低目标为 [**iOS**](https://developer.apple.com/ios/) 16.4 和 [**Android**](https://developer.android.com/) API 24。依赖 `Intl.DateTimeFormat`、时区数据库与 `formatToParts`。当前系统无法识别的候选时区会跳过。无需界面运行时。
+私有包 `@jobs-rn/world-clock`，版本 `1.0.0`。宿主使用 [**Node.js**](https://nodejs.org) `^22.13.0 || ^24.3.0 || >=26.0.0`、[**React Native**](https://reactnative.dev/) `0.88.1` 与 [**Expo**](https://expo.dev/) `~58.1.0`，移动端最低目标为 [**iOS**](https://developer.apple.com/ios/) 16.4 和 [**Android**](https://developer.android.com/) API 24。依赖 `Intl.DateTimeFormat`、时区数据库与 `formatToParts`。从各时区的公历年月日和时分计算偏移，避免依赖系统是否提供 `shortOffset` 名称。当前系统无法识别的候选时区会跳过。无需界面运行时。
 
 **存储**　只在返回函数的闭包内缓存格式化器。宿主提供 `Assets/time-zones.json`，通过 `jobs.rn.preferences.v1` 保存 `worldClock24Hour`，初始为 24 小时制。
 
@@ -74,7 +74,7 @@ export function search(now: Date, query: string) {
 
 ```mermaid
 flowchart LR
-    A["内置及宿主时区"] --> B["系统国际化接口"]
+    A["内置及宿主时区"] --> B["各时区公历日期与时分"]
     B --> C["ClockZone 列表"]
     C --> D["宿主搜索与时间显示"]
 ```
@@ -83,7 +83,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["传入时刻与语言"] --> B["重新计算各地偏移"]
+    A["传入时刻与语言"] --> B["按 UTC 分钟差计算当时偏移"]
     B --> C["按分钟去重排序并插入本地行"]
     C --> D["返回匹配查询的时区"]
 ```
@@ -109,6 +109,8 @@ npm run check:packages -- @jobs-rn/world-clock
 npm run test:packages
 npm run check:sites
 ```
+
+2026-12-28 [时区回归](../../Tests/runtime-world-clock.test.mjs)覆盖跨年、午夜、夏令时、半小时、四分之一小时及运行时不支持短偏移名称的情况。可在首页点浮钟，切至 12 小时制，搜 `UTC+5:45` 核对尼泊尔时间。
 
 2026-12-26 在 [**MacOS**](https://www.apple.com/macos/) 27.3.1 arm64、Node.js 26.15.1 运行[本包用例](../../Tests/runtime-world-clock.test.mjs)，3 项通过，失败与跳过均为 0。覆盖本地行、偏移去重、夏令时和搜索。
 

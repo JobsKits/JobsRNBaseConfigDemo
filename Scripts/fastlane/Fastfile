@@ -1,0 +1,65 @@
+# 复用已有 npm scripts，不改写 Expo 管理的 ios 和 android 原生目录。
+require "json"
+skip_docs
+root = File.expand_path("../..", __dir__)
+windows = Gem.win_platform?
+node = windows ? "node.exe" : "node"
+# npm.cmd 只接收下方固定参数，工程路径由 chdir 交给进程。
+npm = windows ? [File.join(ENV.fetch("SystemRoot"), "System32", "cmd.exe"), "/d", "/v:off", "/c", "npm.cmd"] : ["npm"]
+
+# 先检查 npm 脚本及当前平台的本地编译入口。
+prepare = lambda do
+  config = JSON.parse(File.read(File.join(root, "package.json"), encoding: "UTF-8")).fetch("scripts")
+  %w[test:packages check:catalog check:platforms typecheck bundle:ios bundle:android].each do |name|
+    UI.user_error!("package.json 缺少 #{name}") if config[name].to_s.empty?
+  end
+  %w[expo tsc].each do |name|
+    binary = File.join(root, "node_modules/.bin", windows ? "#{name}.cmd" : name)
+    available = windows ? File.file?(binary) : File.executable?(binary)
+    UI.user_error!("请先在工程根执行 npm ci，缺少 #{name}") unless available
+  end
+  sh(node, "--version", chdir: root)
+  sh(*npm, "--version", chdir: root)
+end
+# 依次执行项目脚本，任意一次失败时停止。
+run_scripts = lambda do |*names|
+  prepare.call
+  names.each { |name| sh(*npm, "run", name, chdir: root) }
+end
+
+desc "检查 Node、npm、依赖和项目命令"
+lane :check do
+  prepare.call
+end
+
+desc "读取 Expo 主应用版本"
+lane :version do
+  value = JSON.parse(File.read(File.join(root, "app.json"), encoding: "UTF-8")).fetch("expo").fetch("version")
+  UI.user_error!("app.json 未声明 expo.version") if value.to_s.empty?
+  UI.success("应用版本 #{value}")
+end
+
+desc "运行组件、目录和平台测试"
+lane :test do
+  run_scripts.call("test:packages", "check:catalog", "check:platforms")
+end
+
+desc "执行 TypeScript 类型检查"
+lane :typecheck do
+  run_scripts.call("typecheck")
+end
+
+desc "依次导出 iOS 和 Android 的 Metro 资源"
+lane :build do
+  run_scripts.call("bundle:ios", "bundle:android")
+end
+
+desc "只导出 iOS 的 Metro 资源"
+lane :bundle_ios do
+  run_scripts.call("bundle:ios")
+end
+
+desc "只导出 Android 的 Metro 资源"
+lane :bundle_android do
+  run_scripts.call("bundle:android")
+end

@@ -45,16 +45,16 @@ npm run bundle:android
 ```
 
 - [检查工具](./Scripts/Tools/Packages/README.md)在临时宿主编译接入示例。组件变更要补行为和异常测试。三个可选平台未安装时会跳过依赖图检查，不能记录为通过。
-- 改动公共 API、依赖、示例、评分或验收证据，须同步[目录](./JobsByRNPackages/README.md)、对应包文档及[官网](./JobsByRNPackages/官网/index.html)。运行 `npm run build:sites` 后复检，按[官网说明](./Scripts/Tools/PackageSites/README.md)验证离线交互和窄屏降级。
+- 改动公共 API、依赖、示例、评分或验收证据，须同步[目录](./JobsByRNPackages/README.md)、对应包文档及[官网](./JobsByRNPackages/.官网/index.html)。运行 `npm run build:sites` 后复检，按[官网说明](./Scripts/Tools/PackageSites/README.md)验证离线交互和窄屏降级。
 - 影响手机端的改动按[构建流程](./.github/workflows/rn-demo-build.yml)编译两端，实测从正常入口进入涉及的功能。更新资产表和路由对照，分别标注源码、模拟器、真机、托管验证、跳过项及复测条件。保留报告在 `.项目相关报告/`。
 - 网站导出仅收录静态资源。未获授权不发布、不改远端配置、不提交、不推送，也不改父仓 gitlink。
 
 ## 三、<span id="site-sync">项目官网按变更同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 - 每次改代码都在本仓核对 `git status --short`、`git diff --name-status` 和 `git diff --cached --name-status`，含新增、删除、重命名与未跟踪项。跨提交用 `git diff --name-status 基线 目标`，需要追溯行为时再读 `git log -p -- 路径`。区分已有工作，同轮只同步和复验受影响内容。内部修改未改变对外行为时，说明核对范围与依据。
-- [项目官网](./官网/index.html)使用单行全名 `JobsRNBaseConfigDemo`。路由、菜单、手势或默认值改动时核对受影响的交互、截图及限制。首页模型中的示例在设备内进入、操作与返回，验证鼠标、触摸和窄屏，保留网页滚动位置。实际设备能力、网页模拟和待验项分别标注。
-- 组件或接口变动时同步[组件目录](./JobsByRNPackages/官网/index.html)、对应独立站、示例、接入说明、影响到的上下游和评分依据。安装、架构、脚本、测试或发布流程变动时只核对涉及的工程说明、图表和验证证据。
-- [依赖数据中心](./官网/Dependencies/graph.json)是唯一底稿。人通过官网查上下游，工具按 `schemaVersion` 分开读取清单声明和 `resolved` 锁定关系。依赖或锁文件变化按[安装与核验说明](./Scripts/README.md#dependency-graph)重建并检查。禁止在工程根另存长报告或手改生成数据。
+- [项目官网](./.官网/index.html)使用单行全名 `JobsRNBaseConfigDemo`。路由、菜单、手势或默认值改动时核对受影响的交互、截图及限制。首页模型中的示例在设备内进入、操作与返回，验证鼠标、触摸和窄屏，保留网页滚动位置。实际设备能力、网页模拟和待验项分别标注。
+- 组件或接口变动时同步[组件目录](./JobsByRNPackages/.官网/index.html)、对应独立站、示例、接入说明、影响到的上下游和评分依据。安装、架构、脚本、测试或发布流程变动时只核对涉及的工程说明、图表和验证证据。
+- [依赖数据中心](./.官网/Dependencies/graph.json)是唯一底稿。人通过官网查上下游，工具按 `schemaVersion` 分开读取清单声明和 `resolved` 锁定关系。依赖或锁文件变化按[安装与核验说明](./Scripts/README.md#dependency-graph)重建并检查。禁止在工程根另存长报告或手改生成数据。
 - 工程脚本留在 [Scripts](./Scripts/README.md)，盘点与证据留在 `.项目相关报告/`，只维护一份项目首页。交付前核对改动、网站同步结果和测试范围。经授权推送后，按同一提交核对站点发布、实际页面及对应工程构建。提交、推送和父仓指针分别遵守授权范围。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

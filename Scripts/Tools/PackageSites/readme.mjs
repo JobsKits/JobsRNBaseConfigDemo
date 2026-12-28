@@ -1,4 +1,4 @@
-import {chart, code, esc, external} from './layout.mjs';
+import {chart, code, esc, external, versionRange} from './layout.mjs';
 
 // 只处理约定的文档块。标题序号、自动目录及行数提示均不进入页面。
 function sections(markdown) {
@@ -76,6 +76,12 @@ ${index ? '<path d="M0 -48V-28m-5-6 5 6 5-6" stroke="currentColor" stroke-width=
   return chart(title, svg, source);
 }
 
+// 仅处理环境与存储说明中的行内版本，安装代码、调用示例和测试记录均保留原文。
+function displayRanges(markdown) {
+  return markdown.replace(/`([\w@./-]+ )?([~^<>][^`]+)`/g,
+    (_, name = '', range) => '`' + name + versionRange(range) + '`');
+}
+
 export function readme(markdown, manifest) {
   const doc = sections(markdown);
   const [environment, storage] = doc.environment.split(/\n\n\*\*存储\*\*\s+/);
@@ -83,6 +89,12 @@ export function readme(markdown, manifest) {
   if (!doc.usage.includes(manifest.name)) throw Error('接入示例没有引用当前包');
   const system = inline(environment,true).match(/iOS ([0-9.]+) 和 Android API (\d+)/);
   if (!system) throw Error('缺少宿主最低平台说明');
+  const ios = `[${system[1]}, +∞)`;
+  const android = `[${system[2]}, +∞)`;
+  const requirements = inline(displayRanges(environment))
+    .replace(` ${system[1]} 和`, ` ${ios} 和`)
+    .replace(`API ${system[2]}`, `API ${android}`);
+  const database = displayRanges(storage);
   const scores = Array.from(doc.score.matchAll(/^\| ([^|]+) \| (\d+) \/ (\d+) \| (.+) \|$/gm),
     ([,name,points,max,why]) => [inline(name), Number(points), Number(max), inline(why)]);
   const score = Number(doc.score.match(/^> \*\*(\d+) \/ 100 分\*\*/)?.[1]);
@@ -90,10 +102,10 @@ export function readme(markdown, manifest) {
       scores.reduce((s,v) => s + v[2], 0) !== 100) throw Error('工程评分分项合计不符');
   const summary = inline(doc.scope, true).replace(manifest.name, '').replace(/^\s*(是应用内私有工作区包。)?/, '').split('。')[0] + '。';
   return {
-    score, scores, summary, ios: system[1], android:system[2],
+    score, scores, summary, ios, android,
     scope: article(doc.scope.replace(/^`@jobs-rn\/[a-z-]+`\s*/, '').replace(/^是应用内私有工作区包。/, '')),
     usage: article(doc.usage), api: article(doc.api), validation: article(doc.validation),
-    environment: inline(environment), storage: inline(storage), storageText: inline(storage,true),
+    environment: requirements, storage: inline(database), storageText: inline(database,true),
     dependencies: article(doc.dependencies.split('\n\n').filter(p => !p.startsWith('[清单]')).join('\n\n')),
     rubric: inline(doc.score.split('\n')[0].replace(/^> \*\*\d+ \/ 100 分\*\*。/, '')),
     graphs: [diagram('架构图', doc.architecture), diagram('调用流程', doc.flow)],

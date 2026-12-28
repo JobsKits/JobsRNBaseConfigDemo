@@ -201,7 +201,7 @@ function sync(check) {
   const data = graph();
   const json = JSON.stringify(data, null, 2) + '\n';
   let directory = root;
-  for (const part of ['官网', 'Dependencies']) {
+  for (const part of ['.官网', 'Dependencies']) {
     directory = join(directory, part);
     if (!stat(directory) && !check) mkdirSync(directory);
     assert(stat(directory)?.isDirectory(), '缺少依赖目录或目录为软链接');

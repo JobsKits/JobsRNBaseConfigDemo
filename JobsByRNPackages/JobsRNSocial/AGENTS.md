@@ -31,7 +31,7 @@
 
 ## 二、<span id="maintenance">联动与验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 更新实现时，同步[接入示例](./README.md#usage)、依赖、适用环境、存储、限制、百分制评分和两张 [**Mermaid**](https://mermaid.js.org) 图，再重建[组件官网](./官网/index.html)与[目录官网](../官网/index.html)。保留用途相关的 [**Three.js**](https://threejs.org/) 操作，离线核对交互结果和无图形加速时的回退。
+- 更新实现时，同步[接入示例](./README.md#usage)、依赖、适用环境、存储、限制、百分制评分和两张 [**Mermaid**](https://mermaid.js.org) 图，再重建[组件官网](./.官网/index.html)与[目录官网](../.官网/index.html)。保留用途相关的 [**Three.js**](https://threejs.org/) 操作，离线核对交互结果和无图形加速时的回退。
 - 编辑评论时切换主题，核对键盘外观和草稿。分别从键盘与按钮发送，确认单次追加和清空行为。进阶消息页切换主题时不得因重建示例数据而丢失选区。
 - 在包目录执行 `npm run typecheck`。从工程根执行 `npm run check:packages -- @jobs-rn/social`、`npm run build:sites` 与 `npm run check:sites`，再按[工程规约](../../AGENTS.md)完成宿主回归。
 - 展开混合图文和视频头像，切后台再返回，检查静音、翻页、确认删除和选中回传。 在[资产盘点](<../../.项目相关报告/RN App 骨架资产盘点.md>)区分源码核对、构建、模拟器和真机结果，标明失败与跳过项。
