@@ -96,14 +96,14 @@ test('首页侧栏五项在全部语言中单行显示，保留完整读屏标�
   }
 });
 
-test('首页浮钟不占用目录高度，开屏、菜单、排序和离开首页时停用浮控', () => {
+function homeFixture({ platform = { OS: 'ios', isPad: false }, viewport = { width: 390, height: 844 } } = {}) {
   const prefs = { showClock: true, pinned: [], drawerMode: 'following' };
   let focused = true;
   const groups = [{ id: 'first', title: '首组', children: [] }];
   const render = component('App/Home.tsx', 'Home', {
     react: { useCallback: fn => fn },
     'react-native': {
-      ...native, useWindowDimensions: () => ({ width: 390 }), ScrollView: 'ScrollView', RefreshControl: 'RefreshControl',
+      ...native, Platform: platform, useWindowDimensions: () => viewport, ScrollView: 'ScrollView', RefreshControl: 'RefreshControl',
       PanResponder: { create: () => ({}) }, Animated: { View: 'AnimatedView', Value: class { interpolate() {} } },
     },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ left: 0, top: 47, right: 0, bottom: 34 }) },
@@ -126,6 +126,37 @@ test('首页浮钟不占用目录高度，开屏、菜单、排序和离开首�
     assert.equal(tools.interactive, active);
     return tree;
   }
+  return { home, render, prefs, setFocused: value => { focused = value; } };
+}
+
+test('iPad 旋转和缩小窗口时目录居中，菜单按剩余高度滚动', () => {
+  const viewport = { width: 834, height: 1194 };
+  const { home } = homeFixture({ platform: { OS: 'ios', isPad: true }, viewport });
+  const inset = tree => Object.assign({}, ...findProps(tree, 'testID', 'jobs-rn-home-catalog').contentContainerStyle).paddingHorizontal;
+  const portrait = home(true);
+  assert.equal(inset(portrait), 176);
+  const body = [...elements(portrait)].find(node => node.props.onLayout);
+  body.props.onLayout({ nativeEvent: { layout: { y: 44 } } });
+  findProps(portrait, 'title', '功能实验室').trailing.props.onPress();
+  Object.assign(viewport, { width: 1194, height: 834 });
+  assert.equal(inset(home(false)), 217);
+  Object.assign(viewport, { width: 375, height: 260 });
+  const split = home(false);
+  assert.equal(inset(split), 26);
+  const menu = findProps(split, 'maxWidth', 343);
+  assert.equal(menu.maxHeight, 127);
+  const { HomeMenu } = loadModule('App/HomeMenus.tsx', {
+    'react-native': { ...native, ScrollView: 'ScrollView' },
+    '@jobs-rn/shell': { Icon: 'Icon', useEnvironment: () => ({ colors, t }) },
+  });
+  const panel = HomeMenu(menu);
+  assert.equal(panel.props.children.type, 'ScrollView');
+  assert.equal(Object.assign({}, ...panel.props.style).maxHeight, 127);
+  assert.equal(inset(homeFixture({ viewport: { width: 932, height: 430 } }).home(true)), 26);
+});
+
+test('首页浮钟不占用目录高度，开屏、菜单、排序和离开首页时停用浮控', () => {
+  const { home, render, prefs, setFocused } = homeFixture();
   const splash = home(false, true);
   const content = [...elements(splash)].find(node => node.props.onLayout);
   content.props.onLayout({ nativeEvent: { layout: { y: 44 } } });
@@ -141,9 +172,9 @@ test('首页浮钟不占用目录高度，开屏、菜单、排序和离开首�
   findProps(home(false), 'accessibilityLabel', '关闭').onPress();
   header.leading.props.onPress();
   findProps(home(false), 'accessibilityLabel', '关闭侧滑菜单').onPress();
-  focused = false;
+  setFocused(false);
   home(false);
-  focused = true;
+  setFocused(true);
   prefs.tabEntry = true;
   const tabs = tree => [...elements(tree)].filter(node => node.props.accessibilityRole === 'tab');
   const demo = home(true);

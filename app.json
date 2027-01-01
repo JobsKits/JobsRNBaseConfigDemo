@@ -9,6 +9,7 @@
     "ios": {
       "bundleIdentifier": "com.jobs.JobsRNBaseConfigDemo",
       "supportsTablet": true,
+      "requireFullScreen": false,
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "Connect to the WebSocket demo server on your local network.",
         "NSMotionUsageDescription": "Display device orientation and motion data in the demo."

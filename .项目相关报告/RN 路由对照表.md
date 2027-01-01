@@ -18,7 +18,7 @@
   - [2.6、阿里巴巴矢量图标库](#iconfont)
   - [2.7、Pods集成@其他外源框架使用示例](#external-packages)
   - [2.8、Pods集成@网络请求适用示例](#networking)
-  - [2.9、3rd集成@区分设备条件编译](#device-integrations)
+  - [2.9、Unity · Flutter](#device-integrations)
   - [2.10、直播项目相关](#live-media)
   - [2.11、炫技特效](#visual-effects)
   - [2.12、实用UI@Sys](#system-ui)
@@ -45,13 +45,13 @@
 
 ## 一、<span id="route-status">接入状态</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-> 计数依据实际页面分发分支。子目录按导航入口计数，页面内表单、弹窗、回复等操作由相应功能页面承载。[首页搜索、浮钟、侧栏与底栏](<./RN App 骨架资产盘点.md>)属于宿主界面，沿用现有路由，不另计 Demo。原生运行和交互结论以项目的验收记录为准。
+> 计数依据实际页面分发分支。子目录按导航入口计数，页面内表单、弹窗、回复等操作由相应功能页面承载。iPhone 和 iPad 共用同一路由表。[窗口重排、首页搜索、浮钟、侧栏与底栏](<./RN App 骨架资产盘点.md>)属于宿主界面，沿用现有路由，不另计 Demo。原生运行和交互结论以项目的验收记录为准。
 
 | 粒度 | 功能已接入 | 控件已接入 | 服务已接入 | 子目录已接入 | 功能待补齐 | 待移植 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 一级 Demo | 15 | 69 | 23 | 6 | 0 | 34 | 147 |
+| 一级 Demo | 17 | 69 | 23 | 6 | 0 | 32 | 147 |
 | 二级路由 | 0 | 2 | 12 | 0 | 2 | 9 | 25 |
-| 合计 | 15 | 71 | 35 | 6 | 2 | 43 | 172 |
+| 合计 | 17 | 71 | 35 | 6 | 2 | 41 | 172 |
 
 - 功能、控件和服务的接入以当前源码中的可调用页面为准。不同平台的系统或第三方接口差异以对应行及资产盘点为准。
 - 待移植行可由首页或子目录进入页面并查看原生控制器名。
@@ -201,12 +201,12 @@
 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | 服务已接入 | [network.tsx](<../JobsByRNPackages/JobsRNServices/src/Sections/networking/network.tsx>) | [Demo@Moya.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Moya/Demo@Moya.swift>) | 使用 RN 的 HTTP 客户端演示对应请求。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 服务已接入 | [network.tsx](<../JobsByRNPackages/JobsRNServices/src/Sections/networking/network.tsx>) | [Demo@Alamofire.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Alamofire/Demo@Alamofire.swift>) | 使用 RN 的 HTTP 客户端演示对应请求。 | 11/11 首屏 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 |
 
-### 2.9、<span id="device-integrations">3rd集成@区分设备条件编译</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 2.9、<span id="device-integrations">Unity · Flutter</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | Demo | 路由 ID | 状态 | RN 源码 | Swift 源码 | 接入说明 | Web 多语言复测 | Android 模拟器 | iOS 模拟器 | iPhone 13 真机 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 🚀 Unity | `UnityDemoVC` | 待移植 | [Demo.tsx](<../App/Demo.tsx>) | [Demo@Unity.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift>) | Swift 真机构建入口。 | 11/11 占位说明 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 占位 |
-| 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 待移植 | [Demo.tsx](<../App/Demo.tsx>) | [Demo@Flutter.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift>) |  | 11/11 占位说明 | 11 语 · 三模式 | 11 语 · 三模式 | 13/13 占位 |
+| Unity WebGL | `UnityDemoVC` | 功能已接入 | [宿主](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/EngineBridge.tsx) | [Demo@Unity.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift>) | 仅接入 Web 构建。 | 新页面待复测 | 新页面待复测 | 新页面待复测 | 新页面待复测 |
+| Flutter Web | `FlutterDemoVC` | 功能已接入 | [宿主](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/EngineBridge.tsx) | [Demo@Flutter.swift](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift>) | 仅接入 Web 构建。 | 新页面待复测 | 新页面待复测 | 新页面待复测 | 新页面待复测 |
 
 ### 2.10、<span id="live-media">直播项目相关</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

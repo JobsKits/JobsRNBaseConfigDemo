@@ -27,7 +27,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：51（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.tsx) · [维护规约](./AGENTS.md)
 
@@ -56,13 +56,15 @@ export function MicroAppScreen() {
 
 ## 三、<span id="environment">适用环境</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-私有包 `@jobs-rn/containers`，版本 `1.0.0`。宿主使用 [**Node.js**](https://nodejs.org) `^22.13.0 || ^24.3.0 || >=26.0.0`、[**React Native**](https://reactnative.dev/) `0.88.1` 与 [**Expo**](https://expo.dev/) `~58.1.0`，移动端最低目标为 [**iOS**](https://developer.apple.com/ios/) 16.4 和 [**Android**](https://developer.android.com/) API 24。需提供 `PreferencesProvider`。手机内嵌页面使用原生 `WebView`，浏览器中的本地页面使用仅允许脚本的隔离框架。外部 HTTPS 页面检查仅适用于手机应用。宿主环境会影响网页缓存、离线支持和系统文件权限，平台适配页为教学入口。
+私有包 `@jobs-rn/containers`，版本 `1.0.0`。宿主使用 [**Node.js**](https://nodejs.org) `^22.13.0 || ^24.3.0 || >=26.0.0`、[**React Native**](https://reactnative.dev/) `0.88.1` 与 [**Expo**](https://expo.dev/) `~58.1.0`，移动端最低目标为 [**iOS**](https://developer.apple.com/ios/) 16.4 和 [**Android**](https://developer.android.com/) API 24。需提供 `PreferencesProvider`。手机内嵌页面使用原生 `WebView`。浏览器在隔离框架内运行微应用。两种宿主均可通过受控页面向配置的引擎发送消息。宿主环境会影响网页缓存、离线支持和系统文件权限，平台适配页为教学入口。
 
 **存储**　手机端用 `expo-file-system ~58.0.15` 按需访问文档目录下的 `JobsMicroAppLab`。网页使用同源 `localStorage`，键以 `localStorage://JobsMicroAppLab/` 开头。两端按命名空间和文件名读写，清空只影响当前模块或账号。
 
 ## 四、<span id="api">公开接口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-`ContainerDemo` 以 `id` 区分微应用、会话隔离、平台适配、沙箱、离线桌面和 PWA 六个入口。可提供 `onOpenDemo(id)` 处理平台页跳转。`supportsContainerDemo` 仅认可登记项，未知 ID 不渲染。
+`ContainerDemo` 以 `id` 区分微应用、会话隔离、平台适配、沙箱、离线桌面、PWA、Unity WebGL 和 Flutter Web 八个入口。可提供 `onOpenDemo(id)` 处理平台页跳转。`supportsContainerDemo` 仅认可登记项，未知 ID 不渲染。
+
+`UnityDemoVC`、`FlutterDemoVC` 默认打开对应引擎标签，允许切换 Web。先点击「演练 +1」，再连接支持 jobs.v1 的 Web 构建。退出页面释放内嵌内容，地址和计数不持久化。
 
 桥接校验本地来源、消息长度、参数与动作白名单，允许读取宿主信息或保存合法草稿。越权读取通讯录、错误参数及越界文件名会被拒绝。
 

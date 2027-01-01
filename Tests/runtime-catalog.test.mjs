@@ -14,6 +14,19 @@ function screens(byPath) {
   ]));
 }
 
+const { bridgeRequestId } = loadModule(src('Containers', 'Sections/micro-apps/bridge-protocol.ts'));
+
+test('跨端消息只接受正确的请求号、目标和动作', () => {
+  for (const engine of ['unity', 'flutter', 'web']) {
+    assert.equal(bridgeRequestId('jobs:1:' + engine + ':click'), 1);
+    assert.equal(bridgeRequestId('jobs:999999999:' + engine + ':reply'), 999999999);
+  }
+  for (const bad of [null, {}, [], 'jobs:0:web:click', 'jobs:01:web:click', 'jobs:1000000000:web:click',
+    'jobs:1:any:click', 'jobs:1:web:open', 'jobs:1:web:click\n', 'jobs:1:web:click:extra']) {
+    assert.equal(bridgeRequestId(bad), undefined);
+  }
+});
+
 test('catalog translates regional and script tags and preserves unrecognized keys', () => {
   const { translateCatalogText } = loadModule(src('Catalog', 'index.ts'), {
     './catalog': loadModule(src('Catalog', 'catalog.ts')),
@@ -94,12 +107,17 @@ test('social routes distinguish ordinary and advanced messages, and pass media i
 });
 
 test('container dispatch keeps the host navigation callback and rejects inherited names', () => {
-  const pages = ['JobsRemoteKits', 'MicroApp', 'OfflinePWA', 'PlatformLab', 'Sandbox', 'Sessions'];
+  const pages = ['EngineBridge', 'JobsRemoteKits', 'MicroApp', 'OfflinePWA', 'PlatformLab', 'Sandbox', 'Sessions'];
   const { supportsContainerDemo, ContainerDemo } = loadModule(src('Containers'), screens(Object.fromEntries(
     pages.map(page => ['micro-apps/' + page, [page === 'JobsRemoteKits' ? 'JobsRemoteKitsDemo' : page]]),
   )));
   const route = { id: 'JobsMPaaSDemoVC', onOpenDemo: () => {} };
   assert(supportsContainerDemo(route));
+  for (const name of ['Unity', 'Flutter']) {
+    const id = name + 'DemoVC';
+    assert(supportsContainerDemo({ id }));
+    assert.equal(ContainerDemo({ id }).props.engine, name.toLowerCase());
+  }
   assert.equal(ContainerDemo(route).type, 'PlatformLab');
   assert.equal(ContainerDemo(route).props.onOpenDemo, route.onOpenDemo);
   assert.equal(ContainerDemo({ id: 'JobsPWADemoVC' }).type, 'OfflinePWA');

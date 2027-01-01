@@ -789,11 +789,11 @@ export const catalog: readonly CatalogEntry[] = [
   },
   {
     id: "device-integrations",
-    title: "3rd集成@区分设备条件编译",
+    title: "Unity · Flutter",
     children: [
       {
         id: "UnityDemoVC",
-        title: "🚀 Unity",
+        title: "Unity WebGL",
         subtitle: "UnityDemoVC",
         swiftType: "UnityDemoVC",
         icon: "cube",
@@ -802,7 +802,7 @@ export const catalog: readonly CatalogEntry[] = [
       },
       {
         id: "FlutterDemoVC",
-        title: "🐦 Swift ➤ Flutter",
+        title: "Flutter Web",
         subtitle: "FlutterDemoVC",
         swiftType: "FlutterDemoVC",
         icon: "arrow.left.arrow.right",

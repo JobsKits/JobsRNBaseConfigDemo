@@ -8,7 +8,7 @@
 
 > 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-目录名对应项目当前首页 Section 的稳定 ID。分组 README 逐项列出路由和实现入口。跨分组模块保持共用，已有占位条目沿用原平台的支持状态。
+iPhone 和 iPad 共用[首页](../Home.tsx)分组。目录名对应首页 Section 的稳定 ID，旋转或调整窗口大小不会改变路由。分组 README 逐项列出路由和实现入口。跨分组模块保持共用，已有占位条目沿用原平台的支持状态。
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -21,7 +21,7 @@
 - [阿里巴巴矢量图标库](<iconfont/README.md>) · `iconfont`
 - [Pods集成@其他外源框架使用示例](<external-packages/README.md>) · `external-packages`
 - [Pods集成@网络请求适用示例](<networking/README.md>) · `networking`
-- [3rd集成@区分设备条件编译](<device-integrations/README.md>) · `device-integrations`
+- [Unity · Flutter](<device-integrations/README.md>) · `device-integrations`
 - [直播项目相关](<live-media/README.md>) · `live-media`
 - [炫技特效](<visual-effects/README.md>) · `visual-effects`
 - [实用UI@Sys](<system-ui/README.md>) · `system-ui`

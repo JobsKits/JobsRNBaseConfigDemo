@@ -1,0 +1,54 @@
+load("//:Bazel/build.bzl", "jobs_build", "jobs_command", "jobs_test")
+
+_APP = [
+    ".npmrc",
+    "app.json",
+    "icon.png",
+    "index.ts",
+    "metro.config.js",
+    "package-lock.json",
+    "package.json",
+    "tsconfig.json",
+] + glob(
+    [
+        "App/**",
+        "Assets/**",
+        "JobsByRNPackages/*/package.json",
+        "JobsByRNPackages/*/src/**",
+        "modules/**",
+    ],
+    exclude = ["**/node_modules/**", "**/build/**", "**/.DS_Store", "**/*.md"],
+)
+
+jobs_command(name = "prepare")
+
+jobs_command(name = "verify")
+
+jobs_test(
+    name = "tests",
+    srcs = _APP + glob(
+        [
+            "JobsByRNPackages/*/tsconfig.json",
+            "Platforms/shared/**",
+            "Scripts/Tools/**",
+            "Tests/**",
+        ],
+        exclude = ["**/node_modules/**", "**/build/**", "**/.DS_Store"],
+    ),
+    timeout = "long",
+)
+
+jobs_build(name = "assemble", srcs = _APP)
+
+# Bundles build by default. The native SDKs are required only for explicit targets.
+jobs_build(name = "bundle_android", srcs = _APP, tags = ["manual"])
+
+jobs_build(name = "bundle_ios", srcs = _APP, tags = ["manual"])
+
+jobs_build(name = "apk", srcs = _APP, tags = ["manual"])
+
+jobs_build(
+    name = "ios_app",
+    srcs = _APP + ["Scripts/Tools/DeploymentTarget.xcconfig"],
+    tags = ["manual"],
+)

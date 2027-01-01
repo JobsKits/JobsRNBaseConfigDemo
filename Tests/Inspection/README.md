@@ -4,7 +4,7 @@
 
 > 当前总行数：47（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-先把当前工程 App 安装到 iOS 模拟器或 Android 模拟器／真机。用 Debug 安装时保留 Metro。
+先把当前工程 App 安装到 iOS 模拟器或 Android 模拟器／真机。用 Debug 安装时保留 Metro。在工程根目录运行 `node --test --test-name-pattern "iPad" Tests/platforms.test.mjs/platforms.test.mjs Tests/runtime-ui.test.mjs` 可检查设备配置、目录宽度与菜单高度。系统分屏和浮钟位置还需在 iPad 上检查。
 
 ## 一、<span id="inspection">WebSocket 巡检命令与结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

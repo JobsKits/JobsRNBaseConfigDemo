@@ -71,6 +71,10 @@ async function migrate(db: SQLiteDatabase, action: (connection: SQLiteDatabase) 
   }
 }
 `)
+// 官网只演练本地回执，不向外站加载引擎。实际应用仍使用原始页面。
+const bridge = readFileSync(join(root,'JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/bridgeHtml.ts'),'utf8')
+const guard = `<meta http-equiv="Content-Security-Policy" content="frame-src 'none'"><style>#connect,#hint{display:none!important}</style>`
+writeFileSync(join(stage,'bridgeHtml.ts'), bridge.replace('<head>', '<head>' + JSON.stringify(guard).slice(1,-1)))
 const pkg = JSON.parse(readFileSync(join(root,'package.json')))
 writeFileSync(join(stage,'package.json'),JSON.stringify({name:'phone-preview', version:pkg.version, private:true, main:pkg.main, dependencies:pkg.dependencies}))
 writeFileSync(join(stage,'app.json'),JSON.stringify({expo:{name:'Jobs RN Demo',slug:'phone-preview',platforms:['web']}}))
@@ -81,6 +85,9 @@ config.projectRoot = __dirname
 config.server.unstable_serverRoot = __dirname
 const resolve = config.resolver.resolveRequest
 config.resolver.resolveRequest = (context, name, platform) => {
+  if (name === './bridgeHtml' && context.originModulePath.includes('/JobsRNContainers/src/Sections/micro-apps/')) {
+    return {type:'sourceFile', filePath:require('path').join(__dirname,'bridgeHtml.ts')}
+  }
   if (name === '../../database' && context.originModulePath.includes('/JobsRNServices/src/Sections/database/')) {
     return {type:'sourceFile', filePath:require('path').join(__dirname,'database.tsx')}
   }

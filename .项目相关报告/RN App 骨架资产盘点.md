@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：108（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：113（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 **iOS 数据库桥**　[Swift 模块](../modules/jobs-mobile-db/ios/JobsMobileDBModule.swift)与 JobsMobileDB 的 Expo 源码同步导入和闭包排版，调用入口、参数、存储目录与连接生命周期未变。按包清单核对源码一致，Swift 解析通过。未重建 RN 宿主。
 
@@ -12,6 +12,9 @@
 
 | 资产 | 入口与行为 | 默认值、持久化与生命周期 | RN 代码 | 差异和验证 |
 | --- | --- | --- | --- | --- |
+| [Bazel 8.5.0](../README.md#bazel) | 在子仓根目录运行 `./bazelw build //:assemble`，导出两端 Metro 包。 | 原生目标按需构建，保留 Expo 预构建步骤。构建不改变路由、存储和生命周期。 | [目标](../BUILD.bazel) · [实现](../Bazel/project.rb) | 含原生 App 的[验收](#bazel-build) |
+| iPad 窗口 | 首页目录和「我的」按安全区居中，宽窗为浮控留出侧边空间，内容最宽 760 点，窄窗恢复两侧各 26 点。右上菜单按可用高度滚动。 | iPhone 与 iPad 共用安装包，支持四个方向，不要求全屏。旋转或缩放时原地重排，不新增路由和存储键，半宽抽屉沿用原设置。 | [Expo 配置](../app.json)、[首页](../App/Home.tsx)、[菜单](../App/HomeMenus.tsx)、[平台测试](../Tests/platforms.test.mjs/platforms.test.mjs)、[界面测试](../Tests/runtime-ui.test.mjs) | Expo 配置解析、33 项测试和类型检查通过。Release 模拟器包核对设备族、四方向及非全屏配置。重新打入最终 Hermes 脚本后，iPad Pro 11 英寸 M5（27.3）中文浅色和英文深色启动均能看到完整首组标题。官网仍为两部手机预览。分屏和旋转经组件测试，系统窗口操作与真机待验。 |
+| Unity、网页与 Flutter | 「Unity · Flutter」按路由直达 Unity WebGL 或 Flutter Web，Web 标签演示网页双向消息。默认离线、计数 0，不自动连接。 | 只处理当前页面的固定消息，校验来源与请求号。切换标签保留计数并释放引擎，返回后清除会话和监听。地址、日志不落盘。 | [宿主](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/EngineBridge.tsx) · [页面](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/bridgeHtml.ts) · [Web 宿主](../JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/EngineBridge.web.tsx) | 2026-12-31，93 项运行时与工作区测试通过。Chrome 159 在Expo Web 生产页连接真实 Flutter Web，先点 Dart 侧加一，再由宿主增加到 2，切换网页后收到第 2 条宿主回执。本站两条深链的触控及鼠标演练通过，Unity 引擎待联调。iOS 和 Android 通过 Metro 导出，原生 WebView 实机、桌面和鸿蒙独立宿主未验。本次只接入手机和 Expo Web。 |
 | 官网两处手机 | [首屏手机](../.官网/index.html#overview)和[下方交互区](../.官网/index.html#lab)分别运行本工程 [**Expo**](https://expo.dev/) Web 构建，支持搜索、打开、返回与回首页，共 172 条路由（含 25 条子路由）。 | 启动跳过开屏，语言和明暗跟随官网。每部手机独立保留导航、localStorage 和 sessionStorage，刷新即释放。官网 SQLite 由同源 Worker 运行，按两部设备分配 OPFS 目录并在浏览器内持久化，需 HTTPS 或 localhost。 | [路由数据](../.官网/Phone/routes.js) · [交互桥](../.官网/phone.js) · [构建工具](../.官网/Tools/phone.mjs) | 保留工程内 43 个待实现入口及 JobsMobileDB 的原生宿主提示。限制外联和设备权限。官网构建用 SQLite 独占事务执行 WCDB、ObjectBox 建表迁移。已用本机 Chrome 逐路由检查渲染，抽测计时器、主题语言、微应用和双机独立读写 WCDB。未验远端和真机。 [交互布局](../.官网/lab.js)由中间手机决定桌面三栏高度。左右各自滚动，切换示例后详情回顶。首屏标题为完整工程名 `JobsRNBaseConfigDemo`，名称前不加图标。下方手机在首页时，右栏按[页面](../.官网/index.html)中 `#demo-nearby` 的 `data-examples` 顺序列出五个快捷示例，点选仅在下方手机打开。点机内手势条回首页，点边框或按 Home 复位角度。面板滚动位置不跨刷新保存。每个预览独立同步应用背景、状态栏时间与信号、手势条的明暗。官网图片加载页使用原生示例中同一张[瀑布照片](../.官网/Tools/Resources/picsum-1039.jpg)的离线副本，原生保留网络加载。 |
 | 右键平台配置 | 选中根目录，在「一键配置 RN 项目」中按需添加 macOS、WindowsOS 或 HarmonyOS。Android、iOS 与 Web 仍用根工程 | 空选只准备公共依赖。按选中平台读取独立锁文件，步骤结束后恢复根工程环境。鸿蒙确认后可同步最高兼容稳定版 | [根清单](../package.json)、[子工程](../Platforms/README.md)、[Web 资源](../metro.config.js) | 实测 macOS 还原 80 个 Pod、鸿蒙 OHPM 与 Hvigor 配置、Expo Web 静态导出。Windows 在 Mac 上通过解决方案预检，MSBuild 待实机验证 |
 | 桌面与鸿蒙目录 | 31 个可移植示例按系统或手选语言显示，支持原名、译名与 ID 搜索。宽度达到 760 时左右分栏，窄窗口可进入详情与返回 | 初始跟随系统，支持白天和黑夜。回前台重读系统语言。查询、语言、主题和选中项只保留到根组件卸载。各端分别注册同一个组件名 | [共享目录](../Platforms/shared/App.tsx)、[路由映射](../JobsByRNPackages/JobsRNComponents/src/portableScreens.ts)、[Metro](../Platforms/shared/metro.js) | 三端 Metro 依赖图和类型检查通过。[共享宿主测试](../Tests/runtime-ui.test.mjs)核对 31 个入口、11 种语言、选择与搜索。未接入其余手机专用功能，未实测三端原生运行交互 |
@@ -53,11 +56,15 @@
 - [JobsMobileDB](../JobsByRNPackages/JobsRNServices/src/Sections/database/JobsMobileDBDemo.tsx) 使用原生模块 `JobsMobileDBDemo`，版本 `0.1.0-dev`，[**SQLite**](https://www.sqlite.org/) 3.53.0。默认账号 A，A、B 与压测库分开保存。[**iOS**](https://developer.apple.com/ios/) 使用应用支持目录，[**Android**](https://developer.android.com/) 使用 `noBackupFilesDir`。异步执行，离页后忽略迟到结果。入口按需加载，缺少原生模块时显示错误。重置需确认，仅清空当前账号的样例消息。 2026-12-15 本地静态检查、目录测试 3 项、[**Android**](https://developer.android.com/) [**Metro**](https://metrobundler.dev/) 导出、双端预生成与模块发现通过。[苹果模拟器](./JobsMobileDB/RN-iOS.tsv)及[安卓模拟器](./JobsMobileDB/RN-Android.tsv)均从首页打开，冷启动恢复、重复确认、回滚、分页、切号与重置通过。真机待验。
 - RN 网络使用原生 Fetch 和 WebSocket。公共回显、模拟数据、串行、并发、上传、下载均有操作入口。CONNECT 隧道及 TRACE 的底层请求能力仍待适配。WebSocket 由首页搜索进入，默认地址 `ws://192.168.1.15:8765`，断开后可改，默认消息为 `Hello WebSocket`。地址、正文、连接和日志留在页面，离开时释放连接。iOS 使用本地网络权限，Android 使用 Debug 明文连接。类型检查、三个目录测试、双端 Metro 构建和巡检脚本静态检查通过。巡检服务用本地客户端验证真实收发和无收包失败路径，Maestro 设备实跑待验。[网络页面](../JobsByRNPackages/JobsRNServices/src/Sections/networking/network.tsx) · [巡检](../Tests/Inspection/README.md)
 - 手势解锁和倒计时由 RN 状态与本地存储承载。冻结表格、富文本、滚轮、刷新、Tab／侧栏及手势为对应 RN 交互。Swift 原生绘制、动画参数、局部动效与样本数据仍有差异。[组件注册](../JobsByRNPackages/JobsRNComponents/src/index.ts)
-- 已登记的 172 个路由中，121 个接入可操作页面，6 个接入子目录，2 个为部分实现，43 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口、Flutter／Unity 和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
+- 已登记的 172 个路由中，123 个接入可操作页面，6 个接入子目录，2 个为部分实现，41 个待移植。原生集成仍有缺口，包括 ARKit、Rust OCR、Bluetooth、Widget、多窗口和其余专用页面。目录保留对应入口及 Swift 控制器名。详见 [逐路由对照](./RN%20路由对照表.md#route-mapping)。
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录校验和 TypeScript 类型检查通过。 [逐路由对照](<./RN 路由对照表.md>)
 
 ## 三、验证记录
+
+<span id="bazel-build">**2026-12-31 · Bazel 本机验收**</span>　双端和两种单端 Metro 导出通过。原工程 `tests` 和 `verify` 均通过，覆盖 16 个私有工作区、类型检查、92 项包测试、4 项目录测试和 7 项平台测试。Android arm64 Debug APK 已核对包名、压缩包和原生库。独立副本从锁文件安装，经 Expo 生成和 CocoaPods 安装后，用 Xcode 27.3 编译 iOS arm64 模拟器 Release App，核对标识、架构、内嵌 JS 与归档。原工作区曾缺失 ReactCodegen 文件，[原生目标](../Bazel/project.rb)已增加生成输入检查。生成文件恢复后，原工程也成功导出 iOS App。未跑设备巡检或其他桌面、鸿蒙原生编译。
+
+[构建工作流](../.github/workflows/rn-demo-build.yml)通过 actionlint。[官网说明](../.官网/index.html#bazel)已核对本地与导出版本。未推送，远端执行和发布待验。
 
 | 范围 | 结果 |
 | --- | --- |

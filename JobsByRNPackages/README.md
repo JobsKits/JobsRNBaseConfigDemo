@@ -36,7 +36,7 @@
 | --- | --- | --- | --- |
 | 应用骨架 | [`@jobs-rn/catalog`](./JobsRNCatalog/README.md) | 目录分组、路由标识与标题本地化 | [官网](./JobsRNCatalog/.官网/index.html) · [规约](./JobsRNCatalog/AGENTS.md) |
 | 应用骨架 | [`@jobs-rn/shell`](./JobsRNShell/README.md) | 原生外观同步、语义色、导航、图标、主题开关、搜索高亮、语言和全局偏好 | [官网](./JobsRNShell/.官网/index.html) · [规约](./JobsRNShell/AGENTS.md) |
-| 应用骨架 | [`@jobs-rn/containers`](./JobsRNContainers/README.md) | 微应用、离线资源与隔离会话 | [官网](./JobsRNContainers/.官网/index.html) · [规约](./JobsRNContainers/AGENTS.md) |
+| 应用骨架 | [`@jobs-rn/containers`](./JobsRNContainers/README.md) | 微应用、Unity 和 Flutter Web 桥接、离线资源与隔离会话 | [官网](./JobsRNContainers/.官网/index.html) · [规约](./JobsRNContainers/AGENTS.md) |
 | 系统 API 封装 | [`@jobs-rn/device-collection`](./JobsRNDeviceCollection/README.md) | 经用户确认的设备信息配对会话 | [官网](./JobsRNDeviceCollection/.官网/index.html) · [规约](./JobsRNDeviceCollection/AGENTS.md) |
 | 系统 API 封装 | [`@jobs-rn/services`](./JobsRNServices/README.md) | 设备服务与数据演示分发 | [官网](./JobsRNServices/.官网/index.html) · [规约](./JobsRNServices/AGENTS.md) |
 | Timer 衍生组件 | [`@jobs-rn/timers`](./JobsRNTimers/README.md) | 倒计时和累计时长 | [官网](./JobsRNTimers/.官网/index.html) · [规约](./JobsRNTimers/AGENTS.md) |

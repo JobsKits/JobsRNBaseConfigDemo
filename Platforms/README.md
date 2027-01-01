@@ -26,7 +26,7 @@
 
 | 平台 | 工程与版本 | 本机配置范围 |
 | --- | --- | --- |
-| Android、iOS | [Expo 58 和 RN 0.88.1](../package.json) | 保留根工程的私有工作区。Android 使用现有 Gradle 工程，iOS 使用现有 Xcode 工程和 Pods。 |
+| Android、iOS | [Expo 58 和 RN 0.88.1](../package.json) | 保留根工程的私有工作区。Android 使用现有 Gradle 工程，iOS 使用现有 Xcode 工程和 Pods。[app.json](../app.json) 启用 iPad，iPhone 和 iPad 共用同一个应用。 |
 | Web | [Expo Metro](../metro.config.js) | 检查 React Native Web、React DOM 和 Metro 运行库。导出时保留 SQLite 的 WebAssembly 资源。 |
 | macOS | [RN macOS 0.83.2](./macos/README.md) 和 RN 0.83.10 | 在 Mac 上安装独立 JS 依赖并还原 macOS Pods。 |
 | HarmonyOS | [RNOH 0.86.1](./ohos/README.md) 和 RN 0.86.3 | 根据本端 RN、SDK 和两个仓库共同提供的稳定版选取最高兼容版本。确认后同步 JS 和 OHPM 包，并检查 Hvigor。 |

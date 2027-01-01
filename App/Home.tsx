@@ -5,7 +5,7 @@ import { GroupTitle, Header, HeaderButton, Icon, ListRow, useEnvironment } from 
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Alert, Animated, BackHandler, PanResponder, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, Animated, BackHandler, PanResponder, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { groups, homeCatalog, splitTitle } from './catalog';
 import { CatalogIcon, catalogTitleIcon } from './CatalogIcon';
@@ -33,8 +33,13 @@ export function Home({ navigation, splashVisible }: HomeProps) {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const departing = useRef(false);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const safeWidth = width - insets.left - insets.right;
+  // 宽窗给浮钟留出两侧空间，缩窗时先收回留白，不下推首组。
+  const catalogInset = Platform.OS === 'ios' && Platform.isPad
+    ? Math.max(26, Math.min(176, (safeWidth - 440) / 2), (safeWidth - 760) / 2)
+    : 26;
   const { shownGroups, pinned } = homeCatalog(prefs.order, prefs.pinned);
   const drawerWidth = width * 0.5;
   const bottomInset = prefs.tabEntry ? Math.max(tabsHeight, insets.bottom + 49) : insets.bottom;
@@ -180,7 +185,7 @@ export function Home({ navigation, splashVisible }: HomeProps) {
             <ScrollView
               ref={scroll}
               testID="jobs-rn-home-catalog"
-              contentContainerStyle={[styles.catalog, { paddingBottom: (prefs.tabEntry ? 0 : insets.bottom) + 78 }]}
+              contentContainerStyle={[styles.catalog, { paddingHorizontal: catalogInset, paddingBottom: (prefs.tabEntry ? 0 : insets.bottom) + 78 }]}
               refreshControl={
                 <RefreshControl refreshing={refreshing} tintColor={colors.accent} onRefresh={() => {
                   setRefreshing(true);
@@ -232,7 +237,7 @@ export function Home({ navigation, splashVisible }: HomeProps) {
             </View>
           )}
           {tab === 'me' && (
-            <ScrollView style={styles.page} contentContainerStyle={styles.catalog}>
+            <ScrollView style={styles.page} contentContainerStyle={[styles.catalog, { paddingHorizontal: catalogInset }]}>
               <ListRow title={t('最近浏览')} icon="time-outline" onPress={() => navigation.navigate('Recent')} />
               <ListRow title={t('用户与设备信息')} icon="information-circle-outline" onPress={() => navigation.navigate('Device')} />
               <ListRow title={t('设置')} icon="settings-outline" onPress={() => navigation.navigate('Settings')} />
@@ -260,7 +265,8 @@ export function Home({ navigation, splashVisible }: HomeProps) {
               <Pressable accessibilityLabel={t('关闭')} style={[StyleSheet.absoluteFill, styles.menuDismiss]} onPress={() => setMenu(false)} />
               <HomeMenu
                 expanded={expanded.size > 0}
-                maxWidth={width - insets.left - insets.right - 32}
+                maxWidth={safeWidth - 32}
+                maxHeight={Math.max(0, height - insets.top - insets.bottom - catalogStart - 8)}
                 onSearch={() => { setMenu(false); navigation.navigate('Search'); }}
                 onToggleGroups={() => { toggleAllGroups(); setMenu(false); }}
                 onSettings={() => { setMenu(false); navigation.navigate('Settings'); }}
@@ -335,7 +341,7 @@ function GroupPosition({ onMove }: { onMove: (distance: number) => void }) {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  catalog: { paddingHorizontal: 26, paddingTop: 16, gap: 16 },
+  catalog: { paddingTop: 16, gap: 16 },
   group: { borderRadius: 14, overflow: 'hidden' },
   subsection: { paddingHorizontal: 16, paddingVertical: 6, fontSize: 13 },
   menuDismiss: { zIndex: 20 },

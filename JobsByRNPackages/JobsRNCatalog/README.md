@@ -27,7 +27,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：47（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [本地官网](./.官网/index.html) · [组件目录](../README.md) · [包清单](./package.json) · [公开入口](./src/index.ts) · [维护规约](./AGENTS.md)
 
@@ -38,6 +38,8 @@
 ## 一、<span id="scope">用途与边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 `@jobs-rn/catalog` 提供 19 个分组及 147 个一级入口，子项沿用 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 首页登记。应用按稳定的 `id` 恢复收藏和访问历史，并分发到具体页面。目录只描述入口，功能覆盖与平台差异见[逐路由对照](<../../.项目相关报告/RN 路由对照表.md>)。
+
+分组 `device-integrations` 保留 `UnityDemoVC`、`FlutterDemoVC`，搜索 Unity 和 Flutter 可进入相应的 Web 构建交互示例。
 
 ## 二、<span id="usage">接入示例</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

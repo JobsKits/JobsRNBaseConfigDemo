@@ -7,6 +7,19 @@ import test from 'node:test';
 const root = path.resolve(import.meta.dirname, '../..');
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const { jobsRNPlatforms } = read(path.join(root, 'package.json'));
+
+test('Expo 为 iPhone 和 iPad 生成通用应用，iPad 支持四方向与分屏', () => {
+  const { IOSConfig } = createRequire(import.meta.url)('expo/config-plugins');
+  const { expo } = read(path.join(root, 'app.json'));
+  assert.deepEqual(IOSConfig.DeviceFamily.getDeviceFamilies(expo), [1, 2]);
+  const plist = IOSConfig.RequiresFullScreen.setRequiresFullScreen(expo, { ...expo.ios.infoPlist });
+  assert.equal(plist.UIRequiresFullScreen, false);
+  assert.deepEqual(new Set(plist['UISupportedInterfaceOrientations~ipad']), new Set([
+    'UIInterfaceOrientationPortrait', 'UIInterfaceOrientationPortraitUpsideDown',
+    'UIInterfaceOrientationLandscapeLeft', 'UIInterfaceOrientationLandscapeRight',
+  ]));
+});
+
 const targets = [
   ['macos', 'macos', 'react-native-macos', 'macos/Podfile.lock'],
   ['windows', 'windows', 'react-native-windows', 'windows/JobsRNBaseConfigDemo.sln'],

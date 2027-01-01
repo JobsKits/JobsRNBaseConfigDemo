@@ -49,12 +49,13 @@ export function HomeMenuButton({ drawer = false, label, selected, onPress }: {
   );
 }
 
-export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWidth }: {
+export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWidth, maxHeight }: {
   expanded: boolean;
   onSearch: () => void;
   onToggleGroups: () => void;
   onSettings: () => void;
   maxWidth: number;
+  maxHeight: number;
 }) {
   const { colors, dark, t } = useEnvironment();
   const actions = [
@@ -68,22 +69,24 @@ export function HomeMenu({ expanded, onSearch, onToggleGroups, onSettings, maxWi
       accessibilityViewIsModal
       style={[
         styles.menu,
-        { maxWidth, backgroundColor: colors.menuSurface, borderColor: colors.menuBorder, shadowOpacity: dark ? 0.42 : 0.18 },
+        { maxWidth, maxHeight, backgroundColor: colors.menuSurface, borderColor: colors.menuBorder, shadowOpacity: dark ? 0.42 : 0.18 },
       ]}
     >
-      {actions.map(({ id, title, icon, onPress }) => (
-        <Pressable
-          key={id}
-          accessibilityRole="button"
-          accessibilityLabel={t(title)}
-          testID={'jobs-rn-menu-' + id}
-          onPress={onPress}
-          style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: colors.menuPressed }]}
-        >
-          <Icon name={icon} size={20} color={colors.text} />
-          <Text style={[styles.menuTitle, { color: colors.text }]}>{t(title)}</Text>
-        </Pressable>
-      ))}
+      <ScrollView bounces={false}>
+        {actions.map(({ id, title, icon, onPress }) => (
+          <Pressable
+            key={id}
+            accessibilityRole="button"
+            accessibilityLabel={t(title)}
+            testID={'jobs-rn-menu-' + id}
+            onPress={onPress}
+            style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: colors.menuPressed }]}
+          >
+            <Icon name={icon} size={20} color={colors.text} />
+            <Text style={[styles.menuTitle, { color: colors.text }]}>{t(title)}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
     </View>
   );
 }

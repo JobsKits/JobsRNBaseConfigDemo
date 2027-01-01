@@ -1,6 +1,6 @@
 # **跨端**@[**React Native**](https://reactnative.dev/)<font color=red>靶场项目</font>蓝皮书📘
 
-[![六平台配置](https://img.shields.io/badge/platforms-6-0369a1)](./Platforms/README.md) [![React Native](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react-native&label=React%20Native&color=086e8a&logo=react&logoColor=white)](./package.json) [![React](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react&label=React&color=0369a1)](./package.json) [![Expo](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.expo&label=Expo&color=5146a0&logo=expo&logoColor=white)](./package.json) [![CI · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsRNBaseConfigDemo/rn-demo-build.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsRNBaseConfigDemo/actions/workflows/rn-demo-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsRNBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsRNBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsRNBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsRNBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsRNBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsRNBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsRNBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsRNBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsRNBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsRNBaseConfigDemo/tree/main)
+[![Bazel 支持](https://img.shields.io/badge/Bazel-%E6%94%AF%E6%8C%81-39843C?logo=bazel&logoColor=white)](#bazel) [![六平台配置](https://img.shields.io/badge/platforms-6-0369a1)](./Platforms/README.md) [![React Native](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react-native&label=React%20Native&color=086e8a&logo=react&logoColor=white)](./package.json) [![React](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.react&label=React&color=0369a1)](./package.json) [![Expo](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsRNBaseConfigDemo/main/package.json&query=%24.dependencies.expo&label=Expo&color=5146a0&logo=expo&logoColor=white)](./package.json) [![CI · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsRNBaseConfigDemo/rn-demo-build.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsRNBaseConfigDemo/actions/workflows/rn-demo-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsRNBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsRNBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsRNBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsRNBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsRNBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsRNBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsRNBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsRNBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsRNBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsRNBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsRNBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsRNBaseConfigDemo/tree/main)
 
 ![Jobs出品，必属精品](./.github/assets/JobsRNBaseConfigDemo.gif)
 
@@ -15,16 +15,17 @@
   - [1.2、消息页面如何切换](#example-flow)
 - [二、本地运行](#getting-started)
   - [2.1、安装后的钩子](#jobs-toc-heading-6)
-- [三、功能与验证入口](#jobs-toc-heading-7)
+  - [2.2、用 Bazel 导出资源包和原生 App](#bazel)
+- [三、功能与验证入口](#jobs-toc-heading-8)
   - [3.1、JobsMobileDB 消息演示](#jobs-mobile-db)
-  - [3.2、常用交互与联调](#jobs-toc-heading-9)
-  - [3.3、静态检查与资源导出](#jobs-toc-heading-10)
+  - [3.2、常用交互与联调](#jobs-toc-heading-10)
+  - [3.3、静态检查与资源导出](#jobs-toc-heading-11)
 - [四、持续集成 GitHub Actions](#github-actions)
 - [五、项目规模与依赖](#inventory)
   - [5.1、源码构成](#code-size)
   - [5.2、直接依赖](#dependencies)
 - [六、父仓定位与开发工具](#repository)
-  - [ScriptsByAI.command](#jobs-toc-heading-16)
+  - [ScriptsByAI.command](#jobs-toc-heading-17)
 
 </details>
 <!-- jobs-toc:end -->
@@ -33,15 +34,19 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：131（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：151（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsRNBaseConfigDemo/) · [Fastlane 本地任务](./Scripts/fastlane/README.md) · [Windows 任务菜单](./Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/README.md)
 
-[**React Native**](https://reactnative.dev/) 跨端功能实验室。手机首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
+[**React Native**](https://reactnative.dev/) 跨端功能实验室。iPhone 和 iPad 共用[首页目录](./App/Home.tsx)。iPad 宽窗口为浮钟留出侧边空间，旋转或分屏时目录和菜单随窗口大小调整。首页按同系列 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) [演示工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的真实分组和入口排列，演示页面由工程内的私有 [**npm**](https://www.npmjs.com/) workspaces 提供。
 
 [组件总览官网](./JobsByRNPackages/.官网/index.html) · [16 个私有包与接入示例](./JobsByRNPackages/README.md) · [数据库与版本](./JobsByRNPackages/.官网/index.html#storage) · [工程维护规约](./AGENTS.md)
 
 ## 一、<span id="demo-guide">功能实验室导览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+从「Unity · Flutter」打开 [Unity WebGL](./.官网/index.html#lab/UnityDemoVC) 或 [Flutter Web](./.官网/index.html#lab/FlutterDemoVC)。先点「演练 +1」，再切到 Web 点「发送 +1」，宿主回执应从 1 变为 2。独立网页双向消息仍从 `JobsMicroApplicationDemoVC` 进入。
+
+[宿主回调](./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/EngineBridge.tsx)与[内嵌页](./JobsByRNPackages/JobsRNContainers/src/Sections/micro-apps/bridgeHtml.ts)在本次会话内计数。官网只提供离线演练。实际联调请在工程中打开 Demo，填入支持 `jobs.v1` 的 HTTPS 构建地址，连接后再发送。开发机默认回环端口为 Unity 8766、Flutter 8767，真机请使用设备可访问的 HTTPS 地址。
 
 在 `JobsRNBaseConfigDemo` 的手机端，先搜「消息」体验普通列表和进阶列表，再搜「九宫格」编辑图片与视频，最后到「朋友圈」看看同一网格怎样嵌进动态。想检查原生能力，可以从「数据库 → JobsMobileDB」离线发送一条消息，重启 App 验证恢复。
 
@@ -114,7 +119,7 @@ npm ci
 npm run ios
 ```
 
-`npm run ios` 和 `npm run android` 分别生成或使用原生工程并构建、安装和启动 App。[**iOS**](https://developer.apple.com/ios/) 使用自己的签名配置安装真机包。希望先生成可编辑的 [**Xcode**](https://developer.apple.com/xcode/)／[**Android Studio**](https://developer.android.com/studio?hl=zh-c) 工程时，运行 `npm run prebuild -- --no-install`。原生目录由 [**Expo**](https://expo.dev/) 根据 [app.json](./app.json) 与锁文件生成。只启动本地 [**Metro**](https://metrobundler.dev/) 时运行 `npm start`。固定使用某个设备时可运行 `npm run ios -- --device` 或 `npm run android -- --device`。
+`npm run ios` 和 `npm run android` 分别生成或使用原生工程并构建、安装和启动 App。[**iOS**](https://developer.apple.com/ios/) 使用自己的签名配置安装真机包。希望先生成可编辑的 [**Xcode**](https://developer.apple.com/xcode/)／[**Android Studio**](https://developer.android.com/studio?hl=zh-c) 工程时，运行 `npm run prebuild -- --no-install`。原生目录由 [**Expo**](https://expo.dev/) 根据 [app.json](./app.json) 与锁文件生成。只启动本地 [**Metro**](https://metrobundler.dev/) 时运行 `npm start`。运行 `npm run ios -- --device` 可选择已安装的 iPad 模拟器或已连接的 iPhone、iPad 真机。Android 用 `npm run android -- --device` 选择设备。
 
 `npm run ios` 默认通过[构建配置](./Scripts/Tools/DeploymentTarget.xcconfig)将旧依赖资源包的部署目标与宿主的 iOS 16.4 对齐，避免 Xcode 27.3 拒绝旧版本。已指定 `XCODE_XCCONFIG_FILE` 时保留原值。配置仅传给本次构建进程，无需手改生成的 Pods。
 
@@ -124,7 +129,38 @@ npm run ios
 
 宿主按包名调用[认证表单](./JobsByRNPackages/JobsRNAuthDoor/README.md)、[基础控件](./JobsByRNPackages/JobsRNControls/README.md)、[浮动工具](./JobsByRNPackages/JobsRNFloatingTools/README.md)、[世界时钟](./JobsByRNPackages/JobsRNWorldClock/README.md)与[设备采集](./JobsByRNPackages/JobsRNDeviceCollection/README.md)。控件和服务演示复用[计时](./JobsByRNPackages/JobsRNTimers/README.md)、[请求控制](./JobsByRNPackages/JobsRNNetworking/README.md)和[编解码](./JobsByRNPackages/JobsRNCodecs/README.md)。原有公开导出保留，路由 ID 与偏好键沿用原值。
 
-## <span id="jobs-toc-heading-7" data-jobs-toc="v2">三、功能与验证入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 2.2、<span id="bazel">用 Bazel 导出资源包和原生 App</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在本仓根目录执行。MacOS 和 Linux 使用 [bazelw](./bazelw)，需有 [**Ruby**](https://www.ruby-lang.org/) 和 curl。首次运行会下载并校验[锁定版本](./.bazelversion)的 [**Bazel**](https://bazel.build/)。首次安装或更新锁文件后执行 `prepare`，它会运行 `npm ci`，按锁文件重建 `node_modules/`。已有可用依赖时从第二行开始。
+
+```bash
+./bazelw run //:prepare
+./bazelw build //:assemble
+./bazelw test //:tests
+ls "$(./bazelw info bazel-bin)/assemble.products/"
+```
+
+[构建目标](./BUILD.bazel)通过 Expo 将两端资源分别导出到 `metro-android/` 与 `metro-ios/`，检查清单中的字节码与资源。只构建一端用 `./bazelw build //:bundle_android` 或 `./bazelw build //:bundle_ios`。`./bazelw run //:verify` 与 `//:tests` 均执行 `npm run check`。
+
+原生包按需单独构建。首次准备或原生配置改变时才执行相应平台的预构建。构建目标不会代替开发者重建原生工程。
+
+| 目标 | 准备步骤 | 命令和输出 |
+| --- | --- | --- |
+| Android arm64 Debug | `npm run prebuild -- --platform android --no-install`，准备 JDK 21 及[工作流](./.github/workflows/rn-demo-build.yml)指定的 SDK、NDK 和 CMake | `./bazelw build //:apk` 导出 `apk.products/app-debug.apk`。运行时需启动 Metro |
+| iOS arm64 模拟器 Release | 在 MacOS 上运行 `npm run prebuild -- --platform ios --no-install`，再运行 `pod install --project-directory=ios`。清理 `ios/build` 导致 ReactCodegen 文件缺失时重跑后者 | `./bazelw build //:ios_app` 导出 `ios_app.products/JobsRNDemo.app`，内嵌 JS，无需设备签名 |
+
+```mermaid
+flowchart LR
+    A["bazelw"] --> B["//:assemble"]
+    B --> C["Expo 和 Metro"]
+    C --> D["Android 与 iOS 资源包"]
+    A --> E["//:tests"]
+    E --> F["工作区、类型、路由和站点检查"]
+```
+
+[本地规则](./Bazel/build.bzl)在当前工作区调用[项目工具链](./Bazel/project.rb)，保留工具自身的增量构建能力。依赖和 SDK 来自本机，构建和测试不复用 Bazel 的执行结果。查看[官网入口](./.官网/index.html#bazel)或用 `./bazelw query //:all` 列出目标。
+
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">三、功能与验证入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### 3.1、<span id="jobs-mobile-db">JobsMobileDB 消息演示</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -132,7 +168,7 @@ npm run ios
 
 使用 `npm run ios` 或 `npm run android` 构建包含[本地模块](./modules/jobs-mobile-db/)的 [**Expo**](https://expo.dev/) 客户端。页面在打开时查找 `JobsMobileDBDemo`，通过原生异步调用执行操作。已有客户端若缺少模块，须重新编译。样例保存在应用私有目录，卸载或清除应用数据后可能丢失。查看[服务代码](./JobsByRNPackages/JobsRNServices/src/Sections/database/README.md)、[构建核验](./.项目相关报告/JobsMobileDB/Build.json)和[核心来源与许可](./.项目相关报告/JobsMobileDB/)。
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">3.2、常用交互与联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3.2、常用交互与联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 官网两部手机与 iOS、Android 的目录、搜索和最近使用共用[资源映射](./App/catalog.ts)与[图标组件](./App/CatalogIcon.tsx)。保留自有图片和字形，其他条目按目录符号键选取随包图标。明暗颜色随主题切换。
 - 首页浮钟悬在首组左上方，距导航栏下缘 8 点。点按进入世界时钟，原地长按松手关闭，长按拖动后就近吸附到四边。拖动或隐藏浮钟时目录位置保持不变。可在「设置 → 悬浮时间」重新开启。
@@ -142,7 +178,7 @@ npm run ios
 - 自动巡检从首页搜索进入实际页面，临时启动本机 [**WebSocket**](https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket) 服务，验证握手、收发和断开。[巡检参数和结果路径](./Tests/Inspection/README.md)
 - 用[目录测试](./Tests/catalog.test.mjs)检查分组、路由 ID 和页面分发。
 
-### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3.3、静态检查与资源导出 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">3.3、静态检查与资源导出 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```bash
 npm run check
@@ -162,9 +198,9 @@ npm run bundle:android
 
 | 检查 | 执行内容 |
 | --- | --- |
-| [**RN**](https://reactnative.dev/) 安装、静态检查和 [**Android**](https://developer.android.com/) bundle | 使用 [**Node.js**](https://nodejs.org) 26.13.1 运行 `npm run check` 和 [**Android**](https://developer.android.com/) [**Metro**](https://metrobundler.dev/) 导出。检出了 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 子仓时，目录测试也核对 <u>[**Swift**](https://www.swift.org/)</u> 源文件路径 |
-| [**iOS**](https://developer.apple.com/ios/) 模拟器 Release | 用 [**Xcode**](https://developer.apple.com/xcode/) 27.2 生成原生工程，安装 [**CocoaPods**](https://cocoapods.org/)，编译无签名 arm64 模拟器 App，校验包标识、架构和内嵌 [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
-| [**Android**](https://developer.android.com/) arm64 Debug | 用 [**JDK**](https://openjdk.org/) 21、SDK 37.0、[**Build Tools**](https://developer.android.com/tools/releases/build-tools) 37.0.0、[**NDK**](https://developer.android.com/ndk) 27.1 和 [**CMake**](https://cmake.org/) 3.22.1 生成原生工程并编译，校验 APK 和 [**RN**](https://reactnative.dev/) 原生库。Debug APK 在启动时使用 [**Metro**](https://metrobundler.dev/)，工作流单独检查 [**Android**](https://developer.android.com/) [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
+| [**RN**](https://reactnative.dev/) 安装、静态检查和双端 bundle | 使用 [**Node.js**](https://nodejs.org) 26.13.1 通过 `//:tests` 运行 `npm run check`，再由 `//:assemble` 导出两端 [**Metro**](https://metrobundler.dev/) 资源。检出了 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 子仓时，目录测试也核对 <u>[**Swift**](https://www.swift.org/)</u> 源文件路径 |
+| [**iOS**](https://developer.apple.com/ios/) 模拟器 Release | 用 [**Xcode**](https://developer.apple.com/xcode/) 27.2 生成原生工程，安装 [**CocoaPods**](https://cocoapods.org/)，用 `//:ios_app` 编译无签名 arm64 模拟器 App，校验包标识、架构和内嵌 [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
+| [**Android**](https://developer.android.com/) arm64 Debug | 用 [**JDK**](https://openjdk.org/) 21、SDK 37.0、[**Build Tools**](https://developer.android.com/tools/releases/build-tools) 37.0.0、[**NDK**](https://developer.android.com/ndk) 27.1 和 [**CMake**](https://cmake.org/) 3.22.1 生成原生工程，用 `//:apk` 编译并校验 APK 和 [**RN**](https://reactnative.dev/) 原生库。Debug APK 在启动时使用 [**Metro**](https://metrobundler.dev/)，工作流单独检查 [**Android**](https://developer.android.com/) [**JS**](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) bundle |
 
 `checks` 在 `ubuntu-24.04` 运行，通过后才并行启动 `ios`（`xcode-27`）和 `android`（`ubuntu-24.04`）。单独检出 RN 时，[目录测试](./Tests/catalog.test.mjs)跳过同级 <u>[**Swift**](https://www.swift.org/)</u> 源文件校验。[平台检查](./Tests/platforms.test.mjs/README.md)始终检查三端清单，未安装对应端依赖时跳过其模块图。桌面和鸿蒙原生编译、真机巡检需另行执行。
 
@@ -182,7 +218,7 @@ npm run bundle:android
 
 ## 五、<span id="inventory">项目规模与依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-26，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、172 个路由 ID，含 147 个一级项和 25 个二级项。其中 121 个实验已接入（功能 15、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 43 个待移植项。桌面与鸿蒙复用 31 个示例。
+截至 2026-12-31，[手机目录](./JobsByRNPackages/JobsRNCatalog/src/catalog.ts)共 19 组、172 个路由 ID，含 147 个一级项和 25 个二级项。其中 123 个实验已接入（功能 17、控件 71、服务 35），另有 6 个子目录、2 个待补齐项和 41 个待移植项。桌面与鸿蒙复用 31 个示例。
 
 [多语言回归](./Tests/runtime-catalog.test.mjs)随 `npm run check` 运行，检查 11 种语言下的目录、宿主、权限资源、控件、社交、服务及内嵌练习。另可运行[浏览器逐页巡检](./Tests/Inspection/README.md#locales)，从首页进入 172 个路由，检查可见文案和读屏标签，按语言保存截图和结果。英文第三组应为 Basics and navigation，含 Media grid 与 Moments。搜索同时匹配原文和译文。具体设备与验收范围见[资产盘点](<./.项目相关报告/RN App 骨架资产盘点.md>)。
 
@@ -246,7 +282,7 @@ pie showData
 
 安装或更新本工程的项目级 Agent Skills，见 [Scripts](./Scripts/README.md)。
 
-### <span id="jobs-toc-heading-16" data-jobs-toc="v2">[ScriptsByAI.command](./Scripts/ScriptsByAI.command/ScriptsByAI.command)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-17" data-jobs-toc="v2">[ScriptsByAI.command](./Scripts/ScriptsByAI.command/ScriptsByAI.command)</span><!-- jobs-toc:heading-end -->
 
 > **用途**　根据[本仓清单](./Scripts/ScriptsByAI.command/Skills.list)安装或更新项目级 Agent Skills，启动 Demo 时可以跳过。
 

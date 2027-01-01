@@ -1,0 +1,12 @@
+.git
+.codegraph
+.graphify-out
+.项目相关报告
+build
+dist
+node_modules
+.gradle
+.kotlin
+.expo
+ios
+android
